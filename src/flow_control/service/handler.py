@@ -78,7 +78,9 @@ def handle_request(
             Verdict.ERROR_INVALID_INPUT,
             req.detection_state,
             started,
-            diagnostics=Diagnostics(steps_executed=(_step(StepKind.VALIDATION, started),)),
+            diagnostics=Diagnostics(
+                steps_executed=(_step(StepKind.VALIDATION, started, StepStatus.FAILED),)
+            ),
         )
     if (
         len(req.graph.nodes) > graph_size_limit.nodes
@@ -89,7 +91,9 @@ def handle_request(
             Verdict.ERROR_SIZE_EXCEEDED,
             req.detection_state,
             started,
-            diagnostics=Diagnostics(steps_executed=(_step(StepKind.VALIDATION, started),)),
+            diagnostics=Diagnostics(
+                steps_executed=(_step(StepKind.VALIDATION, started, StepStatus.FAILED),)
+            ),
         )
 
     mode = Mode.OPEN if req.graph.boundary_nodes() else Mode.CLOSED
@@ -206,11 +210,15 @@ def handle_request(
         triggered_edges=detection.triggered_edges,
         triggered_nodes=detection.triggered_nodes,
     )
-    steps.append(_step(StepKind.OPTIMIZATION, optimization_started))
-    if (
-        optimize_result.optimization_result.solver_status is SolverStatus.TIMEOUT
-        or time.monotonic() >= cycle_deadline
-    ):
+    timed_out = optimize_result.optimization_result.solver_status is SolverStatus.TIMEOUT
+    steps.append(
+        _step(
+            StepKind.OPTIMIZATION,
+            optimization_started,
+            StepStatus.FAILED if timed_out else StepStatus.OK,
+        )
+    )
+    if timed_out or time.monotonic() >= cycle_deadline:
         return _skipped_time_response(req, detection, diagnostics, steps, started, final_retry)
 
     feedback_started = time.monotonic()
@@ -323,10 +331,8 @@ def _skipped_time_response(
     )
 
 
-def _step(step: StepKind, started: float) -> StepRecord:
-    return StepRecord(
-        step=step, elapsed_ms=int((time.monotonic() - started) * 1000), status=StepStatus.OK
-    )
+def _step(step: StepKind, started: float, status: StepStatus = StepStatus.OK) -> StepRecord:
+    return StepRecord(step=step, elapsed_ms=int((time.monotonic() - started) * 1000), status=status)
 
 
 def _verdict_of(hint: VerdictHint) -> Verdict | None:

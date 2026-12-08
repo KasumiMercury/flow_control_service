@@ -31,6 +31,8 @@ from flow_control.service import (
     OptimizationMode,
     Request,
     ResolvedConfig,
+    StepKind,
+    StepStatus,
     TenantContext,
     Verdict,
     handle_request,
@@ -106,6 +108,9 @@ def test_handle_request_rejects_unknown_schema() -> None:
 
     assert response.verdict is Verdict.ERROR_INVALID_INPUT
     assert response.updated_detection_state is request.detection_state
+    assert [(item.step, item.status) for item in response.diagnostics.steps_executed] == [
+        (StepKind.VALIDATION, StepStatus.FAILED)
+    ]
 
 
 def _sized_graph(node_count: int, edge_count: int) -> Graph:
@@ -135,6 +140,9 @@ def test_handle_request_rejects_graph_over_node_limit() -> None:
     response = handle_request(_request(_sized_graph(21, 0)))
 
     assert response.verdict is Verdict.ERROR_SIZE_EXCEEDED
+    assert [(item.step, item.status) for item in response.diagnostics.steps_executed] == [
+        (StepKind.VALIDATION, StepStatus.FAILED)
+    ]
 
 
 def test_handle_request_rejects_graph_over_edge_limit() -> None:
@@ -253,6 +261,8 @@ def test_handle_request_does_not_extend_short_deadline_to_minimum(monkeypatch) -
     response = handle_request(_danger_request(), deadline=time.monotonic() + 20.0)
 
     assert response.verdict is Verdict.SKIPPED_TIME
+    last = response.diagnostics.steps_executed[-1]
+    assert (last.step, last.status) == (StepKind.OPTIMIZATION, StepStatus.FAILED)
     assert budgets
     assert budgets[0] > 0.0
     assert budgets[0] < 30.0
