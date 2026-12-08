@@ -1,8 +1,9 @@
 import asyncio
 import threading
+import time
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 
 import grpc
@@ -108,10 +109,17 @@ def _fake_encode(_: Response) -> pb.OptimizeResponse:
     return pb.OptimizeResponse(request_id="r1")
 
 
-def _blocked_settings(monkeypatch: pytest.MonkeyPatch, max_execution_sec: float):
-    started = threading.Event()
-    released = threading.Event()
-    finished = threading.Event()
+@dataclass
+class _Worker:
+    settings: server.ServerSettings
+    released: threading.Event = field(default_factory=threading.Event)
+    started: threading.Event = field(default_factory=threading.Event)
+    finished: threading.Event = field(default_factory=threading.Event)
+    runs: int = 0
+
+
+def _blocked_worker(monkeypatch: pytest.MonkeyPatch, max_execution_sec: float) -> _Worker:
+    worker = _Worker(server.ServerSettings(max_execution_sec=max_execution_sec))
     response = Response(
         request_id="r1",
         verdict=Verdict.SKIPPED_NO_TRIGGER,
@@ -125,55 +133,140 @@ def _blocked_settings(monkeypatch: pytest.MonkeyPatch, max_execution_sec: float)
         graph_size_limit: GraphSizeLimit = DEFAULT_GRAPH_SIZE_LIMIT,
     ) -> Response:
         del deadline, graph_size_limit
-        started.set()
+        worker.runs += 1
+        worker.started.set()
         try:
-            _ = released.wait(1)
+            _ = worker.released.wait(1)
             return response
         finally:
-            finished.set()
+            worker.finished.set()
 
     monkeypatch.setattr(server, "decode_request", _fake_decode)
     monkeypatch.setattr(server, "handle_request", handle)
     monkeypatch.setattr(server, "encode_response", _fake_encode)
-    return server.ServerSettings(max_execution_sec=max_execution_sec), released, started, finished
+    return worker
+
+
+def test_waiting_request_runs_after_running_request_finishes(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def run() -> None:
+        worker = _blocked_worker(monkeypatch, 5.0)
+        try:
+            async with _serve(worker.settings) as (optimize, _):
+                first = optimize(pb.OptimizeRequest())
+                assert await asyncio.to_thread(worker.started.wait, 1)
+                second = optimize(pb.OptimizeRequest())
+                await asyncio.sleep(0.2)
+                assert not second.done()
+                assert worker.runs == 1
+
+                worker.released.set()
+                assert (await first).request_id == "r1"
+                assert (await second).request_id == "r1"
+                assert worker.runs == 2
+        finally:
+            worker.released.set()
+
+    asyncio.run(run())
+
+
+def test_request_whose_deadline_passes_while_waiting_never_runs(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def run() -> None:
+        worker = _blocked_worker(monkeypatch, 5.0)
+        try:
+            async with _serve(worker.settings) as (optimize, _):
+                first = optimize(pb.OptimizeRequest())
+                assert await asyncio.to_thread(worker.started.wait, 1)
+                assert await _status(optimize(pb.OptimizeRequest(), timeout=0.1)) == (
+                    grpc.StatusCode.DEADLINE_EXCEEDED
+                )
+
+                worker.released.set()
+                assert (await first).request_id == "r1"
+                assert (await optimize(pb.OptimizeRequest())).request_id == "r1"
+                assert worker.runs == 2
+        finally:
+            worker.released.set()
+
+    asyncio.run(run())
+
+
+def test_cancelled_waiting_request_never_runs_nor_blocks_later_requests(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def run() -> None:
+        worker = _blocked_worker(monkeypatch, 5.0)
+        try:
+            async with _serve(worker.settings) as (optimize, _):
+                first = optimize(pb.OptimizeRequest())
+                assert await asyncio.to_thread(worker.started.wait, 1)
+                waiting = optimize(pb.OptimizeRequest())
+                await asyncio.sleep(0.2)
+                _ = waiting.cancel()
+                await asyncio.sleep(0.2)
+
+                worker.released.set()
+                assert (await first).request_id == "r1"
+                assert (await optimize(pb.OptimizeRequest())).request_id == "r1"
+                assert worker.runs == 2
+        finally:
+            worker.released.set()
+
+    asyncio.run(run())
 
 
 def test_timeout_keeps_single_executor_slot_until_worker_finishes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     async def run() -> None:
-        settings, released, started, finished = _blocked_settings(monkeypatch, 0.05)
+        worker = _blocked_worker(monkeypatch, 0.05)
         try:
-            async with _serve(settings) as (optimize, _):
+            async with _serve(worker.settings) as (optimize, _):
                 assert await _status(optimize(pb.OptimizeRequest())) == (
                     grpc.StatusCode.DEADLINE_EXCEEDED
                 )
-                assert started.is_set()
+                assert worker.started.is_set()
                 assert await _status(optimize(pb.OptimizeRequest())) == (
-                    grpc.StatusCode.RESOURCE_EXHAUSTED
+                    grpc.StatusCode.DEADLINE_EXCEEDED
                 )
+                assert not worker.finished.is_set()
 
-                released.set()
-                assert await asyncio.to_thread(finished.wait, 1)
+                worker.released.set()
+                assert await asyncio.to_thread(worker.finished.wait, 1)
                 result = await optimize(pb.OptimizeRequest())
                 assert result.request_id == "r1"
+                assert worker.runs == 2
         finally:
-            released.set()
+            worker.released.set()
 
     asyncio.run(run())
 
 
+def test_worker_does_not_start_a_request_whose_deadline_has_passed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    worker = _blocked_worker(monkeypatch, 5.0)
+    service = server.FlowControlService(server._ExecutionPool(), 5.0, DEFAULT_GRAPH_SIZE_LIMIT)
+
+    with pytest.raises(TimeoutError):
+        _ = service._run(pb.OptimizeRequest(), time.monotonic())
+    assert worker.runs == 0
+
+
 def test_client_deadline_bounds_execution(monkeypatch: pytest.MonkeyPatch) -> None:
     async def run() -> None:
-        settings, released, _, _ = _blocked_settings(monkeypatch, 60.0)
+        worker = _blocked_worker(monkeypatch, 60.0)
         try:
-            async with _serve(settings) as (optimize, _):
+            async with _serve(worker.settings) as (optimize, _):
                 status = await asyncio.wait_for(
                     _status(optimize(pb.OptimizeRequest(), timeout=0.05)), 2
                 )
                 assert status == grpc.StatusCode.DEADLINE_EXCEEDED
         finally:
-            released.set()
+            worker.released.set()
 
     asyncio.run(run())
 
@@ -182,22 +275,24 @@ def test_cancel_keeps_single_executor_slot_until_worker_finishes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     async def run() -> None:
-        settings, released, started, finished = _blocked_settings(monkeypatch, 5.0)
+        worker = _blocked_worker(monkeypatch, 5.0)
         try:
-            async with _serve(settings) as (optimize, _):
+            async with _serve(worker.settings) as (optimize, _):
                 call = optimize(pb.OptimizeRequest())
-                assert await asyncio.to_thread(started.wait, 1)
+                assert await asyncio.to_thread(worker.started.wait, 1)
                 _ = call.cancel()
-                assert not finished.is_set()
+                assert not worker.finished.is_set()
 
-                assert await _status(optimize(pb.OptimizeRequest())) == (
-                    grpc.StatusCode.RESOURCE_EXHAUSTED
+                assert await _status(optimize(pb.OptimizeRequest(), timeout=0.1)) == (
+                    grpc.StatusCode.DEADLINE_EXCEEDED
                 )
+                assert not worker.finished.is_set()
+                assert worker.runs == 1
 
-                released.set()
-                assert await asyncio.to_thread(finished.wait, 1)
+                worker.released.set()
+                assert await asyncio.to_thread(worker.finished.wait, 1)
         finally:
-            released.set()
+            worker.released.set()
 
     asyncio.run(run())
 
