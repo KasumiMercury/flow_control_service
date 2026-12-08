@@ -231,6 +231,7 @@ def handle_request(
         optimization_result=optimize_result.optimization_result,
         diagnostics=replace(
             diagnostics,
+            warnings=diagnostics.warnings + _retrigger_warnings(req, state),
             fallbacks_applied=_fallback_records(optimize_result, req.config.optimization_mode),
             steps_executed=tuple(steps),
         ),
@@ -400,6 +401,19 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
             )
 
 
+def _retrigger_warnings(req: Request, state: DetectionState) -> tuple[Warning, ...]:
+    threshold = req.config.retrigger_warning_threshold
+    previous = {entry.edge_id: entry.count for entry in req.detection_state.arc_retrigger_counts}
+    return tuple(
+        Warning(
+            WarningCode.RETRIGGER,
+            (("edge_id", entry.edge_id.value), ("count", entry.count), ("threshold", threshold)),
+        )
+        for entry in state.arc_retrigger_counts
+        if entry.count > max(threshold, previous.get(entry.edge_id, 0))
+    )
+
+
 _FALLBACK_REASONS = {
     LpFallback.SLACK_LP: "current-direction slack LP",
     LpFallback.PREVIOUS_RESULT: "previous result copied",
@@ -489,7 +503,6 @@ def _detection_config(cfg: ServiceConfig) -> DetectionConfig:
         queue_diversity_threshold=cfg.queue_diversity_threshold,
         queue_freshness_min=cfg.queue_freshness_min,
         warmup_duration_min=cfg.warmup_duration_min,
-        retrigger_warning_threshold=cfg.retrigger_warning_threshold,
         retrigger_reset_quiet_cycles=cfg.retrigger_reset_quiet_cycles,
         max_consecutive_skips=cfg.max_consecutive_skips,
         puncture_trigger_enabled=cfg.puncture_trigger_enabled,

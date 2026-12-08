@@ -1,11 +1,14 @@
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from flow_control.detection.state import (
     ArcWatchState,
     DetectionState,
     QueuedTrigger,
     QueuedTriggerKind,
+    RetriggerEntry,
 )
 from flow_control.domain import (
     ArcFlow,
@@ -196,3 +199,28 @@ def test_stale_queue_discard_is_warned_with_the_dropped_count():
     diagnostics = _on_the_wire(response)
     assert Warning(WarningCode.QUEUE_EXPIRED, (("dropped_count", 2),)) in diagnostics.warnings
     assert diagnostics.trigger_evidences == ()
+
+
+def _after_fires(count: int) -> DetectionState:
+    return DetectionState(
+        arc_watch_states=(STAGNATION_WATCH,),
+        arc_retrigger_counts=(RetriggerEntry(E, count=count),),
+    )
+
+
+def test_fourth_consecutive_fire_on_the_same_arc_is_warned():
+    response = handle_request(_combined_trigger_request(_after_fires(3)))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert (
+        Warning(WarningCode.RETRIGGER, (("edge_id", "e"), ("count", 4), ("threshold", 3)))
+        in _on_the_wire(response).warnings
+    )
+
+
+@pytest.mark.parametrize("fires_before", [0, 2])
+def test_fires_up_to_the_threshold_are_not_warned(fires_before):
+    response = handle_request(_combined_trigger_request(_after_fires(fires_before)))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert all(item.code is not WarningCode.RETRIGGER for item in response.diagnostics.warnings)
