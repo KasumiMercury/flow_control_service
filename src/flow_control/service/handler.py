@@ -8,6 +8,16 @@ from dataclasses import dataclass, replace
 
 from ..detection import DetectionResult, VerdictHint, detect
 from ..detection.config import ResolvedConfig as DetectionConfig
+from ..detection.diagnostics import (
+    DangerEvidence,
+    HighStagnationEvidence,
+    PunctureEvidence,
+    QueueDiversityEvidence,
+    QueueExpiredEvidence,
+    QueueScoreEvidence,
+    SurgeEvidence,
+)
+from ..detection.diagnostics import TriggerEvidence as DetectionEvidence
 from ..detection.state import DetectionState, QueuedTrigger, QueuedTriggerKind
 from ..detour_routing import route_detour
 from ..detour_routing.config import ResolvedConfig as DetourConfig
@@ -29,6 +39,8 @@ from .diagnostics import (
     StepKind,
     StepRecord,
     StepStatus,
+    TriggerEvidence,
+    TriggerEvidenceSource,
     Warning,
     WarningCode,
 )
@@ -104,6 +116,11 @@ def handle_request(
     diagnostics = Diagnostics(
         mode=mode,
         warnings=_detection_warnings(detection),
+        trigger_evidences=tuple(
+            evidence
+            for item in detection.evidences
+            if (evidence := _trigger_evidence(item)) is not None
+        ),
         element_states=_element_state_records(element_states, detection),
     )
 
@@ -323,7 +340,64 @@ def _detection_warnings(det: DetectionResult) -> tuple[Warning, ...]:
             + ((("reason", item.reason),) if item.reason is not None else ()),
         )
         for item in det.warnings
+    ) + tuple(
+        Warning(WarningCode.QUEUE_EXPIRED, (("dropped_count", item.dropped_count),))
+        for item in det.evidences
+        if isinstance(item, QueueExpiredEvidence)
     )
+
+
+def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
+    if isinstance(item, QueueExpiredEvidence):
+        return None
+    source = TriggerEvidenceSource(item.source.value)
+    match item:
+        case SurgeEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.rate_percent_per_min,
+                threshold_value=item.threshold_percent_per_min,
+            )
+        case HighStagnationEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.stagnation,
+                threshold_value=item.percentile_threshold,
+                duration_min=item.duration_min,
+            )
+        case PunctureEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.dwell_ratio,
+                threshold_value=item.dwell_ratio_threshold,
+            )
+        case DangerEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=None if item.edge_id is None else item.edge_id.value,
+                node_id=None if item.node_id is None else item.node_id.value,
+            )
+        case QueueScoreEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                metric_value=item.accumulated_score,
+                threshold_value=item.score_threshold,
+            )
+        case QueueDiversityEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                metric_value=float(item.distinct_origin_count),
+                threshold_value=float(item.diversity_threshold),
+            )
 
 
 _FALLBACK_REASONS = {
