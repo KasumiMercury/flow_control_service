@@ -242,7 +242,6 @@ def handle_request(
         optimization_result=optimize_result.optimization_result,
         diagnostics=replace(
             diagnostics,
-            warnings=diagnostics.warnings + _retrigger_warnings(req, state),
             fallbacks_applied=diagnostics.fallbacks_applied
             + _fallback_records(optimize_result, req.config.optimization_mode)
             + _localization_fallback_records(optimize_result, req.config),
@@ -300,6 +299,12 @@ def _response(
     feedback: FeedbackValues | None = None,
     optimization_result: OptimizationResult | None = None,
 ) -> Response:
+    if verdict not in (Verdict.ERROR_INVALID_INPUT, Verdict.ERROR_SIZE_EXCEEDED):
+        diagnostics = replace(
+            diagnostics,
+            warnings=diagnostics.warnings
+            + _retrigger_warnings(state, req.config.retrigger_warning_threshold),
+        )
     return Response(
         request_id=req.request_id,
         verdict=verdict,
@@ -412,16 +417,14 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
             )
 
 
-def _retrigger_warnings(req: Request, state: DetectionState) -> tuple[Warning, ...]:
-    threshold = req.config.retrigger_warning_threshold
-    previous = {entry.edge_id: entry.count for entry in req.detection_state.arc_retrigger_counts}
+def _retrigger_warnings(state: DetectionState, threshold: int) -> tuple[Warning, ...]:
     return tuple(
         Warning(
             WarningCode.RETRIGGER,
             (("edge_id", entry.edge_id.value), ("count", entry.count), ("threshold", threshold)),
         )
         for entry in state.arc_retrigger_counts
-        if entry.count > max(threshold, previous.get(entry.edge_id, 0))
+        if entry.count > threshold
     )
 
 

@@ -223,6 +223,19 @@ def test_fourth_consecutive_fire_on_the_same_arc_is_warned():
     )
 
 
+def test_count_above_the_threshold_is_warned_while_it_lasts():
+    state = replace(_after_fires(4), cooldown_until=NOW + timedelta(minutes=30))
+    request = replace(_combined_trigger_request(state), observations=Observations(observed_at=NOW))
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.SKIPPED_COOLDOWN
+    assert (
+        Warning(WarningCode.RETRIGGER, (("edge_id", "e"), ("count", 4), ("threshold", 3)))
+        in _on_the_wire(response).warnings
+    )
+
+
 @pytest.mark.parametrize("fires_before", [0, 2])
 def test_fires_up_to_the_threshold_are_not_warned(fires_before):
     response = handle_request(_combined_trigger_request(_after_fires(fires_before)))
