@@ -7,6 +7,7 @@
 - ``compare`` : 2 つの数値スナップショットを比較（履歴ベースの回帰/改善追跡）
 - ``fuzz``    : ランダムシナリオを多数実行し不変条件を検証、違反ケースの成果物を保存
 - ``graph``   : グラフ（プリセット or ファイル）を構築・描画し、必要なら YAML/JSON へ保存
+- ``timeline``: 時系列シナリオを Observation の観測サイクルに沿って回し、性質の指標を出力
 
 実行例: ``uv run python -m devtools run multi-route-surge --out ./_devout``
 """
@@ -22,6 +23,7 @@ from . import compare as compare_mod
 from . import fuzzer, graph_builder, report, scenarios, visualize
 from .pipeline import run_pipeline
 from .scenario_base import Scenario
+from .timeline import cli as timeline_cli
 
 _DEFAULT_OUT = "_devout"
 
@@ -291,6 +293,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_graph.add_argument("--out", default=_DEFAULT_OUT, help="PNG 出力ディレクトリ")
     p_graph.add_argument("--save", default=None, help="グラフ spec の保存先（.yaml/.json）")
     p_graph.set_defaults(func=cmd_graph)
+
+    timeline_cli.register(sub)
 
     return parser
 

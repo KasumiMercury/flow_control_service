@@ -1,0 +1,226 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+
+from ..scenarios._school import school_gathering_od_specs
+from .spec import FLAT, CyclePolicy, Demand, RunSpec, Shape, Standing, split_devices
+
+
+@dataclass(frozen=True)
+class TimelineScenario:
+    name: str
+    falsifies: str
+    spec: RunSpec
+    seeds: tuple[int, ...]
+    references: tuple[str, ...] = ()
+
+    def run_spec(self, seed: int) -> RunSpec:
+        return replace(self.spec, seed=seed)
+
+
+VENUE_ANCHORS = (
+    "edge:e_hallA_j2",
+    "edge:e_hallB_j2",
+    "edge:e_in_j1",
+    "edge:e_j1_hallA",
+    "edge:e_j1_hallB",
+    "edge:e_j1_j2",
+    "edge:e_j2_out",
+    "node:hallA",
+    "node:hallB",
+)
+HOT_PATH = ("e_in_j1", "e_j1_hallA", "e_hallA_j2", "e_j2_out")
+ONSET = 30.0
+PERSIST_ONSET = 20.0
+SEEDS_STEADY = tuple(range(5))
+SEEDS_LATENCY = tuple(range(10))
+SEEDS_PERSIST = tuple(range(10))
+
+
+def _venue(
+    name: str,
+    *,
+    hot: Shape = FLAT,
+    standing: tuple[Standing, ...] = (),
+    devices: int = 1,
+    staggered: bool = True,
+    policy: CyclePolicy = CyclePolicy.PER_REPORT,
+    history_min: float = 241.0,
+    duration_min: float = ONSET + 60.0,
+    onset_min: float | None = ONSET,
+    noise: str | None = "p5",
+    probe: bool = False,
+) -> RunSpec:
+    return RunSpec(
+        name=name,
+        preset="venue",
+        demands=(
+            Demand("in", "out", 12.0, HOT_PATH, hot),
+            Demand("in", "out", 8.0, ("e_in_j1", "e_j1_hallB", "e_hallB_j2", "e_j2_out")),
+            Demand("in", "out", 4.0, ("e_in_j1", "e_j1_j2", "e_j2_out")),
+        ),
+        devices=split_devices(VENUE_ANCHORS, devices, staggered=staggered),
+        node_people={"hallA": 20.0, "hallB": 15.0},
+        standing=standing,
+        policy=policy,
+        history_min=history_min,
+        duration_min=duration_min,
+        onset_min=onset_min,
+        noise=noise,
+        demand_probe=probe,
+    )
+
+
+def _school_steady(name: str) -> RunSpec:
+    up = school_gathering_od_specs(staircase="north")
+    down = school_gathering_od_specs(staircase="south")
+    demands = tuple(
+        Demand(
+            od.origin.value, od.destination.value, od.rate, tuple(e.value for e in od.path or ())
+        )
+        for od in up
+    ) + tuple(
+        Demand(
+            od.destination.value,
+            od.origin.value,
+            od.rate,
+            tuple(e.value for e in reversed(od.path or ())),
+        )
+        for od in down
+    )
+    anchors = (
+        "edge:e_entrance_hall_f1",
+        "edge:e_hall_f6_goal",
+        *(f"edge:e_{side}_stairs_f{f}_{f + 1}" for side in ("north", "south") for f in range(1, 6)),
+        *(f"node:elevator_hall_f{f}" for f in range(1, 7)),
+    )
+    return RunSpec(
+        name=name,
+        preset="school",
+        demands=demands,
+        devices=split_devices(anchors, 1),
+        node_people={f"elevator_hall_f{f}": 5.0 for f in range(1, 7)},
+        duration_min=120.0,
+        onset_min=None,
+        demand_probe=True,
+    )
+
+
+RAMP4 = Shape("ramp", 4.0, ONSET, 15.0)
+STEP3 = Shape("step", 3.0, ONSET)
+PERSIST = Shape("waves", 4.0, PERSIST_ONSET, 15.0, 30.0)
+PLATEAU = Shape("ramp", 4.0, PERSIST_ONSET, 15.0)
+PERSIST_STANDING = (Standing("edge:e_j1_hallA", 5.0, PERSIST_ONSET, 5.0),)
+
+
+def _persist(
+    name: str,
+    *,
+    devices: int,
+    noise: str | None,
+    policy: CyclePolicy = CyclePolicy.PER_REPORT,
+    staggered: bool = True,
+) -> RunSpec:
+    return _venue(
+        name,
+        hot=PERSIST,
+        standing=PERSIST_STANDING,
+        devices=devices,
+        staggered=staggered,
+        policy=policy,
+        duration_min=PERSIST_ONSET + 120.0,
+        onset_min=PERSIST_ONSET,
+        noise=noise,
+    )
+
+
+def _scenarios() -> list[TimelineScenario]:
+    out = [
+        TimelineScenario(
+            "venue-steady-noise",
+            "P2 P3",
+            _venue("venue-steady-noise", duration_min=120.0, onset_min=None, probe=True),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
+            "venue-surge-ramp4", "latency", _venue("venue-surge-ramp4", hot=RAMP4), SEEDS_LATENCY
+        ),
+        TimelineScenario(
+            "venue-surge-step3", "latency", _venue("venue-surge-step3", hot=STEP3), SEEDS_LATENCY
+        ),
+        TimelineScenario(
+            "venue-surge-ramp4-hist15",
+            "P4",
+            _venue("venue-surge-ramp4-hist15", hot=RAMP4, history_min=15.0),
+            SEEDS_LATENCY,
+        ),
+        TimelineScenario(
+            "venue-surge-ramp4-hist0",
+            "P4",
+            _venue("venue-surge-ramp4-hist0", hot=RAMP4, history_min=0.0),
+            SEEDS_LATENCY,
+        ),
+    ]
+    for noise, suffix, seeds in (("p5", "", SEEDS_PERSIST), (None, "-clean", (0,))):
+        k1_report = f"venue-persist-k1-per-report{suffix}"
+        k1_fixed = f"venue-persist-k1-fixed30{suffix}"
+        k4_fixed = f"venue-persist-k4-fixed30{suffix}"
+        prop = "P2" if suffix == "" else "P1"
+        out += [
+            TimelineScenario(k1_report, prop, _persist(k1_report, devices=1, noise=noise), seeds),
+            TimelineScenario(
+                f"venue-persist-k4-per-report{suffix}",
+                "P1",
+                _persist(f"venue-persist-k4-per-report{suffix}", devices=4, noise=noise),
+                seeds,
+                references=(k1_report, k4_fixed),
+            ),
+            TimelineScenario(
+                f"venue-persist-k4-aligned-per-report{suffix}",
+                "P1",
+                _persist(
+                    f"venue-persist-k4-aligned-per-report{suffix}",
+                    devices=4,
+                    staggered=False,
+                    noise=noise,
+                ),
+                seeds,
+                references=(k1_report,),
+            ),
+            TimelineScenario(
+                k1_fixed,
+                prop,
+                _persist(k1_fixed, devices=1, policy=CyclePolicy.FIXED_INTERVAL, noise=noise),
+                seeds,
+            ),
+            TimelineScenario(
+                k4_fixed,
+                "P1",
+                _persist(k4_fixed, devices=4, policy=CyclePolicy.FIXED_INTERVAL, noise=noise),
+                seeds,
+                references=(k1_fixed,),
+            ),
+        ]
+    out.append(
+        TimelineScenario(
+            "venue-persist-plateau",
+            "P2",
+            _venue(
+                "venue-persist-plateau",
+                hot=PLATEAU,
+                standing=PERSIST_STANDING,
+                duration_min=PERSIST_ONSET + 120.0,
+                onset_min=PERSIST_ONSET,
+            ),
+            SEEDS_PERSIST,
+        )
+    )
+    out.append(
+        TimelineScenario(
+            "school-steady-noise", "P2 P3", _school_steady("school-steady-noise"), SEEDS_STEADY
+        )
+    )
+    return out
+
+
+SCENARIOS: dict[str, TimelineScenario] = {s.name: s for s in _scenarios()}
