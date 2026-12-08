@@ -23,7 +23,7 @@ from ..detour_routing import route_detour
 from ..detour_routing.config import ResolvedConfig as DetourConfig
 from ..domain.element_state import ElementStates, Judgement, assess_elements
 from ..domain.enums import Mode
-from ..forecasting import forecast
+from ..forecasting import FallbackReport, forecast
 from ..forecasting.config import ResolvedConfig as ForecastConfig
 from ..optimization import optimize
 from ..optimization.config import OptimizationMode as ModuleOptimizationMode
@@ -163,6 +163,9 @@ def handle_request(
         mode,
     )
     steps.append(_step(StepKind.FORECASTING, forecast_started))
+    diagnostics = replace(
+        diagnostics, fallbacks_applied=_eta_fallback_records(forecast_result.fallback_usage)
+    )
     if time.monotonic() >= cycle_deadline:
         return _skipped_time_response(req, detection, diagnostics, steps, started, final_retry)
 
@@ -232,7 +235,9 @@ def handle_request(
         diagnostics=replace(
             diagnostics,
             warnings=diagnostics.warnings + _retrigger_warnings(req, state),
-            fallbacks_applied=_fallback_records(optimize_result, req.config.optimization_mode),
+            fallbacks_applied=diagnostics.fallbacks_applied
+            + _fallback_records(optimize_result, req.config.optimization_mode)
+            + _localization_fallback_records(optimize_result, req.config),
             steps_executed=tuple(steps),
         ),
     )
@@ -412,6 +417,34 @@ def _retrigger_warnings(req: Request, state: DetectionState) -> tuple[Warning, .
         for entry in state.arc_retrigger_counts
         if entry.count > max(threshold, previous.get(entry.edge_id, 0))
     )
+
+
+def _eta_fallback_records(usage: FallbackReport) -> tuple[FallbackRecord, ...]:
+    return tuple(
+        FallbackRecord(kind, reason, tuple(edge_id.value for edge_id in edges))
+        for kind, reason, edges in (
+            (
+                FallbackKind.REFERENCE_USED,
+                "flow sensitivity eta from attribute-tag reference values",
+                usage.used_reference_edges,
+            ),
+            (
+                FallbackKind.DEFAULT_ETA_USED,
+                "flow sensitivity eta from config fallback_eta",
+                usage.used_default_edges,
+            ),
+        )
+        if edges
+    )
+
+
+def _localization_fallback_records(
+    result: OptimizeResult, cfg: ServiceConfig
+) -> tuple[FallbackRecord, ...]:
+    if not result.solver_stats.localization_capped:
+        return ()
+    reason = f"more than max_trigger_zones={cfg.max_trigger_zones} zones; most severe processed"
+    return (FallbackRecord(FallbackKind.LOCALIZATION_CAPPED, reason),)
 
 
 _FALLBACK_REASONS = {

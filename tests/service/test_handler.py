@@ -208,11 +208,19 @@ def _oneway_danger_request(mode: OptimizationMode) -> Request:
     [
         (
             OptimizationMode.LIGHTWEIGHT,
-            (FallbackKind.LP_INFEASIBLE_HELD, FallbackKind.DIRECTION_PROPOSAL_HELD),
+            (
+                FallbackKind.DEFAULT_ETA_USED,
+                FallbackKind.LP_INFEASIBLE_HELD,
+                FallbackKind.DIRECTION_PROPOSAL_HELD,
+            ),
         ),
         (
             OptimizationMode.STRICT,
-            (FallbackKind.INFEASIBLE_LP_RELAXED, FallbackKind.DIRECTION_PROPOSAL_HELD),
+            (
+                FallbackKind.DEFAULT_ETA_USED,
+                FallbackKind.INFEASIBLE_LP_RELAXED,
+                FallbackKind.DIRECTION_PROPOSAL_HELD,
+            ),
         ),
     ],
 )
@@ -227,7 +235,9 @@ def test_handle_request_records_no_fallback_when_the_allocation_lp_solves() -> N
     response = handle_request(_danger_request())
 
     assert response.verdict is Verdict.OPTIMIZED
-    assert response.diagnostics.fallbacks_applied == ()
+    assert tuple(item.kind for item in response.diagnostics.fallbacks_applied) == (
+        FallbackKind.DEFAULT_ETA_USED,
+    )
 
 
 def test_handle_request_does_not_extend_short_deadline_to_minimum(monkeypatch) -> None:

@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+import flow_control.service.handler as handler_module
 from flow_control.detection.state import (
     ArcWatchState,
     DetectionState,
@@ -30,12 +31,16 @@ from flow_control.domain import (
     Observations,
     ObservationType,
     Reference,
+    TagReference,
 )
+from flow_control.optimization import optimize as optimization_optimize
 from flow_control.rpc.codec import decode_response, encode_response
 from flow_control.service import (
     Diagnostics,
     EventContext,
     EventTerm,
+    FallbackKind,
+    FallbackRecord,
     Request,
     ResolvedConfig,
     Response,
@@ -224,3 +229,49 @@ def test_fires_up_to_the_threshold_are_not_warned(fires_before):
 
     assert response.verdict is Verdict.OPTIMIZED
     assert all(item.code is not WarningCode.RETRIGGER for item in response.diagnostics.warnings)
+
+
+def test_eta_taken_from_reference_values_is_recorded():
+    request = _combined_trigger_request()
+    request = replace(
+        request,
+        graph=replace(
+            request.graph, edges=(replace(request.graph.edges[0], attribute_tags=("wide",)),)
+        ),
+        references=Reference(
+            by_attribute_tag=(TagReference("wide", eta_typical=0.8, sample_count=5),)
+        ),
+    )
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert _on_the_wire(response).fallbacks_applied == (
+        FallbackRecord(
+            FallbackKind.REFERENCE_USED,
+            "flow sensitivity eta from attribute-tag reference values",
+            ("e",),
+        ),
+    )
+
+
+def test_eta_without_history_or_reference_falls_back_to_the_default():
+    response = handle_request(_combined_trigger_request())
+
+    assert [item.kind for item in _on_the_wire(response).fallbacks_applied] == [
+        FallbackKind.DEFAULT_ETA_USED
+    ]
+
+
+def test_capped_trigger_zones_are_recorded(monkeypatch):
+    def capped_optimize(*args, **kwargs):
+        result = optimization_optimize(*args, **kwargs)
+        return replace(result, solver_stats=replace(result.solver_stats, localization_capped=True))
+
+    monkeypatch.setattr(handler_module, "optimize", capped_optimize)
+    response = handle_request(_combined_trigger_request())
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert FallbackKind.LOCALIZATION_CAPPED in [
+        item.kind for item in _on_the_wire(response).fallbacks_applied
+    ]
