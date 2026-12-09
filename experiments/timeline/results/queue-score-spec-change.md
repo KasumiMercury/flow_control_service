@@ -3,6 +3,7 @@
 hoakari-root へ当てる変更の文面をまとめる。
 測定の結果は `queue-score-candidates.md`、カタログ全体の結果は `queue-score.md` にある。
 tolo-flow-control の `docs/` は hoakari-root から自動で写すので、ここでは変えない。
+hoakari-root へ当てた最終の文面は ADR-0143 と仕様の変更にある。§2 と §5 の文面とは一部異なる（§9.2.1 に計時のやり直しと $M + \delta$ の間隔を書き、§9.4 からはそれを参照する）。
 
 ## 1. 変更の要約
 
@@ -386,7 +387,7 @@ $$
 
 `retrigger_reset_quiet_cycles` は観測サイクルを数えるので、端末の構成で静かな時間の長さが変わる。
 ただし、このカウンタが影響するのは再発火の回数（`arc_retrigger_counts`）だけである。
-再発火の回数はどのしきい値とも比べておらず、`RETRIGGER` の警告も出ない。
+再発火の回数は `retrigger_warning_threshold` と比べて `RETRIGGER` の警告を出すだけで、発火の判定には使わない。
 発火の時刻には影響しないので、分への換算はしない。
 
 ## 10. proto と設定の帰結
@@ -400,7 +401,7 @@ tolo-flow-control の `proto/tolo/flow/v1/flow.proto` を次のように変え�
 | `TriggerEvidenceSource` | `TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE = 5;` | `reserved 5; reserved "TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE";` |
 
 `QueueScoreEvidence` に当たる proto の欄はない（根拠は `source` と共通の欄で表す）。
-また、tolo-flow-control の今の実装は `diagnostics.trigger_evidences` を応答に入れていないので、`TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE` はこれまで一度も送られていない。
+リリース済みのバージョン（v0.7.3 まで）は `diagnostics.trigger_evidences` を応答に入れていないので、`TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE` はリリース済みのバージョンからは送られていない。
 
 互換性は次のとおりである。
 
@@ -410,9 +411,9 @@ tolo-flow-control の `proto/tolo/flow/v1/flow.proto` を次のように変え�
 
 tolo-observation は次のように変える。
 
-- `internal/infra/connect/flow_client.go` の `QueueScoreThreshold: proto.Float64(80),` を削除する。新しい既定値は送らない。
+- `internal/infra/connect/flow_client.go` の `QueueScoreThreshold` を `nil` にする。新しい既定値は送らない。生成コードを作り直した後に行ごと削除する。
 - `internal/infra/connect/flow_client_test.go` の `TestNewOptimizeRequestSendsQueueScoreThresholdOfEighty` を削除する。
-- `.proto-deps/tolo-flow-control` を更新し、`buf.gen.flow.yaml` で生成コードを作り直す。
+- この変更を含む flow-control のリリースの後に、`Taskfile.yml` の `FLOW_CONTROL_PROTO` を更新し、`buf.gen.flow.yaml` で生成コードを作り直す。
 
 ## 11. 不変性の言明
 
