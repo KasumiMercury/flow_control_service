@@ -289,6 +289,7 @@ STUDY_SCENARIOS = (
     "venue-steady-bursts",
     "venue-steady-bursts-hist15",
     "venue-standing-steady-flow",
+    "venue-standing-steady-low-p10",
 )
 
 SUMMARY_ROWS = (
