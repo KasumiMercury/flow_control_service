@@ -32,6 +32,39 @@ def recent_over_older_rate(series: Series) -> float | None:
     return math.log(recent_mean / older_mean) / (center(recent) - center(older)) * 100.0
 
 
+_slope = triggers._slope_percent_per_min
+
+
+def _span_min(series: Series) -> float:
+    return (series[-1][0] - series[0][0]).total_seconds() / 60.0
+
+
+def poisson_floor_rate(series: Series, k: float = 1.0) -> float | None:
+    rate = _slope(series)
+    if rate is None:
+        return None
+    mean = statistics.mean(v for _, v in series)
+    span = _span_min(series)
+    return rate - k * 100.0 * math.sqrt(12.0 / (mean * span)) / span
+
+
+def residual_floor_rate(series: Series, resolution_min: float | None = None) -> float | None:
+    rate = _slope(series)
+    if rate is None or len(series) < 3:
+        return rate
+    origin = series[0][0]
+    xs = [(t - origin).total_seconds() / 60.0 for t, _ in series]
+    ys = [v for _, v in series]
+    x_mean, y_mean = statistics.mean(xs), statistics.mean(ys)
+    sxx = sum((x - x_mean) ** 2 for x in xs)
+    slope = rate / 100.0 * y_mean
+    residual = sum((y - y_mean - slope * (x - x_mean)) ** 2 for x, y in zip(xs, ys, strict=True))
+    se = math.sqrt(residual / (len(xs) - 2) / sxx)
+    if resolution_min is not None:
+        se *= math.sqrt(len(xs) * resolution_min / (_span_min(series) + resolution_min))
+    return rate - se / y_mean * 100.0
+
+
 def _base() -> None:
     pass
 
@@ -104,10 +137,30 @@ def _surge_recent_hold_pause() -> None:
     _hold_pause()
 
 
+def _poisson_floor() -> None:
+    triggers._slope_percent_per_min = poisson_floor_rate
+
+
+def _poisson_floor_2() -> None:
+    triggers._slope_percent_per_min = lambda series: poisson_floor_rate(series, 2.0)
+
+
+def _residual_floor() -> None:
+    triggers._slope_percent_per_min = residual_floor_rate
+
+
+def _residual_floor_resolution() -> None:
+    triggers._slope_percent_per_min = lambda series: residual_floor_rate(series, 1.0)
+
+
 VARIANTS: dict[str, Callable[[], None]] = {
     "base": _base,
     "surge-recent": _surge_recent,
     "hold-pause": _hold_pause,
     "surge-recent+hold-pause": _surge_recent_hold_pause,
     "segments": _segments,
+    "poisson-floor": _poisson_floor,
+    "poisson-floor-2se": _poisson_floor_2,
+    "residual-floor": _residual_floor,
+    "residual-floor-resolution": _residual_floor_resolution,
 }
