@@ -3,6 +3,8 @@
 from dataclasses import replace
 from datetime import UTC, datetime
 
+import pytest
+
 from flow_control.detour_routing import DetourResult
 from flow_control.domain import (
     ArcFlow,
@@ -355,3 +357,43 @@ def test_overload_limit_replaces_the_resume_of_a_relaxed_capacity_hint():
     assert [
         (p.edge_id, p.action, p.reason) for p in result.optimization_result.restriction_proposal
     ] == [(_E1, RestrictionAction.LIMIT, RestrictionReason.OVERLOAD)]
+
+
+@pytest.mark.parametrize(("demand", "limited"), [(50.0, False), (70.0, True)])
+def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the_hint(
+    demand, limited
+):
+    from flow_control.domain import ArcScalarFlow
+    from flow_control.optimization import RestrictionReason
+
+    corridor = _graph_narrow_corridor(capacity=60.0)
+    edge = replace(corridor.edges[0], observation_type=ObservationType.SCALAR)
+    result = optimize(
+        replace(corridor, edges=(edge,)),
+        Observations(
+            observed_at=_OBS_AT,
+            arc_scalar_flows=(ArcScalarFlow(_E1, 20.0),),
+            arc_stagnations=(ArcStagnation(_E1, 30.0),),
+        ),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, demand),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    overloads = [
+        p.limit_value
+        for p in result.optimization_result.restriction_proposal
+        if p.reason == RestrictionReason.OVERLOAD
+    ]
+    assert overloads == ([60.0] if limited else [])

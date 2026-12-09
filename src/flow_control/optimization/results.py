@@ -52,7 +52,7 @@ class RestrictionReason(str, Enum):
     RESIDUAL_TAU = "RESIDUAL_TAU"
     PUNCTURE = "PUNCTURE"
     NODE_DANGER_UPSTREAM = "NODE_DANGER_UPSTREAM"
-    # 需要が容量を構造的に超過（フォールバックのスラック使用）
+    # 需要が容量を構造的に超過（フォールバックのスラック使用、または容量ヒントの引き上げ）
     OVERLOAD = "OVERLOAD"
 
 
