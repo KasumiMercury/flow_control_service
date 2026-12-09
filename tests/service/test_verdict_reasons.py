@@ -182,8 +182,9 @@ def test_queue_diversity_fire_carries_the_queue_evidence():
         TriggerEvidenceSource.HIGH_STAGNATION,
         TriggerEvidenceSource.SURGE,
         TriggerEvidenceSource.QUEUE_DIVERSITY,
+        *[TriggerEvidenceSource.HIGH_STAGNATION] * 3,
     ]
-    diversity = diagnostics.trigger_evidences[-1]
+    diversity = diagnostics.trigger_evidences[2]
     assert diversity.metric_value == 4.0
     assert diversity.threshold_value == request.config.queue_diversity_threshold
 
@@ -203,6 +204,46 @@ def test_stale_queue_discard_is_reported_with_the_dropped_count():
     assert diagnostics.trigger_evidences == (
         TriggerEvidence(TriggerEvidenceSource.QUEUE_EXPIRED, NOW, metric_value=2.0),
     )
+
+
+def _quiet(state: DetectionState) -> Request:
+    return replace(_combined_trigger_request(state), observations=Observations(observed_at=NOW))
+
+
+def test_queue_flush_after_the_cooldown_names_each_queued_route():
+    other = EdgeID("other")
+    queue = (_queued(timedelta(minutes=3)), _queued(timedelta(minutes=2), other))
+    state = DetectionState(trigger_queue=queue, arc_watch_states=(STAGNATION_WATCH,))
+
+    response = handle_request(_quiet(state))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert _on_the_wire(response).trigger_evidences == (
+        TriggerEvidence(
+            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=3), edge_id="e"
+        ),
+        TriggerEvidence(
+            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=2), edge_id="other"
+        ),
+    )
+
+
+def test_cooldown_skip_names_the_routes_waiting_in_the_queue():
+    response = handle_request(_quiet(_in_cooldown(_queued(timedelta(minutes=4)))))
+
+    assert response.verdict is Verdict.SKIPPED_COOLDOWN
+    assert _on_the_wire(response).trigger_evidences == (
+        TriggerEvidence(
+            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=4), edge_id="e"
+        ),
+    )
+
+
+def test_cooldown_skip_with_an_empty_queue_has_no_evidence():
+    response = handle_request(_quiet(_in_cooldown()))
+
+    assert response.verdict is Verdict.SKIPPED_COOLDOWN
+    assert _on_the_wire(response).trigger_evidences == ()
 
 
 def test_combined_fire_without_p90_carries_the_stagnation_without_a_threshold():

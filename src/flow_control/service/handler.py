@@ -12,6 +12,7 @@ from ..detection.diagnostics import (
     DangerEvidence,
     HighStagnationEvidence,
     PunctureEvidence,
+    QueuedEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
     SurgeEvidence,
@@ -403,6 +404,13 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence:
             )
         case QueueExpiredEvidence():
             return TriggerEvidence(source, item.occurred_at, metric_value=float(item.dropped_count))
+        case QueuedEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=None if item.edge_id is None else item.edge_id.value,
+                node_id=None if item.node_id is None else item.node_id.value,
+            )
 
 
 def _retrigger_warnings(state: DetectionState, threshold: int) -> tuple[Warning, ...]:

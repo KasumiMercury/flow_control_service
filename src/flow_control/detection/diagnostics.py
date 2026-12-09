@@ -70,6 +70,14 @@ class QueueExpiredEvidence:
 
 
 @dataclass(frozen=True)
+class QueuedEvidence:
+    source: EvidenceSource
+    occurred_at: datetime
+    edge_id: EdgeID | None = None
+    node_id: NodeID | None = None
+
+
+@dataclass(frozen=True)
 class PartialCombinedTrigger:
     edge_id: EdgeID
     held: Judgement
@@ -89,4 +97,5 @@ TriggerEvidence = (
     | DangerEvidence
     | QueueDiversityEvidence
     | QueueExpiredEvidence
+    | QueuedEvidence
 )

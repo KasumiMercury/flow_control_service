@@ -449,6 +449,9 @@ def _evidence_line(ev: Any) -> str:
         return f"queue diversity {ev.distinct_origin_count} > {ev.diversity_threshold}"
     if name == "QueueExpiredEvidence":
         return f"queue expired (dropped {ev.dropped_count})"
+    if name == "QueuedEvidence":
+        target = ev.edge_id.value if ev.edge_id else (ev.node_id.value if ev.node_id else "?")
+        return f"queued {ev.source.value.lower()} {target} at {ev.occurred_at:%H:%M:%S}"
     return name
 
 
