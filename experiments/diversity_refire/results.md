@@ -10,7 +10,7 @@
 
 ## 結論
 
-- 多様性の条件では直近の `cooldown_duration_min` 分の間に発火（TRIGGERED）の起点になったルートを数えない（`recent-fire`）。キューに積んだだけでは発火の起点にならない。ルートが最後に発火の起点になった時刻は、検知状態の再発火カウントの `last_fired_at` を使う。設定、proto、検知状態の形は変えない。
+- 多様性の条件では直近の `cooldown_duration_min` 分の間に発火（TRIGGERED）の起点になったルートを数えない（`recent-fire`）。2026-12-10 に、基準を今の時刻から今のクールタイムが始まった時刻に替えた（`overlapping-cooldown`。後の「クールタイムが即時の発火で始まり直す場面」）。キューに積んだだけでは発火の起点にならない。ルートが最後に発火の起点になった時刻は、検知状態の再発火カウントの `last_fired_at` を使う。設定、proto、検知状態の形は変えない。
 - 増え続ける流れで 4 つのルートの条件が続く場面では、140 分の発火の回数が端末 1 台で 16.4 回から 2.4 回に、4 台がずらして報告ごとにサイクルを回すと 17.6 回から 2.4 回になった。端末 1 台との発火の時刻の食い違いは 184 から 16 になった。16 は多様性の条件を外した場合と同じ値である。
 - 失うのは、同じルートで混雑が悪化したときに多様性の条件で早く発火していた回である。悪化の場面で、端末 1 台では 10 回中 1 回、4 台では 3 回だった。その回では次の提案が悪化から約 14 分後から約 40 分後（クールタイムの明け）に遅れる。
 - 混雑が新しいルートに広がった場面（school、多様性しきい値 3）では、今の規則より 1 分ほど遅いが、クールタイムの途中で即時に発火する。多様性の条件を削除すると、同じ場面で約 33 分遅れる。
@@ -37,8 +37,10 @@
 | --- | --- |
 | `every-route` | すべて（今の規則） |
 | `outside-cooldown-start` | クールタイムを始めた発火の時刻（`cooldown_until` − `cooldown_duration_min`）より前に最後に発火したルート |
-| `recent-fire` | 直近の `cooldown_duration_min` 分の間に発火していないルート（採った規則） |
+| `recent-fire` | 直近の `cooldown_duration_min` 分の間に発火していないルート（最初に採った規則） |
 | `removed` | なし（多様性の条件の削除） |
+| `overlapping-cooldown` | 最後の発火が今のクールタイムが始まった時刻より `cooldown_duration_min` 分以上前のルート（2026-12-10 に採った規則） |
+| `restamp` | `recent-fire` と同じ判定で、発火のたびに直近の `cooldown_duration_min` 分の間に発火したルートの `last_fired_at` を発火の時刻に更新する |
 
 ## 結果
 
@@ -78,12 +80,44 @@ develop（41892ba）とこのブランチで `devtools run-all` と `devtools ti
 - timeline のうち両方にある 37 シナリオは、指標がすべて同じだった（`compare` で no change）。多様性しきい値を 99 にする growth、worsen、mild の組のほかは既定の 3 のままだが、それらの場面では多様性の条件が成り立たない（続けて発火した場面の間隔はどれも 60 分）。develop で多様性の条件で発火していた 2 つの場面は、名前を変えた。
 - 名前を変えた 2 つは、develop の `venue-growth-with-diversity` が 1 回あたり 16.4 回、間隔 5.5 分で発火し、このブランチの `venue-growth-with-diversity-k1-per-report` は 2.4 回、間隔 60 分だった。`venue-worsen-with-diversity` は 2.1 回、最短の間隔 32.5 分から、2.0 回、60 分になった。上の比較の `every-route` と `recent-fire` の値と同じである。
 
+## クールタイムが即時の発火で始まり直す場面
+
+調査日: 2026-12-10
+
+`recent-fire` にも、条件が続くだけでクールタイム中に発火する場合がある。hoakari-root#284 の Lean の証明で見つかった。
+1 組目が t0 に発火し、t0 から M + δ 分より短い間をおいて 2 組目が即時に発火すると、t1 からクールタイムが始まり直す。
+1 組目は t1 までにまたそろわないのでキューになく、t1 の発火で `last_fired_at` が更新されない。
+`recent-fire` は 1 組目を t0 + 60 分から数えるので、t1 から始まったクールタイムの途中で、1 組目の条件が続くだけで即時に発火する。
+
+この場合を測るために、`school-relay-<cadence>` を足した（`devtools/timeline/README.md`）。
+北の階段の流れが 20 分から、南の階段の流れが 22 分から毎分 6% の割合で増え続け、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。多様性しきい値は既定の 3 で、各 10 回である。
+上の場面にも `recent-fire`、`overlapping-cooldown`、`restamp` を流した。
+
+| 場面 | `recent-fire` | `overlapping-cooldown` | `restamp` |
+| --- | --- | --- | --- |
+| school-relay、k1：1 回目の発火から約 60 分後に、クールタイム中に条件が続くだけで即時に発火した回 | 6 | 0 | 0 |
+| school-relay、k4-per-report：同 | 9 | 0 | 0 |
+| school-relay：1 回あたりの発火の回数（k1 / k4-per-report） | 4.8 / 4.9 | 4.8 / 4.9 | 4.8 / 4.9 |
+| school-relay、k4-per-report：k1 との食い違い | 49 | 33 | 33 |
+
+- 「条件が続くだけで即時に発火した回」は、前の発火から 60 分たたずに起き、かつその前のいずれかの発火から 60 分以上たってから起きた発火の数（10 回の合計）である。
+- `recent-fire` の即時の発火は、t1 から始まったクールタイムが明ける約 1〜5 分前に起きた。seed 4 の k1 では、発火の時刻が 43.5、45.5、48.5、105.5、165.5 分で、`overlapping-cooldown` では 105.5 と 165.5 が 108.5 と 168.5 になる。
+- その発火でキューのルートはどれも `last_fired_at` が更新されるので、2 組が 60 分ごとに交互に発火し続けることはなかった。どの回も、その後の発火の間隔は 60 分だった。
+- 食い違いの 33 は、各ルートの最初の発火の時刻が端末の構成でずれることから出る。`recent-fire` の 49 との差は、上の即時の発火の時刻が t1 − t0 で決まり、t1 − t0 が端末の構成で変わることから出る。
+- 上の growth、worsen、しきい値 1 の growth、spread、school-spread の場面では、3 つの規則で発火の時刻がすべて同じだった。
+- `overlapping-cooldown` と `restamp` はどの場面でも発火の時刻が同じだった。`restamp` は `last_fired_at` を実際の発火と違う時刻にし、3 組目の即時の発火でクールタイムがもう一度始まり直すと、更新した時刻から 60 分で 1 組目をそのクールタイムの途中から数える。測った場面にはこの場合がなかった。
+
+`overlapping-cooldown` を採った（ADR-0146）。数えるルートは今のクールタイムが始まった時刻と `last_fired_at` だけで決まり、どちらも発火でしか変わらないので、クールタイムの途中で変わらない。
+
+同じ変更で、devtools の 38 シナリオは判定と結果がすべて同じだった（`compare after-diversity after-chain-fix` の result-changed=0）。
+
 ## 再実行
 
 ```sh
 uv run python experiments/diversity_refire/compare.py <rule> --prefix <scenario> [--prefix ...]
 ```
 
-`<rule>` は上の 4 つの名前である。
-`compare.py` は Detection の `_diverse_queue_edges` を差し替えて timeline の場面を回し、`_devout/diversity_refire/<rule>/` に各回の記録と `summary.md` を書く。
+`<rule>` は上の 6 つの名前である。
+`compare.py` は Detection の `_diverse_queue_edges` を差し替えて timeline の場面を回し、`_devout/diversity_refire/<rule>/` に各回の記録と `summary.md` を書く。`restamp` は再発火カウントの更新も差し替える。
+2026-12-10 の表は `--out _devout/diversity_refire_chain` で流した。
 記録があれば読み直す。
