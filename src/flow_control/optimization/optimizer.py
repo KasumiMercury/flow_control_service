@@ -1096,19 +1096,29 @@ def _with_relaxed_hints(
     report = replace(result.constraint_report, relaxed_capacity_hints=relaxed)
     if not config.restriction_proposal_enabled:
         return replace(result, constraint_report=report)
-    overloads = _overload_limits(arc_model, inputs, relieved_flow)
-    overloaded = {p.edge_id for p in overloads}
+    overloads = {p.edge_id: p for p in _overload_limits(arc_model, inputs, relieved_flow)}
     kept = tuple(
         p
         for p in result.optimization_result.restriction_proposal
-        if not (p.edge_id in overloaded and p.action is RestrictionAction.RESUME)
+        if p.edge_id not in overloads or _stricter_than(p, overloads[p.edge_id])
     )
     restricted = {p.edge_id for p in kept}
-    restrictions = kept + tuple(p for p in overloads if p.edge_id not in restricted)
+    restrictions = kept + tuple(p for e, p in overloads.items() if e not in restricted)
     return replace(
         result,
         optimization_result=replace(result.optimization_result, restriction_proposal=restrictions),
         constraint_report=report,
+    )
+
+
+def _stricter_than(proposal: RestrictionProposal, overload: RestrictionProposal) -> bool:
+    if proposal.action is RestrictionAction.CLOSE:
+        return True
+    return (
+        proposal.action is RestrictionAction.LIMIT
+        and proposal.limit_value is not None
+        and overload.limit_value is not None
+        and proposal.limit_value <= overload.limit_value
     )
 
 

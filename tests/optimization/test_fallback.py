@@ -319,3 +319,39 @@ def test_capacity_slack_not_used_when_feasible():
     )
     assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
     assert not result.constraint_report.fallback_to_previous
+
+
+def test_overload_limit_replaces_the_resume_of_a_relaxed_capacity_hint():
+    from flow_control.optimization import (
+        RestrictionAction,
+        RestrictionProposal,
+        RestrictionReason,
+    )
+
+    previous = OptimizationResult(
+        restriction_proposal=(
+            RestrictionProposal(_E1, RestrictionAction.LIMIT, 5.0, RestrictionReason.OVERLOAD),
+        ),
+        solver_status=SolverStatus.LIGHTWEIGHT,
+    )
+    result = optimize(
+        _graph_narrow_corridor(capacity=5.0),
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 50.0),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=previous,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=100.0),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    assert [
+        (p.edge_id, p.action, p.reason) for p in result.optimization_result.restriction_proposal
+    ] == [(_E1, RestrictionAction.LIMIT, RestrictionReason.OVERLOAD)]
