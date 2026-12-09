@@ -133,6 +133,50 @@ $$
 - ADR: ADR-0133 は「急増の定式は変えない」と決めているので、定式を変える新しい ADR を起こす。θ=5%/分とキューのしきい値 80 は変えない。
 - 数理 v0 §9.2.1（停滞警戒の計時）と §9.3（履歴が短いときの縮退）は変えない。
 
+## 揺れに見合った下限（2026-12-10）
+
+人の少ない流れでの誤った発火を、急増の値から揺れの大きさを引いてから閾値と比べることで抑えられるかを試した。
+新しい設定値を足さずに作れる下限を 3 通り比べた。いずれも急増の値 $r_e$（現行の傾き ÷ 平均、%/分）を次の値に置き換えて閾値 $\theta$ と比べる。
+
+| 名前 | 置き換えた値 | 揺れの見積もり |
+| --- | --- | --- |
+| `poisson-floor` | $r_e - 100\sqrt{12 / (\bar v_e W')} / W'$ | 通過がポアソン過程なら、$W'$ 分の点列の傾き ÷ 平均の標準誤差は $\sqrt{12/(\bar v_e W')}/W'$ になる。$\bar v_e W'$ は窓の中の人数 |
+| `poisson-floor-2se` | 上の標準誤差の 2 倍を引く | 同じ |
+| `residual-floor` | $r_e$ − 最小二乗の残差から求めた傾きの標準誤差 ÷ $\bar v_e$ × 100 | 点列の残差。カメラの揺れも含む |
+| `residual-floor-resolution` | 上の標準誤差に $\sqrt{n \cdot r / (W' + r)}$ を掛ける（$n$ は点の数、$r$ は観測分解能で venue では 1 分） | 同じ。点の数を観測分解能で数え直す |
+
+`residual-floor` は点の数で標準誤差が変わる。端末 4 台が報告ごとにサイクルを回すと、急増の点列の点は 4 倍になる（`venue-persist-plateau` の 30 分の窓で、端末 1 台では 60 点、4 台では 237〜240 点）。
+4 台では同じ計測が 4 回並ぶので、残差の標準誤差は約半分になり、端末の台数で判定が変わる。`residual-floor-resolution` はこれを観測分解能で数え直したものである。
+`poisson-floor` は点の数によらないが、流量の絶対値を使うので、観測点のゲインを打ち消さない（ADR-0131）。ゲインが $g$ 倍なら下限は $1/\sqrt{g}$ 倍になる。
+
+各 20 回（`results/noise-floor.md`、`results/noise-floor-k4.md`）。遅れは発火した回の中央値（分）。`-` は測っていない。
+
+| 場面 | `base` | `poisson-floor` | `poisson-floor-2se` | `residual-floor` | `residual-floor-resolution` |
+| --- | --- | --- | --- | --- | --- |
+| 誤った発火：`e_j1_j2` に立ち止まり、端末 1 台 | 7/20（8 回） | 3/20（4 回） | 2/20（2 回） | 2/20（2 回） | 2/20（2 回） |
+| 同、4 台がずらして報告 | 4/20（5 回） | 1/20（1 回） | - | - | 0/20 |
+| 同、4 台がそろって報告 | 7/20（8 回） | 3/20（4 回） | - | - | 2/20（2 回） |
+| 同、端末 1 台で `e_j1_j2` の急増が成り立ったサイクル（4820 のうち） | 178 | 53 | 12 | 18 | 3 |
+| 立ち止まりあり、履歴 4 時間：遅れ | 12.2 | 13.2 | 15.0（見逃し 1） | 14.0 | 15.0 |
+| 同、4 台がずらして報告：遅れ | 12.3 | 13.5 | - | - | 14.5 |
+| 立ち止まりあり、履歴 0 分：遅れ | 11.8 | 13.8 | 15.0（見逃し 4） | 14.0（見逃し 1） | 14.5（見逃し 3） |
+| 流量だけ 4 倍：遅れ | 13.8 | 15.0（見逃し 1） | 15.2（見逃し 6） | 15.0（見逃し 3） | 15.2（見逃し 6） |
+| 流量だけ 3 倍の段差：見逃し | 7/20 | 11/20 | 17/20 | 15/20 | 17/20 |
+
+- 変化のないほかの場面（`venue-standing-steady-low-p10`、`venue-steady-*`、`venue-standing-steady-flow`）では、どの案でも誤った発火はなかった。
+- どの下限も人の少ない流れでの誤った発火を 0 にしなかった。`residual-floor-resolution` は急増が成り立ったサイクルを 178 から 3 に減らしたが、残った 3 サイクルのうち 2 つが停滞警戒と重なり、20 回中 2 回発火した。
+- 下限を足すと、人の多い辺でも急増の成立が遅れる。立ち止まりのある場面の最初の発火は 1.0〜2.8 分遅れ、3 倍の段差の見逃しは 7/20 から 11〜17/20 に増えた。
+- 端末の台数による差は `base` にもあり、4 台がずらして報告すると誤った発火が 7/20 から 4/20 になる。オフセットをずらすと辺ごとの計測の窓が変わるためと考えられる（確かめていない）。
+
+### 決められないこと
+
+P2 を満たすには誤った発火を 0 にする必要がある。
+試したのは、急増の値から揺れの標準誤差を引くという 1 つの形だけである。
+その中では、標準誤差 1 つ分の下限（設定値を足さない）は誤った発火を半分以下にしたが 0 にはせず、2 つ分（係数 2 は新しい定数になる）でも 0 にならなかった。
+係数をさらに大きくするか、急増を判定する流量の下限のような別の形を足せば 0 にできるかは、確かめていない。どちらも新しい設定値になり、その値は見逃しと遅れの増え方とのつり合いで決まる。
+このため、急増の定式は変えず、下限を入れるかどうかと、入れるならどの形と強さにするかをユーザーの判断に残す。
+判断の材料は上の表である。たとえば `poisson-floor` を入れると、`e_j1_j2` の誤った発火の回は 7/20 から 3/20 になり、立ち止まりのある場面の最初の発火は約 1 分遅れ、3 倍の段差の見逃しは 7/20 から 11/20 に増える。
+
 ## 前提と限界
 
 - 停滞プロキシは帯の中の歩行者（30 秒の通過数 × 5 m ÷ 1.2 m/s）と、シナリオで与えた立ち止まりの和である。ランナーには容量がなく、混雑から立ち止まりが生まれる因果はない。流量だけの場面では停滞警戒が流量の検出をもう 1 つ重ねただけになるので、立ち止まりのある場面と分けて読む。
@@ -149,12 +193,14 @@ $$
 uv run python experiments/surge_latency/selfcheck.py
 uv run python experiments/surge_latency/study.py --out experiments/surge_latency/results/study
 uv run python experiments/surge_latency/study.py --clean --out experiments/surge_latency/results/clean
+uv run python experiments/surge_latency/study.py --variants base,poisson-floor,poisson-floor-2se,residual-floor --out experiments/surge_latency/results/noise-floor
+uv run python experiments/surge_latency/study.py --variants base,poisson-floor,residual-floor-resolution --scenarios venue-standing-j1j2-steady-low-p10,venue-standing-j1j2-steady-low-p10-k4,venue-standing-j1j2-steady-low-p10-k4-aligned,venue-persist-plateau,venue-persist-plateau-k4,venue-persist-plateau-k4-aligned,venue-surge-step3,venue-surge-ramp4,venue-persist-plateau-hist0,venue-standing-steady-low-p10 --out experiments/surge_latency/results/noise-floor-k4
 ```
 
 | ファイル | 内容 |
 | --- | --- |
 | `_probe.py` | Detection の呼び出しを包み、サイクルと辺ごとに急増の値、(a).1、(a).2、計時の始まり、成立、発火を記録する |
-| `variants.py` | 5 つの定式。`flow_control` の関数を差し替える |
+| `variants.py` | 定式と下限の案。`flow_control` の関数を差し替える |
 | `study.py` | 定式 × 場面 × seed を並列に回し、`results/study.md`（揺れあり、20 回）と `results/clean.md`（揺れなし、1 回）を書く。1 回ごとの結果を `_devout/surge_latency/` に置き、あれば読み直す |
 | `selfcheck.py` | `surge-recent` の式が指数的な増加で増加率を返すこと、段差と流量 0 と点の足りない窓の扱いを確かめる |
 
