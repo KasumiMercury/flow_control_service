@@ -181,16 +181,15 @@ def detect_metric_triggers(
                 )
             )
             triggered_edges.append(edge.edge_id)
-            if basis.p90 is not None:
-                evidences.append(
-                    HighStagnationEvidence(
-                        edge_id=edge.edge_id,
-                        occurred_at=server_time,
-                        stagnation=basis.current,
-                        percentile_threshold=basis.p90,
-                        duration_min=config.high_stagnation_duration_min,
-                    )
+            evidences.append(
+                HighStagnationEvidence(
+                    edge_id=edge.edge_id,
+                    occurred_at=server_time,
+                    stagnation=basis.current,
+                    percentile_threshold=basis.p90,
+                    duration_min=config.high_stagnation_duration_min,
                 )
+            )
             evidences.append(
                 SurgeEvidence(
                     edge_id=edge.edge_id,

@@ -31,7 +31,7 @@ class HighStagnationEvidence:
     edge_id: EdgeID
     occurred_at: datetime
     stagnation: float  # 観測停滞量
-    percentile_threshold: float  # p90 停滞量
+    percentile_threshold: float | None  # p90 停滞量
     duration_min: float  # 発火に要した継続時間 M 分
 
 

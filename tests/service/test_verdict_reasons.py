@@ -205,6 +205,30 @@ def test_stale_queue_discard_is_reported_with_the_dropped_count():
     )
 
 
+def test_combined_fire_without_p90_carries_the_stagnation_without_a_threshold():
+    request = _combined_trigger_request()
+    request = replace(
+        request,
+        history_digest=replace(
+            request.history_digest,
+            arc_stats=(ArcHistoryStat(E, p90_stagnation=None, baseline_stagnation=5.0),),
+        ),
+    )
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    stagnation, surge = _on_the_wire(response).trigger_evidences
+    assert stagnation == TriggerEvidence(
+        TriggerEvidenceSource.HIGH_STAGNATION,
+        NOW,
+        edge_id="e",
+        metric_value=15.0,
+        duration_min=5.0,
+    )
+    assert surge.source is TriggerEvidenceSource.SURGE
+
+
 def _after_fires(count: int) -> DetectionState:
     return DetectionState(
         arc_watch_states=(STAGNATION_WATCH,),
