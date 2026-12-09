@@ -504,6 +504,39 @@ def test_gap_counts_one_interval_toward_persistence(
     ) == [7]
 
 
+def test_gap_shorter_than_the_resolution_counts_only_itself(
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    surge_config: ResolvedConfig,
+    make_combined_firing,
+):
+    state = DetectionState()
+    fired: list[int] = []
+    for second in range(0, 400, 40):
+        now = _TS + timedelta(seconds=second)
+        history, observations, _ = make_combined_firing(edge_id, now, stagnation=15.0)
+        result = detect_metric_triggers(
+            graph=basic_graph,
+            observations=observations,
+            element_states=assess_elements(
+                basic_graph,
+                observations,
+                history,
+                now,
+                stale_after_resolutions=0.25,
+                stale_floor_s=10.0,
+            ),
+            previous_state=state,
+            server_time=now,
+            config=surge_config,
+        )
+        state = result.new_state
+        if edge_id in result.triggered_edges:
+            fired.append(second)
+
+    assert fired == [320]
+
+
 @pytest.mark.parametrize(
     "gap",
     [

@@ -324,7 +324,7 @@ def _resumed_watch_since(
         return None
     gap = server_time - last_held_at
     if gap > consecutive_within:
-        return watch_since + gap - expected_interval
+        return watch_since + max(gap - expected_interval, timedelta(0))
     return watch_since
 
 
