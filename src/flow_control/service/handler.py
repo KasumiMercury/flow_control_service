@@ -14,7 +14,6 @@ from ..detection.diagnostics import (
     PunctureEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
-    QueueScoreEvidence,
     SurgeEvidence,
 )
 from ..detection.diagnostics import TriggerEvidence as DetectionEvidence
@@ -401,13 +400,6 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
                 edge_id=None if item.edge_id is None else item.edge_id.value,
                 node_id=None if item.node_id is None else item.node_id.value,
             )
-        case QueueScoreEvidence():
-            return TriggerEvidence(
-                source,
-                item.occurred_at,
-                metric_value=item.accumulated_score,
-                threshold_value=item.score_threshold,
-            )
         case QueueDiversityEvidence():
             return TriggerEvidence(
                 source,
@@ -541,7 +533,6 @@ def _detection_config(cfg: ServiceConfig) -> DetectionConfig:
         high_stagnation_duration_min=cfg.high_stagnation_duration_min,
         beta=cfg.beta,
         cooldown_duration_min=cfg.cooldown_duration_min,
-        queue_score_threshold=cfg.queue_score_threshold,
         queue_diversity_threshold=cfg.queue_diversity_threshold,
         queue_freshness_min=cfg.queue_freshness_min,
         warmup_duration_min=cfg.warmup_duration_min,

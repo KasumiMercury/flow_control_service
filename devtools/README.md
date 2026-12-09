@@ -124,7 +124,7 @@ uv run python -m devtools graph ./_devout/venue.yaml --out ./_devout   # 読み�
       `surge-fourfold-ramp-at-threshold-10`（同じ流量で**発火しない**）
     - Forecasting モード: `open-mode` / `closed-mode`
     - 状態遷移: `cooldown-skip`（**SKIPPED_COOLDOWN**）/ `cooldown-queued`（**QUEUED**）/
-      `queue-burst-fire`（キュー累積の**統合発火**）/ `warmup-skip`（**SKIPPED_WARMUP**）
+      `queue-burst-fire`（多様性超過の**統合発火**）/ `warmup-skip`（**SKIPPED_WARMUP**）
     - パンク: `puncture-scalar-corridor`（流量が自己 P90 超・滞在の伸び→**パンクトリガー**。
       スカラー区間が OD 推定の盲点であることも同時に示す）
     - 迂回・方向提案: `crossing-detour`（**並行バイパス 2 本へ迂回**）/

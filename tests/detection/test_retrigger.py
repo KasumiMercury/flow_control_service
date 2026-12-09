@@ -303,7 +303,6 @@ def test_detect_queued_trigger_does_not_count(
             surge_rate_threshold_percent_per_min=10.0,
             high_stagnation_duration_min=5.0,
             beta=1.0,
-            queue_score_threshold=5.0,
             queue_diversity_threshold=3,
         ),
         server_time=base_time,

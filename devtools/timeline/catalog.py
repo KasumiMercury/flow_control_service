@@ -140,7 +140,7 @@ WORSEN_ONSET = 52.0
 WORSEN = replace(PLATEAU, then=Shape("ramp", 3.0, WORSEN_ONSET, 5.0))
 WORSEN_STANDING = (*PERSIST_STANDING, Standing("edge:e_j1_hallA", 20.0, WORSEN_ONSET, 5.0))
 MILD = Shape("exp", math.exp(0.06 * 30.0), PERSIST_ONSET, 30.0)
-SCORE_ONLY_DIVERSITY = 99
+NO_DIVERSITY = 99
 CADENCES: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = (
     ("k1-per-report", 1, True, CyclePolicy.PER_REPORT, 30.0),
     ("k4-per-report", 4, True, CyclePolicy.PER_REPORT, 30.0),
@@ -170,7 +170,7 @@ def _held(
                     onset_min=PERSIST_ONSET,
                 ),
                 interval_s=interval_s,
-                config={"queue_diversity_threshold": SCORE_ONLY_DIVERSITY},
+                config={"queue_diversity_threshold": NO_DIVERSITY},
             ),
             SEEDS_PERSIST,
             references=() if f"{prefix}-{suffix}" == reference else (reference,),

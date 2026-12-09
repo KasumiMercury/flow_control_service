@@ -186,7 +186,8 @@ message QueuedTrigger {
   QueuedTriggerKind kind = 1;
   google.protobuf.Timestamp first_fired_at = 2;
   google.protobuf.Timestamp last_fired_at = 3;
-  double accumulated_score = 4;
+  reserved 4;
+  reserved "accumulated_score";
   optional string origin_edge_id = 5;
   optional string origin_node_id = 6;
   optional string snapshot_ref = 7;
@@ -281,7 +282,8 @@ message ResolvedConfig {
   optional double warmup_duration_min = 7;
   optional int32 retrigger_warning_threshold = 8;
   optional int32 retrigger_reset_quiet_cycles = 9;
-  optional double queue_score_threshold = 10;
+  reserved 10;
+  reserved "queue_score_threshold";
   optional int32 queue_diversity_threshold = 11;
   optional double queue_freshness_min = 12;
   repeated string throughput_target_edges = 13;
@@ -758,7 +760,8 @@ enum TriggerEvidenceSource {
   TRIGGER_EVIDENCE_SOURCE_HIGH_STAGNATION = 2;
   TRIGGER_EVIDENCE_SOURCE_PUNCTURE = 3;
   TRIGGER_EVIDENCE_SOURCE_DANGER = 4;
-  TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE = 5;
+  reserved 5;
+  reserved "TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE";
   TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY = 6;
 }
 

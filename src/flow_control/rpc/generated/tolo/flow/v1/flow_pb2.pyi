@@ -196,7 +196,6 @@ class TriggerEvidenceSource(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TRIGGER_EVIDENCE_SOURCE_HIGH_STAGNATION: _ClassVar[TriggerEvidenceSource]
     TRIGGER_EVIDENCE_SOURCE_PUNCTURE: _ClassVar[TriggerEvidenceSource]
     TRIGGER_EVIDENCE_SOURCE_DANGER: _ClassVar[TriggerEvidenceSource]
-    TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE: _ClassVar[TriggerEvidenceSource]
     TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY: _ClassVar[TriggerEvidenceSource]
 
 class FallbackKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
@@ -392,7 +391,6 @@ TRIGGER_EVIDENCE_SOURCE_SURGE: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_HIGH_STAGNATION: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_PUNCTURE: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_DANGER: TriggerEvidenceSource
-TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY: TriggerEvidenceSource
 FALLBACK_KIND_UNSPECIFIED: FallbackKind
 FALLBACK_KIND_REFERENCE_USED: FallbackKind
@@ -737,22 +735,20 @@ class DetectionState(_message.Message):
     def __init__(self, cooldown_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., trigger_queue: _Optional[_Iterable[_Union[QueuedTrigger, _Mapping]]] = ..., arc_watch_states: _Optional[_Iterable[_Union[ArcWatchState, _Mapping]]] = ..., warmup_states: _Optional[_Iterable[_Union[WarmupState, _Mapping]]] = ..., arc_retrigger_counts: _Optional[_Iterable[_Union[RetriggerEntry, _Mapping]]] = ..., consecutive_skip_count: _Optional[int] = ...) -> None: ...
 
 class QueuedTrigger(_message.Message):
-    __slots__ = ("kind", "first_fired_at", "last_fired_at", "accumulated_score", "origin_edge_id", "origin_node_id", "snapshot_ref")
+    __slots__ = ("kind", "first_fired_at", "last_fired_at", "origin_edge_id", "origin_node_id", "snapshot_ref")
     KIND_FIELD_NUMBER: _ClassVar[int]
     FIRST_FIRED_AT_FIELD_NUMBER: _ClassVar[int]
     LAST_FIRED_AT_FIELD_NUMBER: _ClassVar[int]
-    ACCUMULATED_SCORE_FIELD_NUMBER: _ClassVar[int]
     ORIGIN_EDGE_ID_FIELD_NUMBER: _ClassVar[int]
     ORIGIN_NODE_ID_FIELD_NUMBER: _ClassVar[int]
     SNAPSHOT_REF_FIELD_NUMBER: _ClassVar[int]
     kind: QueuedTriggerKind
     first_fired_at: _timestamp_pb2.Timestamp
     last_fired_at: _timestamp_pb2.Timestamp
-    accumulated_score: float
     origin_edge_id: str
     origin_node_id: str
     snapshot_ref: str
-    def __init__(self, kind: _Optional[_Union[QueuedTriggerKind, str]] = ..., first_fired_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., last_fired_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., accumulated_score: _Optional[float] = ..., origin_edge_id: _Optional[str] = ..., origin_node_id: _Optional[str] = ..., snapshot_ref: _Optional[str] = ...) -> None: ...
+    def __init__(self, kind: _Optional[_Union[QueuedTriggerKind, str]] = ..., first_fired_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., last_fired_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., origin_edge_id: _Optional[str] = ..., origin_node_id: _Optional[str] = ..., snapshot_ref: _Optional[str] = ...) -> None: ...
 
 class ArcWatchState(_message.Message):
     __slots__ = ("edge_id", "percentile_breached", "delta_breached", "stagnation_watch_since", "surge_breached", "stagnation_last_held_at")
@@ -873,7 +869,7 @@ class ThresholdSet(_message.Message):
     def __init__(self, surge_rate_threshold_percent_per_min: _Optional[float] = ..., high_stagnation_duration_min: _Optional[float] = ..., beta: _Optional[float] = ..., warmup_duration_min: _Optional[float] = ...) -> None: ...
 
 class ResolvedConfig(_message.Message):
-    __slots__ = ("surge_rate_threshold_percent_per_min", "high_stagnation_duration_min", "beta", "min_window_samples", "cooldown_duration_min", "warmup_duration_min", "retrigger_warning_threshold", "retrigger_reset_quiet_cycles", "queue_score_threshold", "queue_diversity_threshold", "queue_freshness_min", "throughput_target_edges", "optimization_mode", "local_radius_hops", "max_trigger_zones", "greedy_improve_margin", "restriction_proposal_enabled", "tau_danger_threshold", "puncture_trigger_enabled", "forecasting_budget_sec", "detour_budget_sec", "lightweight_opt_budget_sec", "milp_time_limit_sec", "max_consecutive_skips", "solver_seed", "epsilon", "epsilon_0", "big_m_factor", "confidence_weight_floor", "mip_rel_gap", "gravity_alpha", "ipf_max_iter", "ipf_tolerance", "transit_time_prior_sec", "dwell_time_prior_sec", "min_reference_sample_count", "k_shortest_paths", "fallback_eta", "scalar_direction_enabled", "k_shortest_paths_auto", "k_shortest_paths_max", "phase_feedback_enabled", "phase_feedback_candidates", "attribute_tag_priority", "full_weight_hours", "eta_mixing_ratio", "throughput_weights", "throughput_max_per_edge", "two_stage_optimization", "backoff_enabled", "improvement_threshold", "backoff_max_factor", "shadow_extensions", "delta_objective_enabled", "node_detour_enabled", "milp_boundary_control_enabled", "scheduled_inflow_prior_enabled", "log_tenant_id", "delta_min_fraction", "stale_observation_resolutions", "stale_observation_floor_s", "puncture_dwell_ratio_threshold")
+    __slots__ = ("surge_rate_threshold_percent_per_min", "high_stagnation_duration_min", "beta", "min_window_samples", "cooldown_duration_min", "warmup_duration_min", "retrigger_warning_threshold", "retrigger_reset_quiet_cycles", "queue_diversity_threshold", "queue_freshness_min", "throughput_target_edges", "optimization_mode", "local_radius_hops", "max_trigger_zones", "greedy_improve_margin", "restriction_proposal_enabled", "tau_danger_threshold", "puncture_trigger_enabled", "forecasting_budget_sec", "detour_budget_sec", "lightweight_opt_budget_sec", "milp_time_limit_sec", "max_consecutive_skips", "solver_seed", "epsilon", "epsilon_0", "big_m_factor", "confidence_weight_floor", "mip_rel_gap", "gravity_alpha", "ipf_max_iter", "ipf_tolerance", "transit_time_prior_sec", "dwell_time_prior_sec", "min_reference_sample_count", "k_shortest_paths", "fallback_eta", "scalar_direction_enabled", "k_shortest_paths_auto", "k_shortest_paths_max", "phase_feedback_enabled", "phase_feedback_candidates", "attribute_tag_priority", "full_weight_hours", "eta_mixing_ratio", "throughput_weights", "throughput_max_per_edge", "two_stage_optimization", "backoff_enabled", "improvement_threshold", "backoff_max_factor", "shadow_extensions", "delta_objective_enabled", "node_detour_enabled", "milp_boundary_control_enabled", "scheduled_inflow_prior_enabled", "log_tenant_id", "delta_min_fraction", "stale_observation_resolutions", "stale_observation_floor_s", "puncture_dwell_ratio_threshold")
     SURGE_RATE_THRESHOLD_PERCENT_PER_MIN_FIELD_NUMBER: _ClassVar[int]
     HIGH_STAGNATION_DURATION_MIN_FIELD_NUMBER: _ClassVar[int]
     BETA_FIELD_NUMBER: _ClassVar[int]
@@ -882,7 +878,6 @@ class ResolvedConfig(_message.Message):
     WARMUP_DURATION_MIN_FIELD_NUMBER: _ClassVar[int]
     RETRIGGER_WARNING_THRESHOLD_FIELD_NUMBER: _ClassVar[int]
     RETRIGGER_RESET_QUIET_CYCLES_FIELD_NUMBER: _ClassVar[int]
-    QUEUE_SCORE_THRESHOLD_FIELD_NUMBER: _ClassVar[int]
     QUEUE_DIVERSITY_THRESHOLD_FIELD_NUMBER: _ClassVar[int]
     QUEUE_FRESHNESS_MIN_FIELD_NUMBER: _ClassVar[int]
     THROUGHPUT_TARGET_EDGES_FIELD_NUMBER: _ClassVar[int]
@@ -944,7 +939,6 @@ class ResolvedConfig(_message.Message):
     warmup_duration_min: float
     retrigger_warning_threshold: int
     retrigger_reset_quiet_cycles: int
-    queue_score_threshold: float
     queue_diversity_threshold: int
     queue_freshness_min: float
     throughput_target_edges: _containers.RepeatedScalarFieldContainer[str]
@@ -998,7 +992,7 @@ class ResolvedConfig(_message.Message):
     stale_observation_resolutions: float
     stale_observation_floor_s: float
     puncture_dwell_ratio_threshold: float
-    def __init__(self, surge_rate_threshold_percent_per_min: _Optional[float] = ..., high_stagnation_duration_min: _Optional[float] = ..., beta: _Optional[float] = ..., min_window_samples: _Optional[int] = ..., cooldown_duration_min: _Optional[float] = ..., warmup_duration_min: _Optional[float] = ..., retrigger_warning_threshold: _Optional[int] = ..., retrigger_reset_quiet_cycles: _Optional[int] = ..., queue_score_threshold: _Optional[float] = ..., queue_diversity_threshold: _Optional[int] = ..., queue_freshness_min: _Optional[float] = ..., throughput_target_edges: _Optional[_Iterable[str]] = ..., optimization_mode: _Optional[_Union[OptimizationMode, str]] = ..., local_radius_hops: _Optional[int] = ..., max_trigger_zones: _Optional[int] = ..., greedy_improve_margin: _Optional[float] = ..., restriction_proposal_enabled: bool = ..., tau_danger_threshold: _Optional[float] = ..., puncture_trigger_enabled: bool = ..., forecasting_budget_sec: _Optional[float] = ..., detour_budget_sec: _Optional[float] = ..., lightweight_opt_budget_sec: _Optional[float] = ..., milp_time_limit_sec: _Optional[float] = ..., max_consecutive_skips: _Optional[int] = ..., solver_seed: _Optional[int] = ..., epsilon: _Optional[float] = ..., epsilon_0: _Optional[float] = ..., big_m_factor: _Optional[float] = ..., confidence_weight_floor: _Optional[float] = ..., mip_rel_gap: _Optional[float] = ..., gravity_alpha: _Optional[float] = ..., ipf_max_iter: _Optional[int] = ..., ipf_tolerance: _Optional[float] = ..., transit_time_prior_sec: _Optional[float] = ..., dwell_time_prior_sec: _Optional[float] = ..., min_reference_sample_count: _Optional[int] = ..., k_shortest_paths: _Optional[int] = ..., fallback_eta: _Optional[float] = ..., scalar_direction_enabled: bool = ..., k_shortest_paths_auto: bool = ..., k_shortest_paths_max: _Optional[int] = ..., phase_feedback_enabled: bool = ..., phase_feedback_candidates: _Optional[int] = ..., attribute_tag_priority: _Optional[_Iterable[str]] = ..., full_weight_hours: _Optional[float] = ..., eta_mixing_ratio: _Optional[float] = ..., throughput_weights: _Optional[_Union[ThroughputWeights, _Mapping]] = ..., throughput_max_per_edge: _Optional[_Iterable[_Union[EdgeFloat, _Mapping]]] = ..., two_stage_optimization: bool = ..., backoff_enabled: bool = ..., improvement_threshold: _Optional[float] = ..., backoff_max_factor: _Optional[int] = ..., shadow_extensions: _Optional[_Iterable[str]] = ..., delta_objective_enabled: bool = ..., node_detour_enabled: bool = ..., milp_boundary_control_enabled: bool = ..., scheduled_inflow_prior_enabled: bool = ..., log_tenant_id: bool = ..., delta_min_fraction: _Optional[float] = ..., stale_observation_resolutions: _Optional[float] = ..., stale_observation_floor_s: _Optional[float] = ..., puncture_dwell_ratio_threshold: _Optional[float] = ...) -> None: ...
+    def __init__(self, surge_rate_threshold_percent_per_min: _Optional[float] = ..., high_stagnation_duration_min: _Optional[float] = ..., beta: _Optional[float] = ..., min_window_samples: _Optional[int] = ..., cooldown_duration_min: _Optional[float] = ..., warmup_duration_min: _Optional[float] = ..., retrigger_warning_threshold: _Optional[int] = ..., retrigger_reset_quiet_cycles: _Optional[int] = ..., queue_diversity_threshold: _Optional[int] = ..., queue_freshness_min: _Optional[float] = ..., throughput_target_edges: _Optional[_Iterable[str]] = ..., optimization_mode: _Optional[_Union[OptimizationMode, str]] = ..., local_radius_hops: _Optional[int] = ..., max_trigger_zones: _Optional[int] = ..., greedy_improve_margin: _Optional[float] = ..., restriction_proposal_enabled: bool = ..., tau_danger_threshold: _Optional[float] = ..., puncture_trigger_enabled: bool = ..., forecasting_budget_sec: _Optional[float] = ..., detour_budget_sec: _Optional[float] = ..., lightweight_opt_budget_sec: _Optional[float] = ..., milp_time_limit_sec: _Optional[float] = ..., max_consecutive_skips: _Optional[int] = ..., solver_seed: _Optional[int] = ..., epsilon: _Optional[float] = ..., epsilon_0: _Optional[float] = ..., big_m_factor: _Optional[float] = ..., confidence_weight_floor: _Optional[float] = ..., mip_rel_gap: _Optional[float] = ..., gravity_alpha: _Optional[float] = ..., ipf_max_iter: _Optional[int] = ..., ipf_tolerance: _Optional[float] = ..., transit_time_prior_sec: _Optional[float] = ..., dwell_time_prior_sec: _Optional[float] = ..., min_reference_sample_count: _Optional[int] = ..., k_shortest_paths: _Optional[int] = ..., fallback_eta: _Optional[float] = ..., scalar_direction_enabled: bool = ..., k_shortest_paths_auto: bool = ..., k_shortest_paths_max: _Optional[int] = ..., phase_feedback_enabled: bool = ..., phase_feedback_candidates: _Optional[int] = ..., attribute_tag_priority: _Optional[_Iterable[str]] = ..., full_weight_hours: _Optional[float] = ..., eta_mixing_ratio: _Optional[float] = ..., throughput_weights: _Optional[_Union[ThroughputWeights, _Mapping]] = ..., throughput_max_per_edge: _Optional[_Iterable[_Union[EdgeFloat, _Mapping]]] = ..., two_stage_optimization: bool = ..., backoff_enabled: bool = ..., improvement_threshold: _Optional[float] = ..., backoff_max_factor: _Optional[int] = ..., shadow_extensions: _Optional[_Iterable[str]] = ..., delta_objective_enabled: bool = ..., node_detour_enabled: bool = ..., milp_boundary_control_enabled: bool = ..., scheduled_inflow_prior_enabled: bool = ..., log_tenant_id: bool = ..., delta_min_fraction: _Optional[float] = ..., stale_observation_resolutions: _Optional[float] = ..., stale_observation_floor_s: _Optional[float] = ..., puncture_dwell_ratio_threshold: _Optional[float] = ...) -> None: ...
 
 class ThroughputWeights(_message.Message):
     __slots__ = ("trigger_origin", "detour_path", "operator_set")

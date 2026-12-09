@@ -120,5 +120,5 @@ explained は次のとおり判定する。
 
 `<cadence>` は `k1-per-report`、`k4-per-report`、`k4-aligned-per-report`、`k4-fixed30`、`k4-fixed15` の 5 通りで、どれも `k1-per-report` と発火時刻を比べる。
 `k4-fixed15` は 15 秒ごとにサイクルを回し、Observation を 2 つ動かしたときの近似とする。
-growth、worsen、mild の組は多様性の条件が成り立たないようにし（`queue_diversity_threshold` を 99 にする）、キューのスコアによる即時の発火だけを測る。
-hot path の 4 辺がそろって条件を満たすと、スコアより先に多様性の条件でクールタイム中の即時の発火が起きるためである。
+growth、worsen、mild の組は多様性の条件が成り立たないようにする（`queue_diversity_threshold` を 99 にする）。
+hot path の 4 辺がそろって条件を満たすと多様性の条件でクールタイム中に発火するので、ほかの規則で発火し直すかを分けて測るためである。

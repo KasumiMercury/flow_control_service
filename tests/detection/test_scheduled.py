@@ -53,12 +53,11 @@ def _scheduled(target_id: str, at: datetime) -> Event:
     return Event(kind=EventKind.SCHEDULED_INFLOW, target_id=target_id, occurred_at=at)
 
 
-def _queued(edge: str, at: datetime, *, score: float = 1.0) -> QueuedTrigger:
+def _queued(edge: str, at: datetime) -> QueuedTrigger:
     return QueuedTrigger(
         kind=QueuedTriggerKind.SURGE,
         first_fired_at=at,
         last_fired_at=at,
-        accumulated_score=score,
         origin_edge_id=EdgeID(edge),
     )
 

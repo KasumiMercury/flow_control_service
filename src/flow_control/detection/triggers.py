@@ -22,7 +22,6 @@ from .diagnostics import (
     PunctureEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
-    QueueScoreEvidence,
     SkippedJudgements,
     SurgeEvidence,
     TriggerEvidence,
@@ -173,15 +172,11 @@ def detect_metric_triggers(
             )
 
         if basis is not None and surge_rate is not None and stag.established and surge_breached:
-            stag_ratio = _stagnation_ratio(basis, config.beta, config.epsilon_0)
-            demand_ratio = _demand_ratio(surge_rate, surge_threshold)
-            score = stag_ratio if demand_ratio is None else max(stag_ratio, demand_ratio)
             fired_triggers.append(
                 FiredTrigger(
                     kind=QueuedTriggerKind.HIGH_STAGNATION,
                     fired_at=server_time,
                     origin_edge_id=edge.edge_id,
-                    score=score,
                     snapshot_ref=observations.snapshot_ref,
                 )
             )
@@ -223,7 +218,6 @@ def detect_metric_triggers(
                         kind=QueuedTriggerKind.PUNCTURE,
                         fired_at=server_time,
                         origin_edge_id=edge.edge_id,
-                        score=dwell_ratio / kappa,
                         snapshot_ref=observations.snapshot_ref,
                     )
                 )
@@ -356,22 +350,6 @@ def _build_watch_state(
     )
 
 
-def _stagnation_ratio(basis: StagnationBasis, beta: float, epsilon_0: float) -> float:
-    # 組合せ発火の停滞系スコア。p90 ありは s/p90、縮退時は相対増分/β
-    if basis.p90 is not None and basis.p90 > EPSILON_FLOW:
-        return basis.current / basis.p90
-    if beta > EPSILON_FLOW:
-        return ((basis.current - basis.recent) / (basis.baseline + epsilon_0)) / beta
-    return 1.0
-
-
-def _demand_ratio(surge_rate: float, surge_threshold: float) -> float | None:
-    # 組合せ発火の需要系スコア。急増が成立したときの傾き比
-    if surge_threshold > EPSILON_FLOW:
-        return surge_rate / surge_threshold
-    return None
-
-
 def _puncture_dwell_ratio(basis: PunctureBasis) -> float | None:
     if basis.flow <= EPSILON_FLOW or basis.flow < basis.flow_p90:
         return None
@@ -426,7 +404,6 @@ class FiredTrigger:
     fired_at: datetime
     origin_edge_id: EdgeID | None = None
     origin_node_id: NodeID | None = None
-    score: float = 1.0
     snapshot_ref: str | None = None  # 検出時の観測スナップショット識別子
 
 
@@ -467,17 +444,13 @@ def evaluate_cooldown(
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
             merged_queue = _merge_into_queue(previous_state.trigger_queue, normal_triggers)
-            if _queue_exceeds_score(merged_queue, config) or _queue_is_diverse(
-                merged_queue, config
-            ):
-                # スコア超過 or 多様性超過
-                queue_evidences = _queue_fire_evidences(merged_queue, config, server_time)
+            if _queue_is_diverse(merged_queue, config):
                 decision = _fire(
                     previous_state,
                     server_time,
                     config,
                     merged_queue,
-                    evidences=queue_evidences,
+                    evidences=(_queue_diversity_evidence(merged_queue, config, server_time),),
                 )
                 # abort: キュー追加は副作用でない（消化はしない）・cooldown 据え置き
                 abort = replace(previous_state, trigger_queue=merged_queue)
@@ -579,33 +552,16 @@ def _queue_fresh(
     )
 
 
-def _queue_fire_evidences(
+def _queue_diversity_evidence(
     queue: tuple[QueuedTrigger, ...],
     config: ResolvedConfig,
     server_time: datetime,
-) -> tuple[TriggerEvidence, ...]:
-    evidences: list[TriggerEvidence] = []
-    if _queue_exceeds_score(queue, config):
-        total = sum(entry.accumulated_score for entry in queue)
-        evidences.append(
-            QueueScoreEvidence(
-                occurred_at=server_time,
-                accumulated_score=total,
-                score_threshold=config.queue_score_threshold,
-            )
-        )
-    if _queue_is_diverse(queue, config):
-        distinct = len(
-            {entry.origin_edge_id for entry in queue if entry.origin_edge_id is not None}
-        )
-        evidences.append(
-            QueueDiversityEvidence(
-                occurred_at=server_time,
-                distinct_origin_count=distinct,
-                diversity_threshold=config.queue_diversity_threshold,
-            )
-        )
-    return tuple(evidences)
+) -> QueueDiversityEvidence:
+    return QueueDiversityEvidence(
+        occurred_at=server_time,
+        distinct_origin_count=len(_distinct_queue_edges(queue)),
+        diversity_threshold=config.queue_diversity_threshold,
+    )
 
 
 def _merge_into_queue(
@@ -621,7 +577,6 @@ def _merge_into_queue(
                     kind=trigger.kind,
                     first_fired_at=trigger.fired_at,
                     last_fired_at=trigger.fired_at,
-                    accumulated_score=trigger.score,
                     origin_edge_id=trigger.origin_edge_id,
                     origin_node_id=trigger.origin_node_id,
                     snapshot_ref=trigger.snapshot_ref,
@@ -633,7 +588,6 @@ def _merge_into_queue(
                 kind=existing.kind,
                 first_fired_at=existing.first_fired_at,
                 last_fired_at=trigger.fired_at,
-                accumulated_score=existing.accumulated_score + trigger.score,
                 origin_edge_id=existing.origin_edge_id,
                 origin_node_id=existing.origin_node_id,
                 snapshot_ref=trigger.snapshot_ref,  # last_fired_at と整合
@@ -651,14 +605,12 @@ def _find_same_route(queue: list[QueuedTrigger], trigger: FiredTrigger) -> int |
     return None
 
 
-def _queue_exceeds_score(queue: tuple[QueuedTrigger, ...], config: ResolvedConfig) -> bool:
-    total = sum(entry.accumulated_score for entry in queue)
-    return total > config.queue_score_threshold
+def _distinct_queue_edges(queue: tuple[QueuedTrigger, ...]) -> set[EdgeID]:
+    return {entry.origin_edge_id for entry in queue if entry.origin_edge_id is not None}
 
 
 def _queue_is_diverse(queue: tuple[QueuedTrigger, ...], config: ResolvedConfig) -> bool:
-    distinct_edges = {entry.origin_edge_id for entry in queue if entry.origin_edge_id is not None}
-    return len(distinct_edges) > config.queue_diversity_threshold
+    return len(_distinct_queue_edges(queue)) > config.queue_diversity_threshold
 
 
 # origin_edge_id / origin_node_id を持つトリガー (QueuedTrigger / FiredTrigger) の共通形

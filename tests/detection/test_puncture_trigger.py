@@ -90,7 +90,6 @@ def test_fires_when_flow_reaches_its_p90_and_dwell_stretches_at_any_common_gain(
     assert result.triggered_edges == (edge_id,)
     (trigger,) = result.fired_triggers
     assert trigger.kind is QueuedTriggerKind.PUNCTURE
-    assert trigger.score == pytest.approx(1.8 / 1.5)
     (evidence,) = result.evidences
     assert isinstance(evidence, PunctureEvidence)
     assert (evidence.edge_id, evidence.flow_p90, evidence.dwell_ratio_threshold) == (

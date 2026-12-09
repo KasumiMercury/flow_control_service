@@ -351,9 +351,9 @@ def test_state_transition_scenarios_reach_expected_verdict(
     assert detection.verdict_hint.value == expected_verdict
 
 
-def test_queue_burst_fire_reports_queue_score_evidence() -> None:
+def test_queue_burst_fire_reports_queue_diversity_evidence() -> None:
     from flow_control.detection import detect
-    from flow_control.detection.diagnostics import QueueScoreEvidence
+    from flow_control.detection.diagnostics import QueueDiversityEvidence
 
     scen = scenarios.get_scenario("queue-burst-fire")
     detection = detect(
@@ -367,7 +367,7 @@ def test_queue_burst_fire_reports_queue_score_evidence() -> None:
         config=scen.configs.detection,
         server_time=scen.server_time,
     )
-    assert any(isinstance(e, QueueScoreEvidence) for e in detection.evidences)
+    assert any(isinstance(e, QueueDiversityEvidence) for e in detection.evidences)
 
 
 def test_fuzz_summary_counts_coverage(tmp_path: Path) -> None:

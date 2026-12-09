@@ -27,7 +27,6 @@ def _config(
     *,
     surge_threshold: float = 10.0,
     cooldown_min: float = 60.0,
-    score_threshold: float = 5.0,
     diversity_threshold: int = 3,
 ) -> ResolvedConfig:
     return ResolvedConfig(
@@ -35,7 +34,6 @@ def _config(
         high_stagnation_duration_min=5.0,
         beta=1.0,
         cooldown_duration_min=cooldown_min,
-        queue_score_threshold=score_threshold,
         queue_diversity_threshold=diversity_threshold,
     )
 
@@ -190,7 +188,7 @@ def test_trigger_in_cooldown_is_queued(
         element_states=assess_elements(basic_graph, observations, history, base_time),
         previous_state=previous,
         events=(),
-        config=_config(score_threshold=5.0, diversity_threshold=3),
+        config=_config(diversity_threshold=3),
         server_time=base_time,
     )
 
@@ -223,7 +221,7 @@ def test_queued_trigger_carries_observation_snapshot_ref(
         element_states=assess_elements(basic_graph, observations, history, base_time),
         previous_state=previous,
         events=(),
-        config=_config(score_threshold=5.0, diversity_threshold=3),
+        config=_config(diversity_threshold=3),
         server_time=base_time,
     )
 

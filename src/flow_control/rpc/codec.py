@@ -352,7 +352,6 @@ _TRIGGER_EVIDENCE_SOURCE_TO_WIRE = {
     TriggerEvidenceSource.HIGH_STAGNATION: pb.TRIGGER_EVIDENCE_SOURCE_HIGH_STAGNATION,
     TriggerEvidenceSource.PUNCTURE: pb.TRIGGER_EVIDENCE_SOURCE_PUNCTURE,
     TriggerEvidenceSource.DANGER: pb.TRIGGER_EVIDENCE_SOURCE_DANGER,
-    TriggerEvidenceSource.QUEUE_SCORE: pb.TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE,
     TriggerEvidenceSource.QUEUE_DIVERSITY: pb.TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY,
 }
 _TRIGGER_EVIDENCE_SOURCE_FROM_WIRE = {v: k for k, v in _TRIGGER_EVIDENCE_SOURCE_TO_WIRE.items()}
@@ -824,7 +823,6 @@ def _decode_history(value: pb.HistoryDigest) -> HistoryDigest:
 def _encode_queued_trigger(value: QueuedTrigger) -> pb.QueuedTrigger:
     result = pb.QueuedTrigger(
         kind=_enum_to_wire(value.kind, _QUEUED_TRIGGER_KIND_TO_WIRE, "queued trigger kind"),
-        accumulated_score=_finite(value.accumulated_score, "queued_trigger.accumulated_score"),
     )
     _copy_timestamp(result, "first_fired_at", value.first_fired_at, "queued_trigger.first_fired_at")
     _copy_timestamp(result, "last_fired_at", value.last_fired_at, "queued_trigger.last_fired_at")
@@ -844,7 +842,6 @@ def _decode_queued_trigger(value: pb.QueuedTrigger) -> QueuedTrigger:
         kind=_required_enum(value, "kind", _QUEUED_TRIGGER_KIND_FROM_WIRE, "queued trigger kind"),
         first_fired_at=_decode_required_datetime(value, "first_fired_at"),
         last_fired_at=_decode_required_datetime(value, "last_fired_at"),
-        accumulated_score=_finite(value.accumulated_score, "queued_trigger.accumulated_score"),
         origin_edge_id=None if origin_edge is None else EdgeID(origin_edge),
         origin_node_id=None if origin_node is None else NodeID(origin_node),
         snapshot_ref=_optional_string(value, "snapshot_ref"),
@@ -1113,7 +1110,6 @@ def _encode_config(value: ResolvedConfig) -> pb.ResolvedConfig:
         ("warmup_duration_min", value.warmup_duration_min),
         ("retrigger_warning_threshold", value.retrigger_warning_threshold),
         ("retrigger_reset_quiet_cycles", value.retrigger_reset_quiet_cycles),
-        ("queue_score_threshold", value.queue_score_threshold),
         ("queue_diversity_threshold", value.queue_diversity_threshold),
         ("queue_freshness_min", value.queue_freshness_min),
         ("stale_observation_resolutions", value.stale_observation_resolutions),
@@ -1208,7 +1204,6 @@ def _decode_config(value: pb.ResolvedConfig) -> ResolvedConfig:
         warmup_duration_min=_required_float(value, "warmup_duration_min"),
         retrigger_warning_threshold=_required_int(value, "retrigger_warning_threshold"),
         retrigger_reset_quiet_cycles=_required_int(value, "retrigger_reset_quiet_cycles"),
-        queue_score_threshold=_required_float(value, "queue_score_threshold"),
         queue_diversity_threshold=_required_int(value, "queue_diversity_threshold"),
         queue_freshness_min=_optional_float(value, "queue_freshness_min"),
         stale_observation_resolutions=_required_float(value, "stale_observation_resolutions"),

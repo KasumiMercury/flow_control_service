@@ -39,7 +39,6 @@ class TriggerEvidenceSource(str, Enum):
     HIGH_STAGNATION = "HIGH_STAGNATION"
     PUNCTURE = "PUNCTURE"  # 前処理 P 由来
     DANGER = "DANGER"
-    QUEUE_SCORE = "QUEUE_SCORE"
     QUEUE_DIVERSITY = "QUEUE_DIVERSITY"
 
 

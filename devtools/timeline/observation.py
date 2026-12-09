@@ -412,7 +412,6 @@ def default_flow_config() -> pb.ResolvedConfig:
         warmup_duration_min=60,
         retrigger_warning_threshold=3,
         retrigger_reset_quiet_cycles=3,
-        queue_score_threshold=80,
         queue_diversity_threshold=3,
         optimization_mode=pb.OPTIMIZATION_MODE_LIGHTWEIGHT,
         local_radius_hops=2,
