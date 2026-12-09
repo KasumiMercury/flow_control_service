@@ -445,6 +445,19 @@ def _scenarios() -> list[TimelineScenario]:
             SEEDS_STEADY,
         ),
         TimelineScenario(
+            "venue-standing-j1j2-steady-low-p10",
+            "P2",
+            _venue(
+                "venue-standing-j1j2-steady-low-p10",
+                standing=(Standing("edge:e_j1_j2", 5.0, ONSET, 5.0),),
+                duration_min=120.0,
+                onset_min=None,
+                noise="p10",
+                scale=5.0 / 12.0,
+            ),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
             "venue-steady-cold",
             "P2 P4",
             _venue("venue-steady-cold", history_min=0.0, duration_min=120.0, onset_min=None),
