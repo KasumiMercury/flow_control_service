@@ -92,23 +92,24 @@ B3 rows come from the full `queue-score` run. Breaks count refires less than 60 
 
 ### First refire offset
 
-Among seeds whose first proposal agreed with `k1-per-report` within 1 min, the first refire minus `k1-per-report`'s.
+Among seeds whose first proposal agreed with `k1-per-report` within 1 min, the time from the proposal to the first refire minus `k1-per-report`'s.
+Subtracting the interval, not the refire time, keeps the offset of the first proposal out of the number.
 
-| candidate | cadence | seeds with first proposal within 1 min of k1 | first refire minus k1's, min (median [min-max]) |
+| candidate | cadence | seeds with first proposal within 1 min of k1 | (refire - proposal) minus k1's, min (median [min-max]) |
 |---|---|---|---|
-| B0 | k4-per-report | 7 | -1.62 [-4.12 to +1.62] |
-| B0 | k4-aligned-per-report | 9 | -0.50 [-2.50 to +1.00] |
-| B0 | k4-fixed30 | 7 | -0.50 [-3.00 to +0.00] |
-| B0 | k4-fixed15 | 7 | -1.25 [-3.75 to +2.25] |
-| B1 | k4-per-report | 7 | +0.50 [-4.38 to +1.62] |
-| B1 | k4-aligned-per-report | 9 | +2.00 [-1.50 to +3.00] |
-| B1 | k4-fixed30 | 7 | +0.00 [-4.50 to +2.00] |
-| B1 | k4-fixed15 | 7 | +0.50 [-4.50 to +1.75] |
-| B2 | k4-aligned-per-report | 9 | +2.00 [+1.00 to +3.00] |
-| B3 | k4-per-report | 7 | -0.62 [-1.00 to +0.75] |
-| B3 | k4-aligned-per-report | 9 | +0.50 [+0.00 to +0.50] |
-| B3 | k4-fixed30 | 7 | -0.50 [-1.00 to +0.50] |
-| B3 | k4-fixed15 | 7 | -0.50 [-1.00 to +0.75] |
+| B0 | k4-per-report | 7 | -1.12 [-3.12 to +2.25] |
+| B0 | k4-aligned-per-report | 9 | -1.00 [-2.50 to +1.00] |
+| B0 | k4-fixed30 | 7 | +0.00 [-2.00 to +0.50] |
+| B0 | k4-fixed15 | 7 | -1.00 [-2.75 to +2.75] |
+| B1 | k4-per-report | 7 | +1.25 [-5.12 to +2.25] |
+| B1 | k4-aligned-per-report | 9 | +1.50 [-1.50 to +2.50] |
+| B1 | k4-fixed30 | 7 | +0.50 [-5.00 to +2.50] |
+| B1 | k4-fixed15 | 7 | +1.00 [-5.25 to +2.25] |
+| B2 | k4-aligned-per-report | 9 | +1.50 [+1.00 to +2.50] |
+| B3 | k4-per-report | 7 | +0.00 [+0.00 to +0.00] |
+| B3 | k4-aligned-per-report | 9 | +0.00 [+0.00 to +0.00] |
+| B3 | k4-fixed30 | 7 | +0.00 [+0.00 to +0.00] |
+| B3 | k4-fixed15 | 7 | +0.00 [+0.00 to +0.00] |
 
 ### Persist and diversity rows
 
@@ -132,13 +133,15 @@ Among seeds whose first proposal agreed with `k1-per-report` within 1 min, the f
 
 ## Choice
 
-B3, decided by P1, with P2 ruling out B2 and P7 favouring B3 over B1.
+B3, decided by P7 between B1 and B3. P2 rules out B2, and B1's P1 result as implemented also favours B3.
 
-- P1. Among seeds whose first proposal agreed with `k1-per-report` within 1 min, the first refire moved with the cadence by −4.1 to +2.3 min under B0 and −4.5 to +3.0 min under B1, against −1.0 to +0.75 min under B3 (table "First refire offset").
+- P1. Among seeds whose first proposal agreed with `k1-per-report` within 1 min, the time from the proposal to the first refire moved with the cadence by −3.12 to +2.75 min under B0 and −5.25 to +2.50 min under B1 (table "First refire offset").
+  Under B3 it did not move: with the diversity rule off, the refire is always the first cycle after the cooldown end.
   B1 integrates score over time, so the cycle spacing cancels, but the integrand does not: with four aligned devices in per-report mode, Observation runs four cycles at the same timestamp, one after each report.
-  Only the first of them receives elapsed time, and its snapshot holds one fresh report out of four.
-  Ten minutes after the proposal the aligned queue score was 0.85× the single-device one (median over the 9 seeds whose first proposal matched; 0.97 staggered, 1.01 fixed30), and the first refire came 2.0 min later (median).
-  Flow Control cannot tell which of the same-timestamp cycles is the last one, so this is inherent to score × elapsed under per-report ties, not a defect of the switch.
+  In the measured switch only the first of them receives elapsed time, and its snapshot holds one fresh report out of four.
+  Ten minutes after the proposal the aligned queue score was 0.85× the single-device one (median over the 9 seeds whose first proposal matched), and the interval to the first refire was 1.5 min longer (median).
+  Staggered devices and fixed30 kept the ratio near 1 (0.97 and 1.01) yet spread as widely, down to −5.12 and −5.00 min.
+  A different crediting rule for same-timestamp cycles was not tried.
 - P2. B2 broke the cooldown in 10 of 10 `venue-mild-k1-per-report` runs and refired before the worsening in 6 of 10 `venue-worsen-k1-per-report` runs. B0, B1 and B3 never broke the cooldown in mild, worsen or the persist rows.
 - P7. B3 removes `queue_score_threshold`. B1 would keep it with a new unit (score·min) and needs a new proto field so an old Observation's 80 is not read as 80 score·min, plus a verdict-dependent watch reset in two Detection modules.
 - §4.3 intent. Only B2 refired soon after the 3× step (10 min), and it also refired without any worsening. B0, B1 and B3 fired at the cooldown end, about 40 min after the step. No score candidate captures "clear worsening".
