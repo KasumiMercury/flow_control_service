@@ -137,7 +137,7 @@ def test_forward_propagation_terminates_at_mixed_dead_end_without_occupancy() ->
 
     gate(境界) -e-in-j1-> j1 -e-j1-hallA-> hallA(MIXED, 出口流量 0)
                              -e-j1-hallB-> hallB(MIXED) -e-hallB-j2-> j2 -e-j2-out-> out(境界)
-    hallA 流入 75・流出 0 → stay=75 で gate→hallA=75。gate→out=5 は ext→ext で除外
+    hallA 流入 75・流出 0 → stay=75 で gate→hallA=75。hallB を通り抜ける gate→out=5 も残る
     """
     graph = Graph(
         nodes=(
@@ -174,7 +174,8 @@ def test_forward_propagation_terminates_at_mixed_dead_end_without_occupancy() ->
     result = _run(graph, observations, _config(), is_open_mode=True)
 
     assert [(od.origin.value, od.destination.value, od.demand) for od in result.od_matrix] == [
-        ("gate", "hallA", pytest.approx(75.0))
+        ("gate", "hallA", pytest.approx(75.0)),
+        ("gate", "out", pytest.approx(5.0)),
     ]
     assert _resolution(result, "hallA").mode == ODResolutionMode.TURNING_EXACT
 
@@ -230,8 +231,8 @@ def test_forward_propagation_absorbs_dead_end_exit_boundary() -> None:
     assert _resolution(result, "x").mode == ODResolutionMode.TURNING_EXACT
 
 
-def test_forward_propagation_excludes_boundary_to_boundary() -> None:
-    """Open モードの ext→ext（境界生成→境界吸収）は前方伝播後に除外"""
+def test_forward_propagation_keeps_boundary_to_boundary() -> None:
+    """Open モードの ext→ext（境界生成→境界吸収）も OD に残る"""
     graph = Graph(
         nodes=(
             _node("ent", NodeKind.TRANSIT_ONLY, boundary=True),
@@ -246,7 +247,9 @@ def test_forward_propagation_excludes_boundary_to_boundary() -> None:
 
     result = _run(graph, observations, _config(), is_open_mode=True)
 
-    assert result.od_matrix == ()
+    assert [(od.origin.value, od.destination.value, od.demand) for od in result.od_matrix] == [
+        ("ent", "ex", pytest.approx(10.0))
+    ]
 
 
 def test_ipf_doubly_constrained_satisfies_both_marginals() -> None:
@@ -481,13 +484,8 @@ def test_delta_min_cut_without_reattribution(scale: float) -> None:
     assert _require(result.od_matrix, "s", "t1").demand == pytest.approx(9.9 * scale)
 
 
-def test_excluded_pair_demand_is_not_reattributed() -> None:
-    """除外ペア（ext→ext）の需要を残存目的地へ付け替えない
-
-    境界 s から t1(内部, 吸収 10)・ex(境界, 吸収 20) へ流れるが、s→ex は
-    ext→ext で対象外。除外された 20 を δ(s,t1) へ付け替えず 10 のままとする
-    （付け替えると内部目的地の需要が水増しされ提案が歪む）
-    """
+def test_boundary_to_boundary_and_internal_destination_split_the_origin() -> None:
+    """境界 s の生成 30 は t1(内部, 吸収 10) と ex(境界, 吸収 20) に分かれる"""
     graph = Graph(
         nodes=(
             _node("s", NodeKind.TRANSIT_ONLY, boundary=True),
@@ -510,10 +508,8 @@ def test_excluded_pair_demand_is_not_reattributed() -> None:
 
     result = _run(graph, observations, _config(), is_open_mode=True)
 
-    assert _find(result.od_matrix, "s", "ex") is None
-    od_t1 = _find(result.od_matrix, "s", "t1")
-    if od_t1 is not None:
-        assert od_t1.demand == pytest.approx(10.0, rel=0.05)
+    assert _require(result.od_matrix, "s", "ex").demand == pytest.approx(20.0)
+    assert _require(result.od_matrix, "s", "t1").demand == pytest.approx(10.0)
 
 
 def test_open_mode_releasing_mixed_node_is_origin() -> None:

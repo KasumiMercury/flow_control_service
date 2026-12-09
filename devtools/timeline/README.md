@@ -19,7 +19,7 @@ uv run python -m devtools timeline compare <base> <against>
 
 | 型 | 内容 |
 | --- | --- |
-| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves） |
+| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves、pulse） |
 | `Standing` | 辺またはノードに立ち止まる人数と、その立ち上がり |
 | `Device` | 端末 ID、受け持つアンカー（`edge:<id>` または `node:<id>`）、報告の周期、オフセット、遅れの幅 |
 | `CyclePolicy` | `PER_REPORT`（報告ごとにサイクル、現在の Observation）または `FIXED_INTERVAL`（一定間隔） |
@@ -107,9 +107,12 @@ explained は次のとおり判定する。
 | シナリオ | 確かめる性質 | 内容 |
 | --- | --- | --- |
 | `venue-steady-noise` | P2、P3 | 変化なし、揺れあり、120 分 |
+| `venue-steady-dwell` | P3 | `venue-steady-noise` に、hallA で終わる流れ（in→hallA）と hallA から始まる流れ（hallA→out）を 6 人/分ずつ足す。hallA の人数は一定のままで、留まる人が入れ替わる |
 | `venue-surge-ramp4`、`venue-surge-step3` | 検出の遅れ | 30 分から hallA を通る流れが 15 分で 4 倍、または 3 倍の段差。始まりから 60 分を測る |
 | `venue-surge-ramp4-hist15`、`-hist0` | P4 | 上の 4 倍を、開始前の履歴 15 分と 0 分で |
 | `venue-persist-k{1,4}-{per-report,fixed30}[-clean]` | P1、P2 | 20 分から、hallA を通る流れが 15 分で 4 倍まで上がって元に戻る波を 30 分ごとに繰り返し、`e_j1_hallA` に 5 人が立ち止まる状態が 120 分続く。1 台と、オフセットをずらした 4 台。`-clean` は揺れなし |
 | `venue-persist-k4-aligned-per-report[-clean]` | P1 | 上の 4 台をオフセットなしで。計測は 1 台のときと同じになり、違いはサイクルの回数だけになる |
 | `venue-persist-plateau` | P2 | 波でなく、4 倍に上がったまま 120 分続く |
 | `school-steady-noise` | P2、P3 | school で、北階段で 6 階へ上がり南階段で戻る流れ（MER-414） |
+| `venue-fill-drain[-clean]` | P3 | `venue-steady-noise` に、30 分から 10 分間 in→hallA を 6 人/分足して hallA に 60 人ためる。60 分から 10 分間 hallA→out を 6 人/分足して同じ 60 人をはけさせる |
+| `ring-transfer[-clean]` | P3 | Closed モードの `closed-ring`。n0 と n3 の間を 10 人/分ずつ行き来する流れに、30 分から 10 分間 n0→n3 を 6 人/分、60 分から 10 分間 n3→n0 を 6 人/分足し、60 人を移す |

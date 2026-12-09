@@ -239,12 +239,12 @@ def test_forecast_mode_none_matches_graph_derivation() -> None:
 
 
 def test_forecast_mode_overrides_graph_derivation() -> None:
-    # 境界→境界のみのグラフは graph 由来では OPEN（ext→ext 除外で OD 空）だが、
-    # mode=CLOSED を渡すと除外されず OD が生成される（mode が導出を上書きする）
+    # 境界→境界のみのグラフは graph 由来では OPEN で、退出境界が外部流出を吸収して OD が立つ。
+    # mode=CLOSED を渡すと境界は吸収先にならず OD は空になる（mode が導出を上書きする）
     graph = Graph(
         nodes=(
             _node("ent", NodeKind.TRANSIT_ONLY, boundary=True),
-            _node("ex", NodeKind.GOAL, boundary=True),
+            _node("ex", NodeKind.TRANSIT_ONLY, boundary=True),
         ),
         edges=(_vector_edge("e1", "ent", "ex"),),
     )
@@ -253,7 +253,7 @@ def test_forecast_mode_overrides_graph_derivation() -> None:
         arc_flows=(_flow("e1", 10.0),),
     )
 
-    # OPEN（graph 由来の既定と一致）: ext→ext は除外され OD は空
+    # OPEN（graph 由来の既定と一致）: ext→ext の OD が立つ
     open_result = forecast(
         graph=graph,
         observations=observations,
@@ -263,9 +263,9 @@ def test_forecast_mode_overrides_graph_derivation() -> None:
         config=_config(),
         mode=Mode.OPEN,
     )
-    assert open_result.od_matrix == ()
+    assert len(open_result.od_matrix) == 1
 
-    # CLOSED: ext→ext 除外なし → OD が生成される
+    # CLOSED: 吸収先がなく OD は空
     closed = forecast(
         graph=graph,
         observations=observations,
@@ -275,4 +275,4 @@ def test_forecast_mode_overrides_graph_derivation() -> None:
         config=_config(),
         mode=Mode.CLOSED,
     )
-    assert len(closed.od_matrix) >= 1
+    assert closed.od_matrix == ()
