@@ -228,7 +228,6 @@ Forecasting の OD 再現誤差が構造的に小さくなり、`delta_min` に�
 （発火したのに提案が空になる）を避けられる。旧 `build_observations_and_history`
 （エッジ一様フロー）は保存則が成立せず OD が過小になるため新規シナリオでは使わない。
 留意: 混在ホールを「通過」する OD は滞在/通過の帰属が本質的に曖昧で誤差が残る。
-境界→境界（ext→ext）の OD は設計の対象外のため内部目的地を必ず置くこと。
 
 カスタムグラフが要るなら `graph_builder.GraphBuilder` で組むか、`graph_builder` にプリセットを
 追加する。危険フラグは `scenario_base.with_edge_danger` / `with_node_danger`、観測のない

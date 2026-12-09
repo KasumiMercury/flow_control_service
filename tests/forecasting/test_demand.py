@@ -1,11 +1,14 @@
 """``compute_node_demand``（Step A: 点需要分解）のテスト"""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
 
 from flow_control.domain import (
     ArcFlow,
+    Boundary,
+    BoundaryDirection,
     ConfidenceFlag,
     CurrentDirection,
     DirectionConstraint,
@@ -513,10 +516,10 @@ def test_mixed_missing_occupancy_delta_prefers_littles_law(observed_at: datetime
 
 
 def test_mixed_occupancy_only_drives_demand(observed_at: datetime) -> None:
-    """流量観測が無く占有変化のみでも ΔOcc がそのまま生成・吸収となる
+    """流量観測が無く占有変化のみでも ΔOcc が吸収となる
 
     arc_flows 無し・v は GOAL_TRANSIT_MIXED で ΔOcc=8 → A_v=0, stay=8
-    prod=max(0,0-0+8)=8, absorb=8（Step B の距離 prior 階層へ供給される）
+    prod=max(0, stay−ΔOcc)=0, absorb=8（Step B の距離 prior 階層へ供給される）
     """
     graph = Graph(
         nodes=(_node("a"), _node("v", kind=NodeKind.GOAL_TRANSIT_MIXED)),
@@ -530,8 +533,74 @@ def test_mixed_occupancy_only_drives_demand(observed_at: datetime) -> None:
     v = _demand_of(compute_node_demand(graph, observations, _config()), "v")
     assert v.gross_in == 0.0
     assert v.staying == 8.0
-    assert v.production == 8.0
+    assert v.production == 0.0
     assert v.absorption == 8.0
+
+
+def test_releasing_mixed_production_follows_occupancy_not_line_difference(
+    observed_at: datetime,
+) -> None:
+    """ΔOcc のある混在ノードの生成量は stay−ΔOcc で、別の観測点のラインの差 P−A を使わない
+
+    v に 10 入り 25 出る（P−A=15）が、v の ΔOcc は −5 → prod=5
+    """
+    graph = Graph(
+        nodes=(_node("a"), _node("v", kind=NodeKind.GOAL_TRANSIT_MIXED), _node("b")),
+        edges=(_edge("e1", "a", "v"), _edge("e2", "v", "b")),
+    )
+    observations = Observations(
+        observed_at=observed_at,
+        arc_flows=(
+            _flow("e1", FlowDirection.A_TO_B, 10.0),
+            _flow("e2", FlowDirection.A_TO_B, 25.0),
+        ),
+        node_occupancies=(
+            NodeOccupancy(node_id=NodeID("v"), occupancy=30.0, occupancy_delta=-5.0),
+        ),
+    )
+
+    v = _demand_of(compute_node_demand(graph, observations, _config()), "v")
+    assert v.staying == 0.0
+    assert v.production == 5.0
+
+
+def test_mixed_boundary_production_keeps_line_difference(observed_at: datetime) -> None:
+    """入退出点を兼ねる混在ノードは外部との出入りが ΔOcc に入らないため P−A+stay のまま
+
+    g（入退出点, 混在, ΔOcc=0）から t へ 30 出る → prod=30
+    """
+    gate = replace(
+        _node("g", kind=NodeKind.GOAL_TRANSIT_MIXED),
+        boundary=Boundary(BoundaryDirection.ENTRY_AND_EXIT, active=True),
+    )
+    graph = Graph(nodes=(gate, _node("t")), edges=(_edge("e1", "g", "t"),))
+    observations = Observations(
+        observed_at=observed_at,
+        arc_flows=(_flow("e1", FlowDirection.A_TO_B, 30.0),),
+        node_occupancies=(NodeOccupancy(node_id=NodeID("g"), occupancy=10.0, occupancy_delta=0.0),),
+    )
+
+    g = _demand_of(compute_node_demand(graph, observations, _config()), "g")
+    assert g.production == 30.0
+
+
+def test_mixed_production_without_occupancy_uses_line_difference(observed_at: datetime) -> None:
+    """ΔOcc のない混在ノードは保存則 (d) で stay を決め、生成量は P−A+stay"""
+    graph = Graph(
+        nodes=(_node("a"), _node("v", kind=NodeKind.GOAL_TRANSIT_MIXED), _node("b")),
+        edges=(_edge("e1", "a", "v"), _edge("e2", "v", "b")),
+    )
+    observations = Observations(
+        observed_at=observed_at,
+        arc_flows=(
+            _flow("e1", FlowDirection.A_TO_B, 10.0),
+            _flow("e2", FlowDirection.A_TO_B, 25.0),
+        ),
+    )
+
+    v = _demand_of(compute_node_demand(graph, observations, _config()), "v")
+    assert v.staying == 0.0
+    assert v.production == 15.0
 
 
 # ── 単一未観測アークの保存補完 ──
