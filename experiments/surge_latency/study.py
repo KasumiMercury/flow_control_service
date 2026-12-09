@@ -94,7 +94,9 @@ def attribute(onset: float | None, fires: list[float], rows: list[Row]) -> dict[
         out["last"] = f"other edge {fired_now[0]}" if fired_now else "queued trigger"
         return out
     edge = hot_fired[0]
-    seq = [row for row in by_edge[edge] if row.t_min <= fire]
+    rows_of_edge = by_edge[edge]
+    last = max(i for i, row in enumerate(rows_of_edge) if row.t_min == fire and row.fired)
+    seq = rows_of_edge[: last + 1]
     at_fire = seq[-1]
     surge_start = _trailing_start(seq, "surge_on")
     established_start = _trailing_start(seq, "established")
