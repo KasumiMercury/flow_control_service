@@ -106,6 +106,16 @@ def _school_steady(name: str) -> RunSpec:
     )
 
 
+DWELL_TURNOVER = (
+    Demand("in", "hallA", 6.0, ("e_in_j1", "e_j1_hallA")),
+    Demand("hallA", "out", 6.0, ("e_hallA_j2", "e_j2_out")),
+)
+
+
+def _with_dwell(spec: RunSpec) -> RunSpec:
+    return replace(spec, demands=spec.demands + DWELL_TURNOVER)
+
+
 RAMP4 = Shape("ramp", 4.0, ONSET, 15.0)
 STEP3 = Shape("step", 3.0, ONSET)
 PERSIST = Shape("waves", 4.0, PERSIST_ONSET, 15.0, 30.0)
@@ -140,6 +150,14 @@ def _scenarios() -> list[TimelineScenario]:
             "venue-steady-noise",
             "P2 P3",
             _venue("venue-steady-noise", duration_min=120.0, onset_min=None, probe=True),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
+            "venue-steady-dwell",
+            "P3",
+            _with_dwell(
+                _venue("venue-steady-dwell", duration_min=120.0, onset_min=None, probe=True)
+            ),
             SEEDS_STEADY,
         ),
         TimelineScenario(

@@ -107,6 +107,7 @@ explained は次のとおり判定する。
 | シナリオ | 確かめる性質 | 内容 |
 | --- | --- | --- |
 | `venue-steady-noise` | P2、P3 | 変化なし、揺れあり、120 分 |
+| `venue-steady-dwell` | P3 | `venue-steady-noise` に、hallA で終わる流れ（in→hallA）と hallA から始まる流れ（hallA→out）を 6 人/分ずつ足す。hallA の人数は一定のままで、留まる人が入れ替わる |
 | `venue-surge-ramp4`、`venue-surge-step3` | 検出の遅れ | 30 分から hallA を通る流れが 15 分で 4 倍、または 3 倍の段差。始まりから 60 分を測る |
 | `venue-surge-ramp4-hist15`、`-hist0` | P4 | 上の 4 倍を、開始前の履歴 15 分と 0 分で |
 | `venue-persist-k{1,4}-{per-report,fixed30}[-clean]` | P1、P2 | 20 分から、hallA を通る流れが 15 分で 4 倍まで上がって元に戻る波を 30 分ごとに繰り返し、`e_j1_hallA` に 5 人が立ち止まる状態が 120 分続く。1 台と、オフセットをずらした 4 台。`-clean` は揺れなし |
