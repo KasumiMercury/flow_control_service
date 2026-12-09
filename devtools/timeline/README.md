@@ -100,6 +100,7 @@ explained は次のとおり判定する。
 - OPTIMIZED: `diagnostics.trigger_evidences` が 1 件以上ある。
 - SKIPPED_NO_TRIGGER: 判定そのものが「条件を満たした対象がない」という理由なので、常に満たす。
 - QUEUED、SKIPPED_COOLDOWN、SKIPPED_WARMUP、SKIPPED_TIME: 抑えた対象を `trigger_evidences` か `warnings` で 1 件以上示す。
+- ただし、キューが空のままの SKIPPED_COOLDOWN は、抑えたトリガーがないので SKIPPED_NO_TRIGGER と同じく常に満たす。
 - エラー: 満たさない。
 
 ## カタログ
