@@ -7,6 +7,7 @@ import sys
 import time
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -17,13 +18,56 @@ if str(ROOT) not in sys.path:
 
 from devtools.timeline import cli, metrics  # noqa: E402
 from devtools.timeline.catalog import SCENARIOS  # noqa: E402
-from flow_control.detection import triggers  # noqa: E402
+from flow_control.detection import detector, triggers  # noqa: E402
 from flow_control.detection.config import ResolvedConfig  # noqa: E402
-from flow_control.detection.state import DetectionState, QueuedTrigger  # noqa: E402
+from flow_control.detection.state import DetectionState, QueuedTrigger, RetriggerEntry  # noqa: E402
 from flow_control.domain import EdgeID  # noqa: E402
 
 Rule = Callable[[tuple[QueuedTrigger, ...], DetectionState, datetime, ResolvedConfig], set[EdgeID]]
-_recent_fire: Rule = triggers._diverse_queue_edges
+
+
+def _not_fired_since(
+    queue: tuple[QueuedTrigger, ...], state: DetectionState, since: datetime
+) -> set[EdgeID]:
+    return {
+        edge_id
+        for edge_id in triggers._distinct_queue_edges(queue)
+        if (entry := state.retrigger_entry_of(edge_id)) is None
+        or entry.last_fired_at is None
+        or entry.last_fired_at <= since
+    }
+
+
+def _recent_fire(
+    queue: tuple[QueuedTrigger, ...],
+    state: DetectionState,
+    _cooldown_until: datetime,
+    config: ResolvedConfig,
+) -> set[EdgeID]:
+    server_time = max(entry.last_fired_at for entry in queue)
+    return _not_fired_since(
+        queue, state, server_time - timedelta(minutes=config.cooldown_duration_min)
+    )
+
+
+_overlapping_cooldown: Rule = triggers._diverse_queue_edges
+
+
+_update_retrigger_counts = detector.update_retrigger_counts
+
+
+def _restamped_retrigger_counts(**kwargs: Any) -> tuple[RetriggerEntry, ...]:
+    entries = _update_retrigger_counts(**kwargs)
+    if not kwargs["normal_trigger_edges"]:
+        return entries
+    now: datetime = kwargs["server_time"]
+    since = now - timedelta(minutes=kwargs["config"].cooldown_duration_min)
+    return tuple(
+        replace(entry, last_fired_at=now)
+        if entry.last_fired_at is not None and entry.last_fired_at > since
+        else entry
+        for entry in entries
+    )
 
 
 def _every_route(
@@ -35,11 +79,10 @@ def _every_route(
 def _outside_cooldown_start(
     queue: tuple[QueuedTrigger, ...],
     state: DetectionState,
-    _t: datetime,
+    cooldown_until: datetime,
     config: ResolvedConfig,
 ) -> set[EdgeID]:
-    assert state.cooldown_until is not None
-    start = state.cooldown_until - timedelta(minutes=config.cooldown_duration_min)
+    start = cooldown_until - timedelta(minutes=config.cooldown_duration_min)
     return {
         edge_id
         for edge_id in triggers._distinct_queue_edges(queue)
@@ -59,6 +102,8 @@ RULES: dict[str, Rule] = {
     "every-route": _every_route,
     "outside-cooldown-start": _outside_cooldown_start,
     "recent-fire": _recent_fire,
+    "overlapping-cooldown": _overlapping_cooldown,
+    "restamp": _recent_fire,
     "removed": _no_route,
 }
 
@@ -66,6 +111,8 @@ RULES: dict[str, Rule] = {
 def _install(rule: str) -> None:
     cli._silence()
     triggers._diverse_queue_edges = RULES[rule]
+    if rule == "restamp":
+        detector.update_retrigger_counts = _restamped_retrigger_counts
 
 
 def _run(task: tuple[str, int, str]) -> dict[str, Any]:
