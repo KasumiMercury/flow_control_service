@@ -192,6 +192,7 @@ def _record(now_us: int, response: pb.OptimizeResponse) -> dict[str, Any]:
             else None
         ),
         "queue": len(state.trigger_queue),
+        "queue_score": sum(entry.accumulated_score for entry in state.trigger_queue),
     }
 
 
