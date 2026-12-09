@@ -13,7 +13,7 @@
 | DangerFlagRaised／DangerFlagLowered | 要求側の `events`（`EVENT_KIND_DANGER_FLAG_UP`／`DOWN`）が契機。発火は `diagnostics.trigger_evidences`（`TRIGGER_EVIDENCE_SOURCE_DANGER`） |
 | WatchStateEntered | `updated_detection_state.arc_watch_states` |
 | TriggerEnqueued | `updated_detection_state.trigger_queue` への追加（`VERDICT_QUEUED`） |
-| QueueMergedFired／QueueDiscarded | `updated_detection_state.trigger_queue` からの除去。統合の根拠は `diagnostics.trigger_evidences`（`QUEUE_SCORE`／`QUEUE_DIVERSITY`） |
+| QueueMergedFired／QueueDiscarded | `updated_detection_state.trigger_queue` からの除去。統合の根拠は `diagnostics.trigger_evidences`（`QUEUE_DIVERSITY`） |
 | Optimized | `VERDICT_OPTIMIZED` |
 | WeightedRoutesComputed | `optimization_result.route_importance` |
 | DirectionProposed | `optimization_result.direction_proposal` |
