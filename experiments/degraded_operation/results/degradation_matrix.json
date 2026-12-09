@@ -346,7 +346,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "00422a45a01085a274a5f42baba02d662c019cc28b9368b59ab4cbf7b1ad15cc"
+        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
       },
       "stagnation_only": {
         "condition": "base",
@@ -800,7 +800,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": {
           "observation": "OK",
           "history": "SHORT",
@@ -823,7 +823,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "bd3146a71c1fbf1b6c64f6522774f5450d712c42b6bf87d9f9cc7e3cd0a094bb"
+        "response_digest": "81d99c7049fc4d173fe66be47df3180b07cbd55b209f723c6e2289fda74d1b88"
       },
       "stagnation_only": {
         "condition": "short_span",
@@ -1310,7 +1310,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "60d368206f5937ecac634d0bae51a982f9803f577863b42cf6c6f8fdb3c7e8a6"
+        "response_digest": "e1fd91d051c9c88470bc66bb5ba58dc094137796b03a6848899809340c3b4bff"
       },
       "stagnation_only": {
         "condition": "restart",
@@ -2269,7 +2269,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "656ab087ea43b72ede86f36fbda55d1992c400bfdd31c0efae39816a80e2126a"
+        "response_digest": "8fe24b10e87cf3d08e1622659c3c8f959be36e5acbfb9f4775cd8786b7309832"
       },
       "stagnation_only": {
         "condition": "intermittent_1",
@@ -2493,7 +2493,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "030d2435592101afff08fd919f2a8b2b27f96403547cabe2f96f25fd05c8b840"
+        "response_digest": "0b732acaa6550ad5feeafba1b6b2b63be6d2390cfc5f31bc5ece2949f7b05671"
       },
       "stagnation_only": {
         "condition": "sparse",
@@ -2953,7 +2953,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "00422a45a01085a274a5f42baba02d662c019cc28b9368b59ab4cbf7b1ad15cc"
+        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
       },
       "stagnation_only": {
         "condition": "node_missing",
@@ -4393,7 +4393,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "00422a45a01085a274a5f42baba02d662c019cc28b9368b59ab4cbf7b1ad15cc"
+        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
       },
       "stagnation_only": {
         "condition": "short_term",
