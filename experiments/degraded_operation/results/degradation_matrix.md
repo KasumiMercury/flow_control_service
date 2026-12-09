@@ -39,24 +39,23 @@
 
 ## 発火したサイクルの提案（急増の行のみ）
 
-全 54 実行で `fallbacks_applied` は計 1 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
+全 54 実行で `fallbacks_applied` は計 15 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
 
 | 条件 | solver | route_importance | detour_paths | 方向変更 | throughput | estimation_resolution | 補完アーク | 参照値の既定使用 | low_confidence_arc_ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| 長期履歴あり（基準） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 履歴スパン 4 時間未満（p90/baseline/eta が null） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
-| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 間欠ライン（今回値あり・窓の流量 1 点） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 疎なライン（窓の点を 5 分に 1 点へ間引く） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| ノード占有なし | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 短期テナント（term=SHORT・available_history_hours=1） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 長期履歴あり（基準） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 履歴スパン 4 時間未満（p90/baseline/eta が null） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
+| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 間欠ライン（今回値あり・窓の流量 1 点） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 疎なライン（窓の点を 5 分に 1 点へ間引く） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| ノード占有なし | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 短期テナント（term=SHORT・available_history_hours=1） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
 
 ## Observation から見えない信号
 
-tolo-observation は verdict、`updated_detection_state`、`optimization_result`、`feedback_values` を保存し、`Diagnostics` を捨てる。
+tolo-observation は verdict、`updated_detection_state`、`optimization_result`、`Diagnostics` を保存し、`feedback_values` を tolo-operation に送る。`GetEventOverview` が `Diagnostics` から返すのは `element_states` と警告だけである。
 
-- `element_states` と `PARTIAL_COMBINED_TRIGGER` の警告は `Diagnostics` にしか出ないので、Observation が保存するまで（O3）見えない。
-- `fallbacks_applied` は配分 LP がフォールバックしたサイクルで記録する。`trigger_evidences` は `handle_request` が詰めない。
+- `fallbacks_applied` は配分 LP がフォールバックしたサイクルで記録する。`trigger_evidences` は発火と保留の根拠を記録する。どちらも保存した `Diagnostics` には入るが、`GetEventOverview` は返さない。
 - `feedback_values.warnings` は空のまま、`quality_metrics.low_confidence_arc_ratio` は 0.0 固定である。HOLD/INVALID を送っても feedback には現れない。
 - feedback から読めるのは `estimation_resolution` の解像度と補完アーク、`reference_usage.used_default` だけである。
 

@@ -328,16 +328,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -346,7 +346,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
       },
       "stagnation_only": {
         "condition": "base",
@@ -800,7 +800,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 1,
+        "fallbacks_applied": 3,
         "hot_at_probe": {
           "observation": "OK",
           "history": "SHORT",
@@ -809,12 +809,12 @@
         },
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -823,7 +823,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "81d99c7049fc4d173fe66be47df3180b07cbd55b209f723c6e2289fda74d1b88"
+        "response_digest": "e419335daa85f404ee4774e5a6ad0a04b90a97b14865f32675b09b770af151c3"
       },
       "stagnation_only": {
         "condition": "short_span",
@@ -1292,16 +1292,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -1310,7 +1310,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "e1fd91d051c9c88470bc66bb5ba58dc094137796b03a6848899809340c3b4bff"
+        "response_digest": "d14369b3e4dd2d57cd45921dd4714a97e78d2010e03d220eb02a4ef42090bab8"
       },
       "stagnation_only": {
         "condition": "restart",
@@ -2251,16 +2251,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2269,7 +2269,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "8fe24b10e87cf3d08e1622659c3c8f959be36e5acbfb9f4775cd8786b7309832"
+        "response_digest": "3022f7e88aa3914ec02d9931c3c7a830c196520019a591a3874cd2e292db5e3e"
       },
       "stagnation_only": {
         "condition": "intermittent_1",
@@ -2475,16 +2475,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2493,7 +2493,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "0b732acaa6550ad5feeafba1b6b2b63be6d2390cfc5f31bc5ece2949f7b05671"
+        "response_digest": "fce262e1ab2c07905152e695371d4b4dfa2a70d7d29194c2a15b28aaf8191612"
       },
       "stagnation_only": {
         "condition": "sparse",
@@ -2935,16 +2935,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2953,7 +2953,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
       },
       "stagnation_only": {
         "condition": "node_missing",
@@ -4375,16 +4375,16 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 2,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "LIGHTWEIGHT",
+          "solver_status": "INFEASIBLE",
           "route_importance": 7,
-          "detour_paths": 2,
+          "detour_paths": 0,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -4393,7 +4393,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
       },
       "stagnation_only": {
         "condition": "short_term",
