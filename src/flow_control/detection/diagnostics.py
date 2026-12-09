@@ -12,7 +12,6 @@ class EvidenceSource(str, Enum):
     HIGH_STAGNATION = "HIGH_STAGNATION"
     PUNCTURE = "PUNCTURE"  # パンク（前処理 P）由来
     DANGER = "DANGER"
-    QUEUE_SCORE = "QUEUE_SCORE"
     QUEUE_DIVERSITY = "QUEUE_DIVERSITY"
     QUEUE_EXPIRED = "QUEUE_EXPIRED"  # 鮮度切れによるキュー破棄
 
@@ -56,14 +55,6 @@ class DangerEvidence:
 
 
 @dataclass(frozen=True)
-class QueueScoreEvidence:
-    source: ClassVar[EvidenceSource] = EvidenceSource.QUEUE_SCORE
-    occurred_at: datetime
-    accumulated_score: float  # キュー内の蓄積スコア合計
-    score_threshold: float
-
-
-@dataclass(frozen=True)
 class QueueDiversityEvidence:
     source: ClassVar[EvidenceSource] = EvidenceSource.QUEUE_DIVERSITY
     occurred_at: datetime
@@ -96,7 +87,6 @@ TriggerEvidence = (
     | HighStagnationEvidence
     | PunctureEvidence
     | DangerEvidence
-    | QueueScoreEvidence
     | QueueDiversityEvidence
     | QueueExpiredEvidence
 )

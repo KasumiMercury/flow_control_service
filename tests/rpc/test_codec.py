@@ -301,7 +301,6 @@ def _stale_detection_state(now: datetime) -> DetectionState:
                 kind=QueuedTriggerKind.SURGE,
                 first_fired_at=now - timedelta(minutes=5),
                 last_fired_at=now,
-                accumulated_score=2.5,
                 origin_edge_id=EdgeID("gone"),
                 origin_node_id=NodeID("n2"),
                 snapshot_ref="snap-1",

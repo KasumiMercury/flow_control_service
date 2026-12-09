@@ -52,11 +52,9 @@ BUILT = graph_builder.venue()
 GRAPH = BUILT.graph
 EDGES = [e.edge_id for e in GRAPH.enabled_edges()]
 STUDIED_SURGE_THRESHOLD = 10.0
-STUDIED_QUEUE_SCORE_THRESHOLD = 5.0
 CFG = replace(
     production_configs(default_configs()).detection,
     surge_rate_threshold_percent_per_min=STUDIED_SURGE_THRESHOLD,
-    queue_score_threshold=STUDIED_QUEUE_SCORE_THRESHOLD,
 )
 
 SCENARIOS = ("steady", "surge", "ramp4", "stagnation", "combined")

@@ -155,5 +155,5 @@ def settings(seeds: int) -> str:
     return (
         f"急増の閾値 {CFG.surge_rate_threshold_percent_per_min}%/分、"
         f"β {CFG.beta}、停滞の継続 {CFG.high_stagnation_duration_min} 分、"
-        f"キューのしきい値 {CFG.queue_score_threshold}、各条件 {seeds} 回。"
+        f"各条件 {seeds} 回。"
     )

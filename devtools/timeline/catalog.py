@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 
 from ..scenarios._school import school_gathering_od_specs
@@ -204,6 +205,50 @@ def _persist(
     )
 
 
+GROWTH = Shape("exp", math.exp(0.06 * 120.0), PERSIST_ONSET, 120.0)
+WORSEN_ONSET = 52.0
+WORSEN = replace(PLATEAU, then=Shape("ramp", 3.0, WORSEN_ONSET, 5.0))
+WORSEN_STANDING = (*PERSIST_STANDING, Standing("edge:e_j1_hallA", 20.0, WORSEN_ONSET, 5.0))
+MILD = Shape("exp", math.exp(0.06 * 30.0), PERSIST_ONSET, 30.0)
+NO_DIVERSITY = 99
+CADENCES: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = (
+    ("k1-per-report", 1, True, CyclePolicy.PER_REPORT, 30.0),
+    ("k4-per-report", 4, True, CyclePolicy.PER_REPORT, 30.0),
+    ("k4-aligned-per-report", 4, False, CyclePolicy.PER_REPORT, 30.0),
+    ("k4-fixed30", 4, True, CyclePolicy.FIXED_INTERVAL, 30.0),
+    ("k4-fixed15", 4, True, CyclePolicy.FIXED_INTERVAL, 15.0),
+)
+
+
+def _held(
+    prefix: str, falsifies: str, hot: Shape, standing: tuple[Standing, ...], duration_min: float
+) -> list[TimelineScenario]:
+    reference = f"{prefix}-{CADENCES[0][0]}"
+    return [
+        TimelineScenario(
+            f"{prefix}-{suffix}",
+            falsifies,
+            replace(
+                _venue(
+                    f"{prefix}-{suffix}",
+                    hot=hot,
+                    standing=standing,
+                    devices=devices,
+                    staggered=staggered,
+                    policy=policy,
+                    duration_min=duration_min,
+                    onset_min=PERSIST_ONSET,
+                ),
+                interval_s=interval_s,
+                config={"queue_diversity_threshold": NO_DIVERSITY},
+            ),
+            SEEDS_PERSIST,
+            references=() if f"{prefix}-{suffix}" == reference else (reference,),
+        )
+        for suffix, devices, staggered, policy, interval_s in CADENCES
+    ]
+
+
 def _scenarios() -> list[TimelineScenario]:
     out = [
         TimelineScenario(
@@ -293,6 +338,27 @@ def _scenarios() -> list[TimelineScenario]:
             SEEDS_PERSIST,
         )
     )
+    out += _held("venue-growth", "P1", GROWTH, PERSIST_STANDING, PERSIST_ONSET + 140.0)
+    out += _held("venue-worsen", "refire", WORSEN, WORSEN_STANDING, PERSIST_ONSET + 120.0)
+    out += _held("venue-mild", "P2", MILD, PERSIST_STANDING, PERSIST_ONSET + 120.0)
+    out += [
+        TimelineScenario(
+            name,
+            "P2",
+            _venue(
+                name,
+                hot=hot,
+                standing=standing,
+                duration_min=PERSIST_ONSET + minutes,
+                onset_min=PERSIST_ONSET,
+            ),
+            SEEDS_PERSIST,
+        )
+        for name, hot, standing, minutes in (
+            ("venue-growth-with-diversity", GROWTH, PERSIST_STANDING, 140.0),
+            ("venue-worsen-with-diversity", WORSEN, WORSEN_STANDING, 120.0),
+        )
+    ]
     out.append(
         TimelineScenario(
             "school-steady-noise", "P2 P3", _school_steady("school-steady-noise"), SEEDS_STEADY

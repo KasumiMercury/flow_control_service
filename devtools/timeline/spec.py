@@ -19,19 +19,25 @@ class Shape:
     onset_min: float = 0.0
     ramp_min: float = 0.0
     period_min: float = 0.0
+    then: Shape | None = None
 
     def at(self, minute: float) -> float:
+        return self._own(minute) * (1.0 if self.then is None else self.then.at(minute))
+
+    def _own(self, minute: float) -> float:
         if self.kind == "pulse":
             return 1.0 if 0.0 <= minute - self.onset_min < self.period_min else 0.0
         if self.kind == "flat" or minute < self.onset_min:
             return 1.0
         if self.kind == "step":
             return self.factor
-        if self.kind in ("ramp", "waves"):
+        if self.kind in ("ramp", "waves", "exp"):
             elapsed = minute - self.onset_min
             if self.kind == "waves":
                 elapsed %= self.period_min
             progress = min(1.0, elapsed / self.ramp_min)
+            if self.kind == "exp":
+                return self.factor**progress
             return 1.0 + (self.factor - 1.0) * progress
         raise ValueError(f"unknown shape kind: {self.kind}")
 

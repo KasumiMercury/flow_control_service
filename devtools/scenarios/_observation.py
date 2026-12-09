@@ -144,7 +144,6 @@ def observation_config() -> pb.ResolvedConfig:
         warmup_duration_min=60,
         retrigger_warning_threshold=3,
         retrigger_reset_quiet_cycles=3,
-        queue_score_threshold=5,
         queue_diversity_threshold=3,
         stale_observation_resolutions=2,
         stale_observation_floor_s=60,

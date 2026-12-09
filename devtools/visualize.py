@@ -441,8 +441,6 @@ def _evidence_line(ev: Any) -> str:
         node_id = getattr(ev, "node_id", None)
         target = edge_id.value if edge_id else (node_id.value if node_id else "?")
         return f"danger {target}"
-    if name == "QueueScoreEvidence":
-        return f"queue score {ev.accumulated_score:.1f} > {ev.score_threshold:.1f}"
     if name == "QueueDiversityEvidence":
         return f"queue diversity {ev.distinct_origin_count} > {ev.diversity_threshold}"
     if name == "QueueExpiredEvidence":

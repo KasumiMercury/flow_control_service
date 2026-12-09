@@ -113,13 +113,12 @@ def _combined_trigger_request(state: DetectionState | None = None) -> Request:
     )
 
 
-def _queued(score: float, fired_ago: timedelta) -> QueuedTrigger:
+def _queued(fired_ago: timedelta, origin: EdgeID = E) -> QueuedTrigger:
     return QueuedTrigger(
         QueuedTriggerKind.HIGH_STAGNATION,
         NOW - fired_ago,
         NOW - fired_ago,
-        accumulated_score=score,
-        origin_edge_id=E,
+        origin_edge_id=origin,
     )
 
 
@@ -171,8 +170,9 @@ def test_queued_trigger_carries_the_evidences_of_what_was_queued():
     ]
 
 
-def test_queue_score_fire_carries_the_queue_evidence():
-    request = _combined_trigger_request(_in_cooldown(_queued(4.5, timedelta(minutes=10))))
+def test_queue_diversity_fire_carries_the_queue_evidence():
+    queue = tuple(_queued(timedelta(minutes=10), EdgeID(f"other-{i}")) for i in range(3))
+    request = _combined_trigger_request(_in_cooldown(*queue))
 
     response = handle_request(request)
 
@@ -181,19 +181,16 @@ def test_queue_score_fire_carries_the_queue_evidence():
     assert _sources(diagnostics) == [
         TriggerEvidenceSource.HIGH_STAGNATION,
         TriggerEvidenceSource.SURGE,
-        TriggerEvidenceSource.QUEUE_SCORE,
+        TriggerEvidenceSource.QUEUE_DIVERSITY,
     ]
-    queue = diagnostics.trigger_evidences[-1]
-    assert queue.threshold_value == request.config.queue_score_threshold
-    assert queue.metric_value is not None
-    assert queue.metric_value > request.config.queue_score_threshold
+    diversity = diagnostics.trigger_evidences[-1]
+    assert diversity.metric_value == 4.0
+    assert diversity.threshold_value == request.config.queue_diversity_threshold
 
 
 def test_stale_queue_discard_is_warned_with_the_dropped_count():
     request = replace(
-        _combined_trigger_request(
-            DetectionState(trigger_queue=(_queued(1.0, timedelta(hours=2)),) * 2)
-        ),
+        _combined_trigger_request(DetectionState(trigger_queue=(_queued(timedelta(hours=2)),) * 2)),
         observations=Observations(observed_at=NOW),
     )
 

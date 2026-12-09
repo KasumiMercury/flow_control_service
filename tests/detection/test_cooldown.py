@@ -3,13 +3,14 @@
 クールタイム判定テスト
 
 - 危険フラグ（``DANGER``）はクールタイムを無視して即時発火する
-- クールタイム中の通常トリガーはキューに蓄積し、蓄積スコア超過または
-  起点アークの多様性超過で即時発火する
+- クールタイム中の通常トリガーはキューに蓄積し、起点アークの多様性超過でだけ即時発火する
 - 発火時はクールタイムを計時し直し、キュー事象を統合して単一トリガーとする
 - クールタイム外でトリガーが無ければ未検出（``NO_TRIGGER``）
 """
 
 from datetime import datetime, timedelta
+
+import pytest
 
 from flow_control.detection.config import ResolvedConfig
 from flow_control.detection.diagnostics import EvidenceSource, QueueExpiredEvidence
@@ -30,25 +31,20 @@ from flow_control.domain import EdgeID, NodeID
 def _config(
     *,
     cooldown_min: float = 60.0,
-    score_threshold: float = 5.0,
     diversity_threshold: int = 3,
 ) -> ResolvedConfig:
     return ResolvedConfig(
         surge_rate_threshold_percent_per_min=10.0,
         cooldown_duration_min=cooldown_min,
-        queue_score_threshold=score_threshold,
         queue_diversity_threshold=diversity_threshold,
     )
 
 
-def _surge(
-    edge: str, at: datetime, *, score: float = 1.0, snapshot_ref: str | None = None
-) -> FiredTrigger:
+def _surge(edge: str, at: datetime, *, snapshot_ref: str | None = None) -> FiredTrigger:
     return FiredTrigger(
         kind=QueuedTriggerKind.SURGE,
         fired_at=at,
         origin_edge_id=EdgeID(edge),
-        score=score,
         snapshot_ref=snapshot_ref,
     )
 
@@ -69,12 +65,11 @@ def _danger_node(node: str, at: datetime) -> FiredTrigger:
     )
 
 
-def _queued(edge: str, at: datetime, *, score: float) -> QueuedTrigger:
+def _queued(edge: str, at: datetime) -> QueuedTrigger:
     return QueuedTrigger(
         kind=QueuedTriggerKind.SURGE,
         first_fired_at=at,
         last_fired_at=at,
-        accumulated_score=score,
         origin_edge_id=EdgeID(edge),
     )
 
@@ -162,7 +157,7 @@ def test_skipped_cooldown_when_in_cooldown_and_no_fire(base_time: datetime):
 def test_queues_trigger_when_in_cooldown_below_thresholds(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
     state = DetectionState(cooldown_until=cooldown_until)
-    config = _config(score_threshold=5.0, diversity_threshold=3)
+    config = _config(diversity_threshold=3)
 
     result = evaluate_cooldown(state, (_surge("e1", base_time),), base_time, config)
 
@@ -174,47 +169,64 @@ def test_queues_trigger_when_in_cooldown_below_thresholds(base_time: datetime):
     entry = result.new_state.trigger_queue[0]
     assert entry.origin_edge_id == EdgeID("e1")
     assert entry.kind == QueuedTriggerKind.SURGE
-    assert entry.accumulated_score == 1.0
 
 
 def test_same_route_merges_into_single_queue_entry(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
     earlier = base_time - timedelta(minutes=5)
-    existing = _queued("e1", earlier, score=1.0)
+    existing = _queued("e1", earlier)
     state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(existing,))
-    config = _config(score_threshold=10.0, diversity_threshold=10)
+    config = _config(diversity_threshold=10)
 
     result = evaluate_cooldown(state, (_surge("e1", base_time),), base_time, config)
 
     assert result.verdict == VerdictHint.QUEUED
     assert len(result.new_state.trigger_queue) == 1
     entry = result.new_state.trigger_queue[0]
-    assert entry.accumulated_score == 2.0
     assert entry.first_fired_at == earlier  # 初回発火時刻を保持
     assert entry.last_fired_at == base_time  # 最終発火時刻を更新
 
 
-def test_score_accumulation_fires_when_threshold_exceeded(base_time: datetime):
-    cooldown_until = base_time + timedelta(minutes=30)
-    existing = _queued("e1", base_time - timedelta(minutes=5), score=2.0)
-    state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(existing,))
-    # 既存 2.0 + 新規 1.0 = 3.0 > 2.5 → 即時発火
-    config = _config(score_threshold=2.5, diversity_threshold=10)
+def test_repeated_fires_on_one_route_stay_queued_through_the_cooldown(base_time: datetime):
+    state = DetectionState(cooldown_until=base_time + timedelta(minutes=60))
 
-    result = evaluate_cooldown(state, (_surge("e1", base_time),), base_time, config)
+    for cycle in range(120):
+        now = base_time + timedelta(seconds=30 * cycle)
+        result = evaluate_cooldown(state, (_surge("e1", now),), now, _config())
+        assert result.verdict == VerdictHint.QUEUED
+        state = result.new_state
+
+    (entry,) = state.trigger_queue
+    assert entry.first_fired_at == base_time
+    assert entry.last_fired_at == base_time + timedelta(seconds=30 * 119)
+
+
+@pytest.mark.parametrize("repeats", [1, 10])
+def test_diversity_fires_on_the_first_route_beyond_the_threshold_however_often_others_fired(
+    base_time: datetime, repeats: int
+):
+    state = DetectionState(cooldown_until=base_time + timedelta(minutes=60))
+    now = base_time
+    for edge in ("e1", "e2", "e3"):
+        for _ in range(repeats):
+            now += timedelta(seconds=30)
+            result = evaluate_cooldown(state, (_surge(edge, now),), now, _config())
+            assert result.verdict == VerdictHint.QUEUED
+            state = result.new_state
+
+    now += timedelta(seconds=30)
+    result = evaluate_cooldown(state, (_surge("e4", now),), now, _config())
 
     assert result.verdict == VerdictHint.TRIGGERED
-    assert result.triggered_edges == (EdgeID("e1"),)
-    assert result.new_state.trigger_queue == ()
-    assert result.new_state.cooldown_until == base_time + timedelta(minutes=60.0)
+    assert result.triggered_edges == (EdgeID("e1"), EdgeID("e2"), EdgeID("e3"), EdgeID("e4"))
 
 
 def test_diversity_exceeded_fires_in_cooldown(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
-    existing = _queued("e1", base_time - timedelta(minutes=5), score=1.0)
+    existing = _queued("e1", base_time - timedelta(minutes=5))
     state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(existing,))
-    # 異なる起点アーク数 2 > 1 → 即時発火。スコアでは発火しない高い閾値にする
-    config = _config(score_threshold=100.0, diversity_threshold=1)
+    # 異なる起点アーク数 2 > 1 → 即時発火
+    config = _config(diversity_threshold=1)
 
     result = evaluate_cooldown(state, (_surge("e2", base_time),), base_time, config)
 
@@ -227,8 +239,8 @@ def test_diversity_exceeded_fires_in_cooldown(base_time: datetime):
 
 def test_danger_fires_during_cooldown_and_integrates_queue(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
-    q_e2 = _queued("e2", base_time - timedelta(minutes=5), score=1.0)
-    q_e3 = _queued("e3", base_time - timedelta(minutes=5), score=1.0)
+    q_e2 = _queued("e2", base_time - timedelta(minutes=5))
+    q_e3 = _queued("e3", base_time - timedelta(minutes=5))
     state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(q_e2, q_e3))
 
     result = evaluate_cooldown(state, (_danger_edge("e1", base_time),), base_time, _config())
@@ -248,7 +260,7 @@ def test_danger_fires_during_cooldown_and_integrates_queue(base_time: datetime):
 def test_queue_consolidates_and_fires_when_fresh_after_cooldown(base_time: datetime):
     # クールタイム外・新規トリガーなし・キュー残あり
     # 直近発火が鮮度ガード X 分（cooldown 60 / 2 = 30 分）以内 → 統合発火
-    recent = _queued("e1", base_time - timedelta(minutes=10), score=1.0)
+    recent = _queued("e1", base_time - timedelta(minutes=10))
     state = DetectionState(cooldown_until=None, trigger_queue=(recent,))
 
     result = evaluate_cooldown(state, (), base_time, _config(cooldown_min=60.0))
@@ -261,7 +273,7 @@ def test_queue_consolidates_and_fires_when_fresh_after_cooldown(base_time: datet
 
 def test_queue_dropped_as_expired_when_stale_after_cooldown(base_time: datetime):
     # 鮮度ガード X 分（30 分）を超過し、警戒条件も満たさない → QUEUE_EXPIRED で破棄
-    stale = _queued("e1", base_time - timedelta(minutes=40), score=1.0)
+    stale = _queued("e1", base_time - timedelta(minutes=40))
     state = DetectionState(cooldown_until=None, trigger_queue=(stale,))
 
     result = evaluate_cooldown(state, (), base_time, _config(cooldown_min=60.0))
@@ -277,7 +289,7 @@ def test_queue_dropped_as_expired_when_stale_after_cooldown(base_time: datetime)
 
 def test_stale_queue_still_fires_when_arc_in_watch_condition(base_time: datetime):
     # 鮮度ガード時間は超過しているが、キュー対象アークが現時点で警戒条件を満たす → 統合発火
-    stale = _queued("e1", base_time - timedelta(minutes=40), score=1.0)
+    stale = _queued("e1", base_time - timedelta(minutes=40))
     state = DetectionState(cooldown_until=None, trigger_queue=(stale,))
 
     result = evaluate_cooldown(
@@ -295,7 +307,7 @@ def test_stale_queue_still_fires_when_arc_in_watch_condition(base_time: datetime
 
 def test_queue_freshness_min_overrides_default(base_time: datetime):
     # queue_freshness_min を明示すると cooldown/2 ではなくその値で判定する
-    entry = _queued("e1", base_time - timedelta(minutes=10), score=1.0)
+    entry = _queued("e1", base_time - timedelta(minutes=10))
     state = DetectionState(cooldown_until=None, trigger_queue=(entry,))
     config = ResolvedConfig(
         surge_rate_threshold_percent_per_min=10.0,
@@ -328,13 +340,13 @@ def test_abort_state_keeps_cooldown_unset_on_fresh_fire(base_time: datetime):
 
 
 def test_abort_state_excludes_fire_side_effects_on_queue_fire(base_time: datetime):
-    # キュースコア超過による発火
+    # 多様性超過による発火
     cooldown_until = base_time + timedelta(minutes=30)
-    existing = _queued("e1", base_time - timedelta(minutes=5), score=2.0)
+    existing = _queued("e1", base_time - timedelta(minutes=5))
     state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(existing,))
-    config = _config(score_threshold=2.5, diversity_threshold=10)
+    config = _config(diversity_threshold=1)
 
-    result = evaluate_cooldown(state, (_surge("e1", base_time),), base_time, config)
+    result = evaluate_cooldown(state, (_surge("e2", base_time),), base_time, config)
 
     assert result.verdict == VerdictHint.TRIGGERED
     # new_state: 発火副作用適用（cooldown 計時し直し・キュー消化）
@@ -343,15 +355,14 @@ def test_abort_state_excludes_fire_side_effects_on_queue_fire(base_time: datetim
     # abort_state: 発火副作用なし（cooldown 据え置き・キューは統合済みだが消化しない）
     assert result.abort_state is not None
     assert result.abort_state.cooldown_until == cooldown_until
-    assert len(result.abort_state.trigger_queue) == 1
-    assert result.abort_state.trigger_queue[0].accumulated_score == 3.0
+    assert len(result.abort_state.trigger_queue) == 2
 
 
 def test_abort_state_equals_new_state_when_queued(base_time: datetime):
     # 発火しない verdict では abort_state は new_state と等価
     cooldown_until = base_time + timedelta(minutes=30)
     state = DetectionState(cooldown_until=cooldown_until)
-    config = _config(score_threshold=5.0, diversity_threshold=3)
+    config = _config(diversity_threshold=3)
 
     result = evaluate_cooldown(state, (_surge("e1", base_time),), base_time, config)
 
@@ -392,7 +403,7 @@ def test_arc_watch_states_are_preserved_when_queued(base_time: datetime):
 def test_queued_trigger_records_snapshot_ref(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
     state = DetectionState(cooldown_until=cooldown_until)
-    config = _config(score_threshold=5.0, diversity_threshold=3)
+    config = _config(diversity_threshold=3)
 
     result = evaluate_cooldown(
         state, (_surge("e1", base_time, snapshot_ref="snap-1"),), base_time, config
@@ -408,12 +419,11 @@ def test_same_route_merge_updates_snapshot_ref_to_latest(base_time: datetime):
         kind=QueuedTriggerKind.SURGE,
         first_fired_at=base_time - timedelta(minutes=5),
         last_fired_at=base_time - timedelta(minutes=5),
-        accumulated_score=1.0,
         origin_edge_id=EdgeID("e1"),
         snapshot_ref="snap-old",
     )
     state = DetectionState(cooldown_until=cooldown_until, trigger_queue=(existing,))
-    config = _config(score_threshold=10.0, diversity_threshold=10)
+    config = _config(diversity_threshold=10)
 
     result = evaluate_cooldown(
         state, (_surge("e1", base_time, snapshot_ref="snap-new"),), base_time, config

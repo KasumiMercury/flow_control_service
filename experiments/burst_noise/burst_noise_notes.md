@@ -38,17 +38,17 @@ tolo-observation（origin/main）は計測が届くたびに観測サイクル�
 | `detection_noise.py`   | devtools の venue グラフで、時間を 30 秒ずつ進めて `detect()` を呼ぶ。前の結果の状態を次に渡す。4 時間の履歴で P90 と基準停滞量を作り、その後の 120 分を判定する     | `results/detection_noise.md`    |
 | `downstream_noise.py`  | `experiments/degraded_operation` の 9 シナリオの観測値と履歴の各点に揺れを加え、`run_pipeline` の判定、需要、通過量、通行制限の上限値を揺れのない場合と比べる。30 回ずつ | `results/downstream_noise.md`   |
 | `surge_formulation.py` | `detection_noise.py` と同じ点列で、急増の定式 5 通りの値を 30 秒ごとに計算し、閾値ごとに成立を比べる                                                                 | `results/surge_formulation.md`  |
-| `cooldown_refire.py`   | `detection_noise.py` の時間ごとの判定を、急増の閾値とキューのスコアのしきい値を変えて動かし、発火の回数と間隔を数える                                           | `results/cooldown_refire.md`    |
+| `cooldown_refire.py`   | `detection_noise.py` の時間ごとの判定を、急増の閾値とキューのスコアのしきい値を変えて動かし、発火の回数と間隔を数える。キューのスコアの条件を削除したときにスクリプトも削除した | `results/cooldown_refire.md`    |
 
 どれも本番の設定（tolo-observation の defaultFlowConfig）で動かした。
-ただし `detection_noise.py` と `downstream_noise.py` は急増の閾値 10%/分とキューのスコアのしきい値 5（2026-11-06 時点の既定）に固定している（`STUDIED_SURGE_THRESHOLD`、`STUDIED_QUEUE_SCORE_THRESHOLD`）。
+ただし `detection_noise.py` と `downstream_noise.py` は急増の閾値を 10%/分（2026-11-06 時点の既定）に固定している（`STUDIED_SURGE_THRESHOLD`）。
+結果は、キューのスコアのしきい値も 5（同じ時点の既定）に固定して測った。このしきい値は、キューのスコアの条件とともに削除した。
 真の流量は 30 秒ごとの Poisson で、エリア内検知人数は通過数 × 帯の通過時間（5 m ÷ 1.2 m/s）に立ち止まる人を足した値である。
 
 ```sh
 uv run python experiments/burst_noise/detection_noise.py
 uv run python experiments/burst_noise/downstream_noise.py
 uv run python experiments/burst_noise/surge_formulation.py
-uv run python experiments/burst_noise/cooldown_refire.py
 ```
 
 ### 場面
@@ -125,10 +125,11 @@ tolo-observation は直近 30 分のスナップショットを履歴として�
 
 閾値は組合せ発火のスコアにも使われる。スコアは停滞系（停滞プロキシ ÷ P90）と需要系（傾き ÷ 閾値）の大きいほうで、クールタイム中はキューに足され、合計が `queue_score_threshold`（既定 5）を超えると即時の発火になる（要件 v0 §4.3、`_demand_ratio`）。
 同じ傾きなら、閾値を半分にすると需要系のスコアは 2 倍になる。
+その後、このスコアと、クールタイム中にスコアで即時に発火する規則を削除した（`experiments/timeline/results/queue-score-spec-change.md`）。
 
 ### クールタイム中の再発火
 
-`cooldown_refire.py` の結果である（毎分 18 人、連続観測、10 回）。`ramp4stag` は、ramp4 の流量に stagnation の停滞の積み上がりを重ねた場面である。
+削除の前の `cooldown_refire.py` の結果である（毎分 18 人、連続観測、10 回）。`ramp4stag` は、ramp4 の流量に stagnation の停滞の積み上がりを重ねた場面である。
 
 | 場面      | 急増の閾値（%/分） | キューのしきい値 | 120 分の発火の回数 | 発火の間隔（分） |
 | --------- | ------------------ | ---------------- | ------------------ | ---------------- |

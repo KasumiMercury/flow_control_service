@@ -3,7 +3,7 @@
 診断情報テスト
 
 - 検出した各トリガーの TriggerEvidence を収集する
-  （SURGE / HIGH_STAGNATION / DANGER / QUEUE_SCORE / QUEUE_DIVERSITY）
+  （SURGE / HIGH_STAGNATION / DANGER / QUEUE_DIVERSITY）
 - consecutive_skip_count は Detection では一切変更しない（リセット／加算は finalize 責務）
 """
 
@@ -17,7 +17,6 @@ from flow_control.detection.diagnostics import (
     DangerEvidence,
     HighStagnationEvidence,
     QueueDiversityEvidence,
-    QueueScoreEvidence,
     SurgeEvidence,
     TriggerEvidence,
 )
@@ -43,7 +42,6 @@ def _config(
     *,
     surge_threshold: float = 10.0,
     cooldown_min: float = 60.0,
-    score_threshold: float = 5.0,
     diversity_threshold: int = 3,
 ) -> ResolvedConfig:
     return ResolvedConfig(
@@ -51,7 +49,6 @@ def _config(
         high_stagnation_duration_min=5.0,
         beta=1.0,
         cooldown_duration_min=cooldown_min,
-        queue_score_threshold=score_threshold,
         queue_diversity_threshold=diversity_threshold,
     )
 
@@ -72,12 +69,11 @@ def _evidences_of[E](evidences: tuple[TriggerEvidence, ...], evidence_type: type
     return [e for e in evidences if isinstance(e, evidence_type)]
 
 
-def _queued(edge: str, at: datetime, *, score: float) -> QueuedTrigger:
+def _queued(edge: str, at: datetime) -> QueuedTrigger:
     return QueuedTrigger(
         kind=QueuedTriggerKind.SURGE,
         first_fired_at=at,
         last_fired_at=at,
-        accumulated_score=score,
         origin_edge_id=EdgeID(edge),
     )
 
@@ -198,46 +194,18 @@ def test_no_evidence_when_no_trigger(
 # ---------------------------------------------------------------------------
 
 
-def test_queue_score_fire_emits_evidence(base_time: datetime):
-    cooldown_until = base_time + timedelta(minutes=30)
-    state = DetectionState(
-        cooldown_until=cooldown_until,
-        trigger_queue=(_queued("e1", base_time - timedelta(minutes=5), score=2.0),),
-    )
-    config = _config(score_threshold=2.5, diversity_threshold=10)
-    fired = (
-        FiredTrigger(
-            kind=QueuedTriggerKind.SURGE,
-            fired_at=base_time,
-            origin_edge_id=EdgeID("e1"),
-            score=1.0,
-        ),
-    )
-
-    decision = evaluate_cooldown(state, fired, base_time, config)
-
-    assert decision.verdict == VerdictHint.TRIGGERED
-    score = _evidences_of(decision.evidences, QueueScoreEvidence)
-    assert len(score) == 1
-    assert score[0].accumulated_score == 3.0  # 2.0 + 1.0
-    assert score[0].score_threshold == 2.5
-    # スコアのみ超過、多様性は超過しない
-    assert _evidences_of(decision.evidences, QueueDiversityEvidence) == []
-
-
 def test_queue_diversity_fire_emits_evidence(base_time: datetime):
     cooldown_until = base_time + timedelta(minutes=30)
     state = DetectionState(
         cooldown_until=cooldown_until,
-        trigger_queue=(_queued("e1", base_time - timedelta(minutes=5), score=1.0),),
+        trigger_queue=(_queued("e1", base_time - timedelta(minutes=5)),),
     )
-    config = _config(score_threshold=100.0, diversity_threshold=1)
+    config = _config(diversity_threshold=1)
     fired = (
         FiredTrigger(
             kind=QueuedTriggerKind.SURGE,
             fired_at=base_time,
             origin_edge_id=EdgeID("e2"),
-            score=1.0,
         ),
     )
 
@@ -248,7 +216,6 @@ def test_queue_diversity_fire_emits_evidence(base_time: datetime):
     assert len(diversity) == 1
     assert diversity[0].distinct_origin_count == 2  # 異なる起点アーク e1, e2
     assert diversity[0].diversity_threshold == 1
-    assert _evidences_of(decision.evidences, QueueScoreEvidence) == []
 
 
 # ---------------------------------------------------------------------------
@@ -324,7 +291,7 @@ def test_consecutive_skip_count_preserved_when_queued(
         element_states=assess_elements(basic_graph, observations, history, base_time),
         previous_state=previous,
         events=(),
-        config=_config(score_threshold=5.0, diversity_threshold=3),
+        config=_config(diversity_threshold=3),
         server_time=base_time,
     )
 
