@@ -113,18 +113,19 @@ def _combined_trigger_request(state: DetectionState | None = None) -> Request:
     )
 
 
-def _queued(fired_ago: timedelta) -> QueuedTrigger:
+def _queued(fired_ago: timedelta, origin: EdgeID = E) -> QueuedTrigger:
     return QueuedTrigger(
         QueuedTriggerKind.HIGH_STAGNATION,
         NOW - fired_ago,
         NOW - fired_ago,
-        origin_edge_id=E,
+        origin_edge_id=origin,
     )
 
 
-def _in_cooldown() -> DetectionState:
+def _in_cooldown(*queue: QueuedTrigger) -> DetectionState:
     return DetectionState(
         cooldown_until=NOW + timedelta(minutes=30),
+        trigger_queue=queue,
         arc_watch_states=(STAGNATION_WATCH,),
     )
 
@@ -167,6 +168,24 @@ def test_queued_trigger_carries_the_evidences_of_what_was_queued():
         TriggerEvidenceSource.HIGH_STAGNATION,
         TriggerEvidenceSource.SURGE,
     ]
+
+
+def test_queue_diversity_fire_carries_the_queue_evidence():
+    queue = tuple(_queued(timedelta(minutes=10), EdgeID(f"other-{i}")) for i in range(3))
+    request = _combined_trigger_request(_in_cooldown(*queue))
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    diagnostics = _on_the_wire(response)
+    assert _sources(diagnostics) == [
+        TriggerEvidenceSource.HIGH_STAGNATION,
+        TriggerEvidenceSource.SURGE,
+        TriggerEvidenceSource.QUEUE_DIVERSITY,
+    ]
+    diversity = diagnostics.trigger_evidences[-1]
+    assert diversity.metric_value == 4.0
+    assert diversity.threshold_value == request.config.queue_diversity_threshold
 
 
 def test_stale_queue_discard_is_warned_with_the_dropped_count():
