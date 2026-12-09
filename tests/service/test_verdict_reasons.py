@@ -188,7 +188,7 @@ def test_queue_diversity_fire_carries_the_queue_evidence():
     assert diversity.threshold_value == request.config.queue_diversity_threshold
 
 
-def test_stale_queue_discard_is_warned_with_the_dropped_count():
+def test_stale_queue_discard_is_reported_with_the_dropped_count():
     request = replace(
         _combined_trigger_request(DetectionState(trigger_queue=(_queued(timedelta(hours=2)),) * 2)),
         observations=Observations(observed_at=NOW),
@@ -200,7 +200,9 @@ def test_stale_queue_discard_is_warned_with_the_dropped_count():
     assert response.updated_detection_state.trigger_queue == ()
     diagnostics = _on_the_wire(response)
     assert Warning(WarningCode.QUEUE_EXPIRED, (("dropped_count", 2),)) in diagnostics.warnings
-    assert diagnostics.trigger_evidences == ()
+    assert diagnostics.trigger_evidences == (
+        TriggerEvidence(TriggerEvidenceSource.QUEUE_EXPIRED, NOW, metric_value=2.0),
+    )
 
 
 def _after_fires(count: int) -> DetectionState:
