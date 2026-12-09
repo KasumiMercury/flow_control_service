@@ -21,6 +21,8 @@ class Shape:
     period_min: float = 0.0
 
     def at(self, minute: float) -> float:
+        if self.kind == "pulse":
+            return 1.0 if 0.0 <= minute - self.onset_min < self.period_min else 0.0
         if self.kind == "flat" or minute < self.onset_min:
             return 1.0
         if self.kind == "step":

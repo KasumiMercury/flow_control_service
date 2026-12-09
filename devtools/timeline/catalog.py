@@ -116,6 +116,66 @@ def _with_dwell(spec: RunSpec) -> RunSpec:
     return replace(spec, demands=spec.demands + DWELL_TURNOVER)
 
 
+FILL_ONSET = 30.0
+DRAIN_ONSET = 60.0
+TRANSFER_MIN = 10.0
+TRANSFER_RATE = 6.0
+TRANSFER_PEOPLE = TRANSFER_RATE * TRANSFER_MIN
+
+
+def _transfer(origin: str, destination: str, path: tuple[str, ...], onset: float):
+    return (
+        Demand(
+            origin, destination, TRANSFER_RATE, path, Shape("pulse", 1.0, onset, 0.0, TRANSFER_MIN)
+        ),
+        Standing(f"node:{origin}", -TRANSFER_PEOPLE, onset, TRANSFER_MIN),
+        Standing(f"node:{destination}", TRANSFER_PEOPLE, onset, TRANSFER_MIN),
+    )
+
+
+def _venue_fill_drain(name: str, noise: str | None) -> RunSpec:
+    fill_demand, _, fill_standing = _transfer("in", "hallA", ("e_in_j1", "e_j1_hallA"), FILL_ONSET)
+    drain_demand, drain_standing, _ = _transfer(
+        "hallA", "out", ("e_hallA_j2", "e_j2_out"), DRAIN_ONSET
+    )
+    spec = _venue(
+        name,
+        standing=(fill_standing, drain_standing),
+        duration_min=DRAIN_ONSET + 30.0,
+        onset_min=FILL_ONSET,
+        noise=noise,
+        probe=True,
+    )
+    return replace(spec, demands=(*spec.demands, fill_demand, drain_demand))
+
+
+RING_ANCHORS = (*(f"edge:e{i}" for i in range(6)), "node:n0", "node:n3")
+RING_OUT = ("e0", "e1", "e2")
+RING_BACK = ("e3", "e4", "e5")
+
+
+def _ring_transfer(name: str, noise: str | None) -> RunSpec:
+    out_demand, *out_standing = _transfer("n0", "n3", RING_OUT, FILL_ONSET)
+    back_demand, *back_standing = _transfer("n3", "n0", RING_BACK, DRAIN_ONSET)
+    return RunSpec(
+        name=name,
+        preset="closed-ring",
+        demands=(
+            Demand("n0", "n3", 10.0, RING_OUT),
+            Demand("n3", "n0", 10.0, RING_BACK),
+            out_demand,
+            back_demand,
+        ),
+        devices=split_devices(RING_ANCHORS, 1),
+        node_people={"n0": 20.0 + TRANSFER_PEOPLE, "n3": 20.0},
+        standing=(*out_standing, *back_standing),
+        duration_min=DRAIN_ONSET + 30.0,
+        onset_min=FILL_ONSET,
+        noise=noise,
+        demand_probe=True,
+    )
+
+
 RAMP4 = Shape("ramp", 4.0, ONSET, 15.0)
 STEP3 = Shape("step", 3.0, ONSET)
 PERSIST = Shape("waves", 4.0, PERSIST_ONSET, 15.0, 30.0)
@@ -238,6 +298,21 @@ def _scenarios() -> list[TimelineScenario]:
             "school-steady-noise", "P2 P3", _school_steady("school-steady-noise"), SEEDS_STEADY
         )
     )
+    for noise, suffix, seeds in (("p5", "", SEEDS_STEADY), (None, "-clean", (0,))):
+        out += [
+            TimelineScenario(
+                f"venue-fill-drain{suffix}",
+                "P3",
+                _venue_fill_drain(f"venue-fill-drain{suffix}", noise),
+                seeds,
+            ),
+            TimelineScenario(
+                f"ring-transfer{suffix}",
+                "P3",
+                _ring_transfer(f"ring-transfer{suffix}", noise),
+                seeds,
+            ),
+        ]
     return out
 
 

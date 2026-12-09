@@ -19,7 +19,7 @@ uv run python -m devtools timeline compare <base> <against>
 
 | 型 | 内容 |
 | --- | --- |
-| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves） |
+| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves、pulse） |
 | `Standing` | 辺またはノードに立ち止まる人数と、その立ち上がり |
 | `Device` | 端末 ID、受け持つアンカー（`edge:<id>` または `node:<id>`）、報告の周期、オフセット、遅れの幅 |
 | `CyclePolicy` | `PER_REPORT`（報告ごとにサイクル、現在の Observation）または `FIXED_INTERVAL`（一定間隔） |
@@ -114,3 +114,5 @@ explained は次のとおり判定する。
 | `venue-persist-k4-aligned-per-report[-clean]` | P1 | 上の 4 台をオフセットなしで。計測は 1 台のときと同じになり、違いはサイクルの回数だけになる |
 | `venue-persist-plateau` | P2 | 波でなく、4 倍に上がったまま 120 分続く |
 | `school-steady-noise` | P2、P3 | school で、北階段で 6 階へ上がり南階段で戻る流れ（MER-414） |
+| `venue-fill-drain[-clean]` | P3 | `venue-steady-noise` に、30 分から 10 分間 in→hallA を 6 人/分足して hallA に 60 人ためる。60 分から 10 分間 hallA→out を 6 人/分足して同じ 60 人をはけさせる |
+| `ring-transfer[-clean]` | P3 | Closed モードの `closed-ring`。n0 と n3 の間を 10 人/分ずつ行き来する流れに、30 分から 10 分間 n0→n3 を 6 人/分、60 分から 10 分間 n3→n0 を 6 人/分足し、60 人を移す |

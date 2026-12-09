@@ -220,8 +220,14 @@ def _dead_end_as_goal(stack: ExitStack) -> None:
     stack.enter_context(mock.patch.object(handler, "forecast", wrapped))
 
 
-def _mixed_net_from_occupancy(stack: ExitStack) -> None:
+def _mixed_net_from_occupancy(stack: ExitStack, *, capped_by_flows: bool = False) -> None:
     original = forecaster_module.compute_node_demand_result
+
+    def production(d, delta: float) -> float:
+        net_out = -delta
+        if capped_by_flows:
+            net_out = min(net_out, d.gross_out - d.gross_in)
+        return max(0.0, d.staying + net_out)
 
     def wrapped(graph, observations, config):
         result = original(graph, observations, config)
@@ -234,7 +240,7 @@ def _mixed_net_from_occupancy(stack: ExitStack) -> None:
         return replace(
             result,
             node_demand=tuple(
-                replace(d, production=max(0.0, d.staying - delta[d.node_id]))
+                replace(d, production=production(d, delta[d.node_id]))
                 if d.node_id in mixed and d.node_id in delta
                 else d
                 for d in result.node_demand
@@ -280,6 +286,7 @@ SWITCHES: dict[str, Callable[[ExitStack, RunSpec], None]] = {
     "imputed_forward": lambda s, spec: _wrap_forecast(s, _imputed_as_observed),
     "no_cut": lambda s, spec: _wrap_forecast(s, delta_min_fraction=0.0),
     "mixed_net": lambda s, spec: _mixed_net_from_occupancy(s),
+    "mixed_min": lambda s, spec: _mixed_net_from_occupancy(s, capped_by_flows=True),
     "no_mixed_origin": lambda s, spec: _no_mixed_origin(s),
     "dead_end": lambda s, spec: _dead_end_as_goal(s),
     "oracle_stay": _oracle_stay,
@@ -323,7 +330,7 @@ def simulate(scenario: str, seed: int, arm: str, *, proposals: bool) -> Run:
     graph = graph_builder.get_preset(spec.preset).graph
     b2b = boundary_pairs(graph)
     run = Run(scenario, seed, arm, b2b)
-    trigger = PROBE_TRIGGER[spec.preset]
+    trigger = PROBE_TRIGGER.get(spec.preset, ())
     state: dict[str, Any] = {}
 
     with ExitStack() as stack:
