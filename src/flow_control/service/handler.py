@@ -8,12 +8,22 @@ from dataclasses import dataclass, replace
 
 from ..detection import DetectionResult, VerdictHint, detect
 from ..detection.config import ResolvedConfig as DetectionConfig
+from ..detection.diagnostics import (
+    DangerEvidence,
+    HighStagnationEvidence,
+    PunctureEvidence,
+    QueueDiversityEvidence,
+    QueueExpiredEvidence,
+    QueueScoreEvidence,
+    SurgeEvidence,
+)
+from ..detection.diagnostics import TriggerEvidence as DetectionEvidence
 from ..detection.state import DetectionState, QueuedTrigger, QueuedTriggerKind
 from ..detour_routing import route_detour
 from ..detour_routing.config import ResolvedConfig as DetourConfig
 from ..domain.element_state import ElementStates, Judgement, assess_elements
 from ..domain.enums import Mode
-from ..forecasting import forecast
+from ..forecasting import FallbackReport, forecast
 from ..forecasting.config import ResolvedConfig as ForecastConfig
 from ..optimization import optimize
 from ..optimization.config import OptimizationMode as ModuleOptimizationMode
@@ -29,6 +39,8 @@ from .diagnostics import (
     StepKind,
     StepRecord,
     StepStatus,
+    TriggerEvidence,
+    TriggerEvidenceSource,
     Warning,
     WarningCode,
 )
@@ -66,7 +78,9 @@ def handle_request(
             Verdict.ERROR_INVALID_INPUT,
             req.detection_state,
             started,
-            diagnostics=Diagnostics(steps_executed=(_step(StepKind.VALIDATION, started),)),
+            diagnostics=Diagnostics(
+                steps_executed=(_step(StepKind.VALIDATION, started, StepStatus.FAILED),)
+            ),
         )
     if (
         len(req.graph.nodes) > graph_size_limit.nodes
@@ -77,7 +91,9 @@ def handle_request(
             Verdict.ERROR_SIZE_EXCEEDED,
             req.detection_state,
             started,
-            diagnostics=Diagnostics(steps_executed=(_step(StepKind.VALIDATION, started),)),
+            diagnostics=Diagnostics(
+                steps_executed=(_step(StepKind.VALIDATION, started, StepStatus.FAILED),)
+            ),
         )
 
     mode = Mode.OPEN if req.graph.boundary_nodes() else Mode.CLOSED
@@ -104,6 +120,11 @@ def handle_request(
     diagnostics = Diagnostics(
         mode=mode,
         warnings=_detection_warnings(detection),
+        trigger_evidences=tuple(
+            evidence
+            for item in detection.evidences
+            if (evidence := _trigger_evidence(item)) is not None
+        ),
         element_states=_element_state_records(element_states, detection),
     )
 
@@ -146,6 +167,9 @@ def handle_request(
         mode,
     )
     steps.append(_step(StepKind.FORECASTING, forecast_started))
+    diagnostics = replace(
+        diagnostics, fallbacks_applied=_eta_fallback_records(forecast_result.fallback_usage)
+    )
     if time.monotonic() >= cycle_deadline:
         return _skipped_time_response(req, detection, diagnostics, steps, started, final_retry)
 
@@ -186,11 +210,15 @@ def handle_request(
         triggered_edges=detection.triggered_edges,
         triggered_nodes=detection.triggered_nodes,
     )
-    steps.append(_step(StepKind.OPTIMIZATION, optimization_started))
-    if (
-        optimize_result.optimization_result.solver_status is SolverStatus.TIMEOUT
-        or time.monotonic() >= cycle_deadline
-    ):
+    timed_out = optimize_result.optimization_result.solver_status is SolverStatus.TIMEOUT
+    steps.append(
+        _step(
+            StepKind.OPTIMIZATION,
+            optimization_started,
+            StepStatus.FAILED if timed_out else StepStatus.OK,
+        )
+    )
+    if timed_out or time.monotonic() >= cycle_deadline:
         return _skipped_time_response(req, detection, diagnostics, steps, started, final_retry)
 
     feedback_started = time.monotonic()
@@ -214,7 +242,9 @@ def handle_request(
         optimization_result=optimize_result.optimization_result,
         diagnostics=replace(
             diagnostics,
-            fallbacks_applied=_fallback_records(optimize_result, req.config.optimization_mode),
+            fallbacks_applied=diagnostics.fallbacks_applied
+            + _fallback_records(optimize_result, req.config.optimization_mode)
+            + _localization_fallback_records(optimize_result, req.config),
             steps_executed=tuple(steps),
         ),
     )
@@ -269,6 +299,12 @@ def _response(
     feedback: FeedbackValues | None = None,
     optimization_result: OptimizationResult | None = None,
 ) -> Response:
+    if verdict not in (Verdict.ERROR_INVALID_INPUT, Verdict.ERROR_SIZE_EXCEEDED):
+        diagnostics = replace(
+            diagnostics,
+            warnings=diagnostics.warnings
+            + _retrigger_warnings(state, req.config.retrigger_warning_threshold),
+        )
     return Response(
         request_id=req.request_id,
         verdict=verdict,
@@ -300,10 +336,8 @@ def _skipped_time_response(
     )
 
 
-def _step(step: StepKind, started: float) -> StepRecord:
-    return StepRecord(
-        step=step, elapsed_ms=int((time.monotonic() - started) * 1000), status=StepStatus.OK
-    )
+def _step(step: StepKind, started: float, status: StepStatus = StepStatus.OK) -> StepRecord:
+    return StepRecord(step=step, elapsed_ms=int((time.monotonic() - started) * 1000), status=status)
 
 
 def _verdict_of(hint: VerdictHint) -> Verdict | None:
@@ -323,7 +357,103 @@ def _detection_warnings(det: DetectionResult) -> tuple[Warning, ...]:
             + ((("reason", item.reason),) if item.reason is not None else ()),
         )
         for item in det.warnings
+    ) + tuple(
+        Warning(WarningCode.QUEUE_EXPIRED, (("dropped_count", item.dropped_count),))
+        for item in det.evidences
+        if isinstance(item, QueueExpiredEvidence)
     )
+
+
+def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
+    if isinstance(item, QueueExpiredEvidence):
+        return None
+    source = TriggerEvidenceSource(item.source.value)
+    match item:
+        case SurgeEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.rate_percent_per_min,
+                threshold_value=item.threshold_percent_per_min,
+            )
+        case HighStagnationEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.stagnation,
+                threshold_value=item.percentile_threshold,
+                duration_min=item.duration_min,
+            )
+        case PunctureEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=item.edge_id.value,
+                metric_value=item.dwell_ratio,
+                threshold_value=item.dwell_ratio_threshold,
+            )
+        case DangerEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=None if item.edge_id is None else item.edge_id.value,
+                node_id=None if item.node_id is None else item.node_id.value,
+            )
+        case QueueScoreEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                metric_value=item.accumulated_score,
+                threshold_value=item.score_threshold,
+            )
+        case QueueDiversityEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                metric_value=float(item.distinct_origin_count),
+                threshold_value=float(item.diversity_threshold),
+            )
+
+
+def _retrigger_warnings(state: DetectionState, threshold: int) -> tuple[Warning, ...]:
+    return tuple(
+        Warning(
+            WarningCode.RETRIGGER,
+            (("edge_id", entry.edge_id.value), ("count", entry.count), ("threshold", threshold)),
+        )
+        for entry in state.arc_retrigger_counts
+        if entry.count > threshold
+    )
+
+
+def _eta_fallback_records(usage: FallbackReport) -> tuple[FallbackRecord, ...]:
+    return tuple(
+        FallbackRecord(kind, reason, tuple(edge_id.value for edge_id in edges))
+        for kind, reason, edges in (
+            (
+                FallbackKind.REFERENCE_USED,
+                "flow sensitivity eta from attribute-tag reference values",
+                usage.used_reference_edges,
+            ),
+            (
+                FallbackKind.DEFAULT_ETA_USED,
+                "flow sensitivity eta from config fallback_eta",
+                usage.used_default_edges,
+            ),
+        )
+        if edges
+    )
+
+
+def _localization_fallback_records(
+    result: OptimizeResult, cfg: ServiceConfig
+) -> tuple[FallbackRecord, ...]:
+    if not result.solver_stats.localization_capped:
+        return ()
+    reason = f"more than max_trigger_zones={cfg.max_trigger_zones} zones; most severe processed"
+    return (FallbackRecord(FallbackKind.LOCALIZATION_CAPPED, reason),)
 
 
 _FALLBACK_REASONS = {
@@ -415,7 +545,6 @@ def _detection_config(cfg: ServiceConfig) -> DetectionConfig:
         queue_diversity_threshold=cfg.queue_diversity_threshold,
         queue_freshness_min=cfg.queue_freshness_min,
         warmup_duration_min=cfg.warmup_duration_min,
-        retrigger_warning_threshold=cfg.retrigger_warning_threshold,
         retrigger_reset_quiet_cycles=cfg.retrigger_reset_quiet_cycles,
         max_consecutive_skips=cfg.max_consecutive_skips,
         puncture_trigger_enabled=cfg.puncture_trigger_enabled,
