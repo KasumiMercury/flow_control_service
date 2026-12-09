@@ -343,3 +343,37 @@ def test_detect_danger_flag_does_not_count(
     )
 
     assert result.new_state.retrigger_entry_of(edge_id) is None
+
+
+def test_detect_danger_flag_with_a_combined_fire_on_the_same_edge_counts(
+    base_time: datetime,
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    make_combined_firing,
+):
+    history, observations, fire_state = make_combined_firing(edge_id, base_time)
+
+    result = detect(
+        graph=basic_graph,
+        observations=observations,
+        element_states=assess_elements(basic_graph, observations, history, base_time),
+        previous_state=fire_state,
+        events=(
+            Event(
+                kind=EventKind.DANGER_FLAG_UP,
+                target_id="edge:e1",
+                occurred_at=base_time,
+            ),
+        ),
+        config=ResolvedConfig(
+            surge_rate_threshold_percent_per_min=10.0,
+            high_stagnation_duration_min=5.0,
+            beta=1.0,
+        ),
+        server_time=base_time,
+    )
+
+    entry = result.new_state.retrigger_entry_of(edge_id)
+    assert entry is not None
+    assert entry.count == 1
+    assert entry.last_fired_at == base_time

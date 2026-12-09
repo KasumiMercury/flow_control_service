@@ -261,7 +261,7 @@ def test_routes_that_fired_within_the_cooldown_duration_do_not_count_toward_dive
     assert len(result.new_state.trigger_queue) == 4
 
 
-def test_routes_last_fired_before_the_cooldown_duration_count_toward_diversity(
+def test_routes_last_fired_a_cooldown_duration_before_the_cooldown_count_toward_diversity(
     base_time: datetime,
 ):
     state = DetectionState(
@@ -269,7 +269,7 @@ def test_routes_last_fired_before_the_cooldown_duration_count_toward_diversity(
         trigger_queue=tuple(_queued(edge, base_time) for edge in ("e1", "e2", "e3")),
         arc_retrigger_counts=(
             RetriggerEntry(edge_id=EdgeID("e1"), last_fired_at=base_time - timedelta(minutes=6)),
-            RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=base_time - timedelta(minutes=60)),
+            RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=base_time - timedelta(minutes=66)),
             RetriggerEntry(edge_id=EdgeID("e3"), last_fired_at=None),
         ),
     )
@@ -295,6 +295,26 @@ def test_routes_of_the_fire_before_the_current_cooldown_still_do_not_count(base_
             RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=first_fire),
             RetriggerEntry(edge_id=EdgeID("e3"), last_fired_at=second_fire),
             RetriggerEntry(edge_id=EdgeID("e4"), last_fired_at=second_fire),
+        ),
+    )
+
+    result = evaluate_cooldown(
+        state, (_surge("e2", base_time),), base_time, _config(diversity_threshold=1)
+    )
+
+    assert result.verdict == VerdictHint.QUEUED
+
+
+def test_routes_whose_cooldown_overlaps_the_current_one_do_not_count(base_time: datetime):
+    first_fire = base_time - timedelta(minutes=62)
+    second_fire = base_time - timedelta(minutes=58)
+    state = DetectionState(
+        cooldown_until=second_fire + timedelta(minutes=60),
+        trigger_queue=(_queued("e1", base_time),),
+        arc_retrigger_counts=(
+            RetriggerEntry(edge_id=EdgeID("e1"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e3"), last_fired_at=second_fire),
         ),
     )
 

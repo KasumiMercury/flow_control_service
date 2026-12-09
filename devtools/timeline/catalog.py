@@ -235,6 +235,8 @@ SPREAD_STANDING = (
     Standing("edge:e_j1_hallB", 5.0, PERSIST_ONSET, 5.0),
     Standing("edge:e_j1_hallA", 5.0, SPREAD_ONSET, 5.0),
 )
+RELAY_ONSET = 22.0
+RELAY_B = Shape("exp", GROWTH.factor, RELAY_ONSET, 120.0)
 CADENCES: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = (
     ("k1-per-report", 1, True, CyclePolicy.PER_REPORT, 30.0),
     ("k4-per-report", 4, True, CyclePolicy.PER_REPORT, 30.0),
@@ -435,6 +437,28 @@ def _scenarios() -> list[TimelineScenario]:
             ),
             SEEDS_PERSIST,
             references=() if devices == 1 else ("school-spread-k1-per-report",),
+        )
+        for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
+    ]
+    out += [
+        TimelineScenario(
+            f"school-relay-{suffix}",
+            "P1 P2",
+            _school_steady(
+                f"school-relay-{suffix}",
+                up_shape=GROWTH,
+                down_shape=RELAY_B,
+                standing=(
+                    Standing("edge:e_north_stairs_f1_2", 5.0, PERSIST_ONSET, 5.0),
+                    Standing("edge:e_south_stairs_f1_2", 5.0, RELAY_ONSET, 5.0),
+                ),
+                devices=devices,
+                duration_min=PERSIST_ONSET + 150.0,
+                onset_min=PERSIST_ONSET,
+                probe=False,
+            ),
+            SEEDS_PERSIST,
+            references=() if devices == 1 else ("school-relay-k1-per-report",),
         )
         for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
     ]

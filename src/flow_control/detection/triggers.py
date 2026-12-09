@@ -325,7 +325,7 @@ def _resumed_watch_since(
         return None
     gap = server_time - last_held_at
     if gap > consecutive_within:
-        return watch_since + gap - expected_interval
+        return watch_since + max(gap - expected_interval, timedelta(0))
     return watch_since
 
 
@@ -432,7 +432,8 @@ def evaluate_cooldown(
     normal_triggers = tuple(t for t in fired_triggers if t.kind != QueuedTriggerKind.DANGER)
     queued = _queued_evidences(previous_state.trigger_queue)
 
-    if previous_state.is_in_cooldown(server_time):
+    cooldown_until = previous_state.cooldown_until
+    if cooldown_until is not None and server_time < cooldown_until:
         if danger_triggers:
             # 危険フラグはクールタイム中でも即時発火
             # abort: 発火副作用なし（cooldown・キュー据え置き，危険フラグはキューに積まない）
@@ -447,7 +448,9 @@ def evaluate_cooldown(
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
             merged_queue = _merge_into_queue(previous_state.trigger_queue, normal_triggers)
-            diverse_edges = _diverse_queue_edges(merged_queue, previous_state, server_time, config)
+            diverse_edges = _diverse_queue_edges(
+                merged_queue, previous_state, cooldown_until, config
+            )
             if len(diverse_edges) > config.queue_diversity_threshold:
                 decision = _fire(
                     previous_state,
@@ -626,10 +629,10 @@ def _distinct_queue_edges(queue: tuple[QueuedTrigger, ...]) -> set[EdgeID]:
 def _diverse_queue_edges(
     queue: tuple[QueuedTrigger, ...],
     state: DetectionState,
-    server_time: datetime,
+    cooldown_until: datetime,
     config: ResolvedConfig,
 ) -> set[EdgeID]:
-    since = server_time - timedelta(minutes=config.cooldown_duration_min)
+    since = cooldown_until - timedelta(minutes=2 * config.cooldown_duration_min)
     return {
         edge_id
         for edge_id in _distinct_queue_edges(queue)
