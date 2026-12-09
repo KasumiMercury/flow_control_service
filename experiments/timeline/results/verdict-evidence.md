@@ -1,6 +1,6 @@
-# timeline run-all: explained-empty-queue
+# timeline run-all: overlapping-cooldown
 
-Measured on 2026-12-10T02:26:31+09:00. Wall time 1118 s with 10 workers. Definitions in `devtools/timeline/README.md`.
+Measured on 2026-12-10T06:30:20+09:00. Wall time 2249 s with 10 workers. Definitions in `devtools/timeline/README.md`.
 
 | scenario | prop | runs | cycles/min | fires/run | false fires | pre-start fires | delay min (median [p10-p90]) | refire min / median | proposals/h | invariance mismatches | RI L1 (n) | demand CV ratio (n) [OD / flow per min] | explained |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -49,6 +49,8 @@ Measured on 2026-12-10T02:26:31+09:00. Wall time 1118 s with 10 workers. Definit
 | school-steady-noise | P2 P3 | 5 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | 6.54 (5) [1.14 / 208.9] | 1.00 |
 | school-spread-k1-per-report | refire | 10 | 2.0 | 3.7 | 0 | 0 | 13.2 [10.0-15.0] | 1.5 / 23.0 | 1.59 | - | 10.95 (27) | - | 1.00 |
 | school-spread-k4-per-report | refire | 10 | 8.0 | 3.8 | 0 | 0 | 12.9 [10.6-13.9] | 0.9 / 22.9 | 1.63 | 31 vs school-spread-k1-per-report | 10.57 (28) | - | 1.00 |
+| school-relay-k1-per-report | P1 P2 | 10 | 2.0 | 4.8 | 0 | 0 | 21.5 [20.0-23.0] | 0.5 / 34.0 | 1.69 | - | 9.91 (38) | - | 1.00 |
+| school-relay-k4-per-report | P1 P2 | 10 | 8.0 | 4.9 | 0 | 0 | 22.4 [20.1-22.8] | 0.8 / 6.4 | 1.73 | 33 vs school-relay-k1-per-report | 10.33 (39) | - | 1.00 |
 | venue-fill-drain | P3 | 5 | 2.0 | 0.0 | 0 | 0 | miss 5/5 | - | 0.00 | - | - (0) | 1.08 (5) [24.98 / 93.9] | 1.00 |
 | ring-transfer | P3 | 5 | 2.0 | 0.0 | 0 | 0 | miss 5/5 | - | 0.00 | - | - (0) | 3.90 (5) [2.21 / 63.9] | 1.00 |
 | venue-fill-drain-clean | P3 | 1 | 2.0 | 0.0 | 0 | 0 | miss 1/1 | - | 0.00 | - | - (0) | 1.78 (1) [25.31 / 94.6] | 1.00 |
@@ -101,6 +103,8 @@ Measured on 2026-12-10T02:26:31+09:00. Wall time 1118 s with 10 workers. Definit
 - school-steady-noise: SKIPPED_NO_TRIGGER 1205
 - school-spread-k1-per-report: OPTIMIZED 37, QUEUED 102, SKIPPED_COOLDOWN 1890, SKIPPED_NO_TRIGGER 781
 - school-spread-k4-per-report: OPTIMIZED 38, QUEUED 166, SKIPPED_COOLDOWN 8055, SKIPPED_NO_TRIGGER 2951
+- school-relay-k1-per-report: OPTIMIZED 48, QUEUED 1127, SKIPPED_COOLDOWN 1402, SKIPPED_NO_TRIGGER 833
+- school-relay-k4-per-report: OPTIMIZED 49, QUEUED 1941, SKIPPED_COOLDOWN 8262, SKIPPED_NO_TRIGGER 3358
 - venue-fill-drain: SKIPPED_NO_TRIGGER 905
 - ring-transfer: SKIPPED_NO_TRIGGER 905
 - venue-fill-drain-clean: SKIPPED_NO_TRIGGER 181
@@ -153,6 +157,8 @@ Measured on 2026-12-10T02:26:31+09:00. Wall time 1118 s with 10 workers. Definit
 - school-steady-noise: s0: none; s1: none; s2: none; s3: none; s4: none
 - school-spread-k1-per-report: s0: 32.5, 36.0, 62.0, 122.0; s1: 34.0, 38.5, 60.5, 120.5; s2: 34.5, 36.5, 60.0, 120.0; s3: 31.0, 35.5, 59.0; s4: 35.0, 37.5, 60.5, 120.5; s5: 31.0, 33.5, 59.0, 119.0; s6: 33.5, 35.0, 58.0, 118.0; s7: 30.0, 35.0, 58.0, 118.0; s8: 33.0, 37.0, 61.5; s9: 35.0, 38.0, 60.0
 - school-spread-k4-per-report (vs school-spread-k1-per-report: [0, 2, 5, 2, 2, 6, 2, 6, 1, 5]): s0: 32.5, 35.9, 62.1, 122.1; s1: 30.6, 38.9, 60.5, 120.5; s2: 34.2, 35.1, 58.6; s3: 31.2, 33.2, 59.2; s4: 33.9, 37.4, 59.8, 119.8; s5: 31.5, 34.6, 61.9, 121.9; s6: 33.5, 36.8, 58.1, 118.1; s7: 32.1, 57.9, 61.2, 121.2; s8: 33.5, 36.8, 62.5, 122.5; s9: 33.4, 39.9, 59.2, 119.2
+- school-relay-k1-per-report: s0: 41.0, 42.5, 50.5, 110.5; s1: 43.0, 48.5, 108.5, 168.5; s2: 41.0, 44.5, 46.0, 106.0, 166.0; s3: 41.5, 45.5, 46.0, 106.0, 166.0; s4: 43.5, 45.5, 48.5, 108.5, 168.5; s5: 41.0, 44.5, 47.0, 107.0, 167.0; s6: 40.0, 43.5, 46.5, 106.5, 166.5; s7: 41.5, 44.0, 49.0, 109.0, 169.0; s8: 41.5, 45.0, 50.0, 110.0, 170.0; s9: 42.5, 45.0, 49.5, 109.5, 169.5
+- school-relay-k4-per-report (vs school-relay-k1-per-report: [2, 1, 0, 4, 0, 8, 4, 2, 6, 6]): s0: 42.4, 43.8, 50.1, 110.1; s1: 42.9, 43.6, 48.6, 108.6, 168.6; s2: 41.2, 44.4, 45.4, 105.4, 165.4; s3: 42.6, 44.4, 46.2, 106.2, 166.2; s4: 42.8, 45.2, 47.8, 107.8, 167.8; s5: 42.4, 44.8, 49.6, 109.6, 169.6; s6: 41.4, 44.8, 46.9, 106.9, 166.9; s7: 40.1, 44.2, 49.0, 109.0, 169.0; s8: 41.6, 44.5, 45.9, 105.9, 165.9; s9: 42.4, 45.1, 46.5, 106.5, 166.5
 - venue-fill-drain: s0: none; s1: none; s2: none; s3: none; s4: none
 - ring-transfer: s0: none; s1: none; s2: none; s3: none; s4: none
 - venue-fill-drain-clean: s0: none
