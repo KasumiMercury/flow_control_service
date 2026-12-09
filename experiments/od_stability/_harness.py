@@ -637,10 +637,12 @@ def _with_point_gains(scenario, rng: random.Random):
     )
 
 
+ONE_SHOT_DRAWN = ("noise", "gain", "tiny")
 PERTURBATIONS = {
     "clean": lambda scenario, rng: scenario,
     "noise": lambda scenario, rng: _with_trend_noise(perturb(scenario, "p5", "none", rng), rng),
     "gain": _with_point_gains,
+    "tiny": lambda scenario, rng: perturb(scenario, "tiny", "none", rng),
 }
 
 
@@ -689,7 +691,7 @@ def _one_shot_task(job: tuple[str, str, int | None]) -> dict[str, Any]:
 def one_shot_table(names: Iterable[str], arms: Iterable[str], seeds: int) -> list[dict[str, Any]]:
     jobs = [(n, a, "clean", 0) for n in names for a in arms]
     jobs += [
-        (n, a, p, s) for n in names for a in arms for p in ("noise", "gain") for s in range(seeds)
+        (n, a, p, s) for n in names for a in arms for p in ONE_SHOT_DRAWN for s in range(seeds)
     ]
     with ProcessPoolExecutor(max_workers=10, initializer=_silence_solver) as pool:
         rows = list(pool.map(_one_shot_task, jobs))
@@ -705,7 +707,7 @@ def one_shot_table(names: Iterable[str], arms: Iterable[str], seeds: int) -> lis
                 "clean_od_l1": clean["od_l1"],
                 "clean_ri_vs_oracle": clean["ri_vs_oracle"],
             }
-            for kind in ("noise", "gain"):
+            for kind in ONE_SHOT_DRAWN:
                 drawn = [r for r in mine if r["perturbation"] == kind]
                 row[f"{kind}_od_l1"] = _mean(r["od_l1"] for r in drawn)
                 row[f"{kind}_ri_vs_oracle"] = _mean(r["ri_vs_oracle"] for r in drawn)

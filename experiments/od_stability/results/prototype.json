@@ -30970,7 +30970,10 @@
    "noise_ri_vs_clean": 0.47450000000000003,
    "gain_od_l1": 14.279592900652219,
    "gain_ri_vs_oracle": 0.7396840354585845,
-   "gain_ri_vs_clean": 0.8175000000000001
+   "gain_ri_vs_clean": 0.8175000000000001,
+   "tiny_od_l1": 0.7376648123050157,
+   "tiny_ri_vs_oracle": 0.02598298755186742,
+   "tiny_ri_vs_clean": 0.02249999999999999
   },
   {
    "scenario": "school-north-stair-peak",
@@ -30983,7 +30986,10 @@
    "noise_ri_vs_clean": 0.47450000000000003,
    "gain_od_l1": 14.279592900652219,
    "gain_ri_vs_oracle": 0.7396840354585845,
-   "gain_ri_vs_clean": 0.8175000000000001
+   "gain_ri_vs_clean": 0.8175000000000001,
+   "tiny_od_l1": 0.7376648123050157,
+   "tiny_ri_vs_oracle": 0.02598298755186742,
+   "tiny_ri_vs_clean": 0.02249999999999999
   },
   {
    "scenario": "school-north-stair-peak",
@@ -30996,7 +31002,10 @@
    "noise_ri_vs_clean": 0.2695,
    "gain_od_l1": 4.160844594963068,
    "gain_ri_vs_oracle": 0.3788838167741505,
-   "gain_ri_vs_clean": 0.5525000000000001
+   "gain_ri_vs_clean": 0.5525000000000001,
+   "tiny_od_l1": 0.042031305081734124,
+   "tiny_ri_vs_oracle": 0.0026172258712531663,
+   "tiny_ri_vs_clean": 0.003500000000000003
   },
   {
    "scenario": "school-north-stair-peak",
@@ -31009,7 +31018,10 @@
    "noise_ri_vs_clean": 0.286,
    "gain_od_l1": 18.373172514472966,
    "gain_ri_vs_oracle": 3.6113472813454655,
-   "gain_ri_vs_clean": 0.18449999999999997
+   "gain_ri_vs_clean": 0.18449999999999997,
+   "tiny_od_l1": 18.02743065236151,
+   "tiny_ri_vs_oracle": 3.7227887121780148,
+   "tiny_ri_vs_clean": 0.010000000000000002
   },
   {
    "scenario": "school-north-stair-peak",
@@ -31022,7 +31034,10 @@
    "noise_ri_vs_clean": 0.2695,
    "gain_od_l1": 4.160844594963068,
    "gain_ri_vs_oracle": 0.3788838167741505,
-   "gain_ri_vs_clean": 0.5525000000000001
+   "gain_ri_vs_clean": 0.5525000000000001,
+   "tiny_od_l1": 0.042031305081734124,
+   "tiny_ri_vs_oracle": 0.0026172258712531663,
+   "tiny_ri_vs_clean": 0.003500000000000003
   },
   {
    "scenario": "school-north-stair-peak",
@@ -31035,7 +31050,10 @@
    "noise_ri_vs_clean": 0.286,
    "gain_od_l1": 18.373172514472966,
    "gain_ri_vs_oracle": 3.6113472813454655,
-   "gain_ri_vs_clean": 0.18449999999999997
+   "gain_ri_vs_clean": 0.18449999999999997,
+   "tiny_od_l1": 18.02743065236151,
+   "tiny_ri_vs_oracle": 3.7227887121780148,
+   "tiny_ri_vs_clean": 0.010000000000000002
   },
   {
    "scenario": "school-north-stair-peak",
@@ -31048,7 +31066,10 @@
    "noise_ri_vs_clean": 0.2695,
    "gain_od_l1": 4.160844594963068,
    "gain_ri_vs_oracle": 0.3788838167741505,
-   "gain_ri_vs_clean": 0.5525000000000001
+   "gain_ri_vs_clean": 0.5525000000000001,
+   "tiny_od_l1": 0.042031305081734124,
+   "tiny_ri_vs_oracle": 0.0026172258712531663,
+   "tiny_ri_vs_clean": 0.003500000000000003
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31061,7 +31082,10 @@
    "noise_ri_vs_clean": 0.592,
    "gain_od_l1": 13.984307985761887,
    "gain_ri_vs_oracle": 0.8479919846885189,
-   "gain_ri_vs_clean": 0.9645000000000001
+   "gain_ri_vs_clean": 0.9645000000000001,
+   "tiny_od_l1": 0.7065639055259928,
+   "tiny_ri_vs_oracle": 0.03589145027014555,
+   "tiny_ri_vs_clean": 0.03500000000000003
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31074,7 +31098,10 @@
    "noise_ri_vs_clean": 0.592,
    "gain_od_l1": 13.984307985761887,
    "gain_ri_vs_oracle": 0.8479919846885189,
-   "gain_ri_vs_clean": 0.9645000000000001
+   "gain_ri_vs_clean": 0.9645000000000001,
+   "tiny_od_l1": 0.7065639055259928,
+   "tiny_ri_vs_oracle": 0.03589145027014555,
+   "tiny_ri_vs_clean": 0.03500000000000003
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31087,7 +31114,10 @@
    "noise_ri_vs_clean": 0.2595000000000001,
    "gain_od_l1": 4.892524902049741,
    "gain_ri_vs_oracle": 0.4960654213723187,
-   "gain_ri_vs_clean": 0.6910000000000001
+   "gain_ri_vs_clean": 0.6910000000000001,
+   "tiny_od_l1": 0.05627402443607745,
+   "tiny_ri_vs_oracle": 0.004863933111589714,
+   "tiny_ri_vs_clean": 0.010000000000000007
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31100,7 +31130,10 @@
    "noise_ri_vs_clean": 0.27199999999999996,
    "gain_od_l1": 18.43794384774177,
    "gain_ri_vs_oracle": 3.955795750534051,
-   "gain_ri_vs_clean": 0.23149999999999998
+   "gain_ri_vs_clean": 0.23149999999999998,
+   "tiny_od_l1": 18.040276425480137,
+   "tiny_ri_vs_oracle": 4.10572192853591,
+   "tiny_ri_vs_clean": 0.019499999999999997
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31113,7 +31146,10 @@
    "noise_ri_vs_clean": 0.2595000000000001,
    "gain_od_l1": 4.892524902049741,
    "gain_ri_vs_oracle": 0.4960654213723187,
-   "gain_ri_vs_clean": 0.6910000000000001
+   "gain_ri_vs_clean": 0.6910000000000001,
+   "tiny_od_l1": 0.05627402443607745,
+   "tiny_ri_vs_oracle": 0.004863933111589714,
+   "tiny_ri_vs_clean": 0.010000000000000007
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31126,7 +31162,10 @@
    "noise_ri_vs_clean": 0.27199999999999996,
    "gain_od_l1": 18.43794384774177,
    "gain_ri_vs_oracle": 3.955795750534051,
-   "gain_ri_vs_clean": 0.23149999999999998
+   "gain_ri_vs_clean": 0.23149999999999998,
+   "tiny_od_l1": 18.040276425480137,
+   "tiny_ri_vs_oracle": 4.10572192853591,
+   "tiny_ri_vs_clean": 0.019499999999999997
   },
   {
    "scenario": "school-south-stair-peak",
@@ -31139,7 +31178,10 @@
    "noise_ri_vs_clean": 0.2595000000000001,
    "gain_od_l1": 4.892524902049741,
    "gain_ri_vs_oracle": 0.4960654213723187,
-   "gain_ri_vs_clean": 0.6910000000000001
+   "gain_ri_vs_clean": 0.6910000000000001,
+   "tiny_od_l1": 0.05627402443607745,
+   "tiny_ri_vs_oracle": 0.004863933111589714,
+   "tiny_ri_vs_clean": 0.010000000000000007
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31152,7 +31194,10 @@
    "noise_ri_vs_clean": 0.44400000000000006,
    "gain_od_l1": 11.866339609558242,
    "gain_ri_vs_oracle": 0.7069662327630142,
-   "gain_ri_vs_clean": 0.8175000000000001
+   "gain_ri_vs_clean": 0.8175000000000001,
+   "tiny_od_l1": 0.6309667966775682,
+   "tiny_ri_vs_oracle": 0.023131910590352196,
+   "tiny_ri_vs_clean": 0.029500000000000026
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31165,7 +31210,10 @@
    "noise_ri_vs_clean": 0.44400000000000006,
    "gain_od_l1": 11.866339609558242,
    "gain_ri_vs_oracle": 0.7069662327630142,
-   "gain_ri_vs_clean": 0.8175000000000001
+   "gain_ri_vs_clean": 0.8175000000000001,
+   "tiny_od_l1": 0.6309667966775682,
+   "tiny_ri_vs_oracle": 0.023131910590352196,
+   "tiny_ri_vs_clean": 0.029500000000000026
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31178,7 +31226,10 @@
    "noise_ri_vs_clean": 0.25900000000000006,
    "gain_od_l1": 4.846318309439146,
    "gain_ri_vs_oracle": 0.5019109855135935,
-   "gain_ri_vs_clean": 0.7215
+   "gain_ri_vs_clean": 0.7215,
+   "tiny_od_l1": 0.03438874301915797,
+   "tiny_ri_vs_oracle": 0.0030296485335497493,
+   "tiny_ri_vs_clean": 0.01150000000000001
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31191,7 +31242,10 @@
    "noise_ri_vs_clean": 0.22899999999999995,
    "gain_od_l1": 18.43284797323006,
    "gain_ri_vs_oracle": 3.2786785373751215,
-   "gain_ri_vs_clean": 0.18549999999999994
+   "gain_ri_vs_clean": 0.18549999999999994,
+   "tiny_od_l1": 18.0263578859311,
+   "tiny_ri_vs_oracle": 3.426446437124158,
+   "tiny_ri_vs_clean": 0.031499999999999986
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31204,7 +31258,10 @@
    "noise_ri_vs_clean": 0.25900000000000006,
    "gain_od_l1": 4.846318309439146,
    "gain_ri_vs_oracle": 0.5019109855135935,
-   "gain_ri_vs_clean": 0.7215
+   "gain_ri_vs_clean": 0.7215,
+   "tiny_od_l1": 0.03438874301915797,
+   "tiny_ri_vs_oracle": 0.0030296485335497493,
+   "tiny_ri_vs_clean": 0.01150000000000001
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31217,7 +31274,10 @@
    "noise_ri_vs_clean": 0.22899999999999995,
    "gain_od_l1": 18.43284797323006,
    "gain_ri_vs_oracle": 3.2786785373751215,
-   "gain_ri_vs_clean": 0.18549999999999994
+   "gain_ri_vs_clean": 0.18549999999999994,
+   "tiny_od_l1": 18.0263578859311,
+   "tiny_ri_vs_oracle": 3.426446437124158,
+   "tiny_ri_vs_clean": 0.031499999999999986
   },
   {
    "scenario": "school-north-stair-maintenance",
@@ -31230,7 +31290,10 @@
    "noise_ri_vs_clean": 0.25900000000000006,
    "gain_od_l1": 4.846318309439146,
    "gain_ri_vs_oracle": 0.5019109855135935,
-   "gain_ri_vs_clean": 0.7215
+   "gain_ri_vs_clean": 0.7215,
+   "tiny_od_l1": 0.03438874301915797,
+   "tiny_ri_vs_oracle": 0.0030296485335497493,
+   "tiny_ri_vs_clean": 0.01150000000000001
   }
  ]
 }

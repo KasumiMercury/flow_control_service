@@ -23,6 +23,7 @@ ARMS = (
     "camera_off+crowd_regular",
     "dev4",
     "dev4+b2b",
+    "oracle_stay+camera_off+crowd_regular",
 )
 RI_ARMS = ("base", "docc_exact", "b2b", "b2b+docc_exact")
 COLUMNS = (
@@ -36,8 +37,9 @@ COLUMNS = (
     ("set_change", "組の入替"),
     ("cv_ratio", "旧 CV 比"),
     ("probe_ri_l1", "RI L1"),
-    ("oracle_all_ri_l1", "真値 OD の RI L1"),
-    ("probe_vs_oracle_all", "RI と真値 OD の RI の差"),
+    ("oracle_all_ri_l1", "全移動の真値 OD の RI L1"),
+    ("probe_vs_oracle_all", "全移動の真値 OD の RI との差"),
+    ("probe_vs_oracle_in", "範囲内の真値 OD の RI との差"),
 )
 
 

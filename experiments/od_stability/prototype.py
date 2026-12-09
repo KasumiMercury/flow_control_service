@@ -34,13 +34,15 @@ STEADY_COLUMNS = (
     ("set_change", "組の入替"),
     ("cv_ratio", "旧 CV 比"),
     ("probe_ri_l1", "RI L1"),
-    ("probe_vs_oracle_all", "真値 OD の RI との差"),
+    ("probe_vs_oracle_all", "全移動の真値 OD の RI との差"),
+    ("probe_vs_oracle_in", "範囲内の真値 OD の RI との差"),
 )
 SURGE_COLUMNS = (
     ("fire_od_commodities", "発火時の OD の組"),
     ("fire_od_total", "発火時の OD 合計"),
     ("fire_truth_total", "発火時の真値合計"),
-    ("fire_vs_oracle_all", "真値 OD の RI との差"),
+    ("fire_vs_oracle_all", "全移動の真値 OD の RI との差"),
+    ("fire_vs_oracle_in", "範囲内の真値 OD の RI との差"),
     ("seed_spread", "seed 間の RI の差"),
     ("fire_ri_l1", "続く発火の RI L1"),
     ("fire_directions", "方向の提案"),
@@ -54,6 +56,8 @@ ONE_SHOT_COLUMNS = (
     ("noise_ri_vs_oracle", "揺れ RI 差"),
     ("gain_od_l1", "ゲイン OD 誤差"),
     ("gain_ri_vs_oracle", "ゲイン RI 差"),
+    ("tiny_od_l1", "1% の揺れ OD 誤差"),
+    ("tiny_ri_vs_oracle", "1% の揺れ RI 差"),
 )
 
 
