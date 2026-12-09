@@ -85,7 +85,7 @@ def _od_marginals(
     if not has_flow:
         # NODE_ONLY は占有変化を用いる距離 prior の純再配分である。
         return (
-            {d.node_id: d.production for d in node_demands if d.production > 0.0},
+            {d.node_id: d.absorption for d in node_demands if d.absorption > 0.0},
             {d.node_id: d.absorption for d in node_demands if d.absorption > 0.0},
         )
 
@@ -148,7 +148,6 @@ def estimate_od(
     出力は (origin, destination) 順で決定的
     """
     active_nodes = graph.enabled_nodes()
-    boundary_ids = {node.node_id for node in graph.boundary_nodes()}
     flows = _directed_flows(graph, observations)
     has_flow = len(flows) > 0
 
@@ -193,19 +192,12 @@ def estimate_od(
         raw, _ = _forward_propagate(
             node_demands, production, absorption, flows, config, observations=observations
         )
-        raw = _exclude_invalid_pairs(raw, boundary_ids, is_open_mode)
+        raw = _exclude_self_pairs(raw)
         od = _cut_small_od(raw, config.delta_min_fraction)
     else:
         if not is_open_mode:
             _equalize_per_component(production, absorption, graph)
-        raw = _ipf(
-            graph,
-            production,
-            absorption,
-            boundary_ids,
-            config,
-            is_open_mode=is_open_mode,
-        )
+        raw = _ipf(graph, production, absorption, config)
         od = _cut_small_od(raw, config.delta_min_fraction)
 
     od_matrix = _to_od_matrix(od, node_demands)
@@ -571,15 +563,11 @@ def _ipf(
     graph: Graph,
     production: dict[NodeID, float],
     absorption: dict[NodeID, float],
-    boundary_ids: set[NodeID],
     config: ResolvedConfig,
-    *,
-    is_open_mode: bool,
 ) -> dict[tuple[NodeID, NodeID], float]:
     """距離 prior を初期解とする Furness 法（IPF）で行・列周辺へ反復収束
 
     行制約 Σ_t δ = prod_s，列制約 Σ_s δ = absorb_t
-    Open モードは ext→ext を除外
     到達不能ペア（成分横断含む）は対象外
     """
     adjacency = _build_adjacency(graph)
@@ -589,12 +577,9 @@ def _ipf(
     matrix: dict[tuple[NodeID, NodeID], float] = {}
     for s in production:
         distances = _hop_distances(adjacency, s)
-        s_is_boundary = s in boundary_ids
         for t in absorption:
             if t == s:
                 continue
-            if is_open_mode and s_is_boundary and t in boundary_ids:
-                continue  # ext→ext は対象外
             hop = distances.get(t)
             if hop is None:
                 continue  # 到達不能（弱連結成分横断を含む）
@@ -629,7 +614,7 @@ def _ipf(
             break
 
     # 最終調整は縮小方向のみ（行和が生成量を超える行を prod_s へ縮小する）。
-    # 除外ペア（ext→ext・到達不能）で吸収先が失われた生成分を残存目的地へ
+    # 除外ペア（到達不能）で吸収先が失われた生成分を残存目的地へ
     # 付け替えると無関係な需要が水増しされるため、生成量までの拡大は行わず、
     # 未充足分は Step C の再現残差として評価する
     row_sum = defaultdict(float)
@@ -712,20 +697,11 @@ def _weakly_connected_components(graph: Graph) -> list[set[NodeID]]:
     return components
 
 
-def _exclude_invalid_pairs(
+def _exclude_self_pairs(
     od: dict[tuple[NodeID, NodeID], float],
-    boundary_ids: set[NodeID],
-    is_open_mode: bool,
 ) -> dict[tuple[NodeID, NodeID], float]:
-    """自己 OD と Open モードの ext→ext を除外"""
-    result: dict[tuple[NodeID, NodeID], float] = {}
-    for (s, t), value in od.items():
-        if s == t:
-            continue
-        if is_open_mode and s in boundary_ids and t in boundary_ids:
-            continue
-        result[(s, t)] = value
-    return result
+    """自己 OD を除外"""
+    return {(s, t): value for (s, t), value in od.items() if s != t}
 
 
 def _cut_small_od(

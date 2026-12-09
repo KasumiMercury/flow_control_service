@@ -1,8 +1,7 @@
 """Open モード（入退出点あり）シナリオ
 
-設計の Open モード OD 種別は ext→int / int→ext / int→int で、境界→境界の
-通過需要（ext→ext）は扱わない。素の直線グラフ（内部目的地なし）では OD が
-構造的に 0 になるため、中央に混在広場を置いた ``plaza-line`` プリセットを使う。
+中央に混在広場を置いた ``plaza-line`` プリセットで、内部目的地を持つ Open モードの
+OD を通す。
 """
 
 from __future__ import annotations
