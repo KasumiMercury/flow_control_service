@@ -1,79 +1,79 @@
 # timeline run-all: queue-score
 
-Measured on 2026-12-09T11:03:58+09:00. Wall time 1272 s with 10 workers. Definitions in `devtools/timeline/README.md`.
+Measured on 2026-12-09T22:01:41+09:00. Wall time 1794 s with 6 workers. Definitions in `devtools/timeline/README.md`.
 
 | scenario | prop | runs | cycles/min | fires/run | false fires | pre-start fires | delay min (median [p10-p90]) | refire min / median | proposals/h | invariance mismatches | RI L1 (n) | demand CV ratio (n) [OD / flow per min] | explained |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | venue-steady-noise | P2 P3 | 5 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | 5.44 (5) [1.45 / 91.2] | 1.00 |
-| venue-surge-ramp4 | latency | 10 | 2.0 | 1.0 | 0 | 0 | 14.2 [11.5-16.0] | - | 0.67 | - | - (0) | - | 0.49 |
-| venue-surge-step3 | latency | 10 | 2.0 | 0.5 | 0 | 0 | 6.0 [5.5-6.5] miss 5/10 | - | 0.33 | - | - (0) | - | 0.70 |
-| venue-surge-ramp4-hist15 | P4 | 10 | 2.0 | 0.4 | 0 | 0 | 16.2 [14.0-16.5] miss 6/10 | - | 0.27 | - | - (0) | - | 0.80 |
+| venue-surge-ramp4 | latency | 10 | 2.0 | 1.0 | 0 | 0 | 14.2 [11.5-16.0] | - | 0.67 | - | - (0) | - | 0.50 |
+| venue-surge-step3 | latency | 10 | 2.0 | 0.5 | 0 | 0 | 6.0 [5.5-6.5] miss 5/10 | - | 0.33 | - | - (0) | - | 0.71 |
+| venue-surge-ramp4-hist15 | P4 | 10 | 2.0 | 0.4 | 0 | 0 | 16.2 [14.0-16.5] miss 6/10 | - | 0.27 | - | - (0) | - | 0.81 |
 | venue-surge-ramp4-hist0 | P4 | 10 | 2.0 | 0.2 | 0 | 0 | 14.8 [13.0-13.0] miss 8/10 | - | 0.13 | - | - (0) | - | 0.90 |
-| venue-persist-k1-per-report | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.64 | - | 3.34 (5) | - | 0.40 |
+| venue-persist-k1-per-report | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.64 | - | 3.34 (5) | - | 0.42 |
 | venue-persist-k4-per-report | P1 | 10 | 8.0 | 1.6 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.69 | 9 vs k1-per-report<br>1 vs k4-fixed30 | 3.08 (6) | - | 0.37 |
 | venue-persist-k4-aligned-per-report | P1 | 10 | 8.0 | 1.5 | 0 | 0 | 12.8 [11.0-14.0] | 60.0 / 60.0 | 0.64 | 2 vs k1-per-report | 3.37 (5) | - | 0.41 |
-| venue-persist-k1-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.64 | - | 3.34 (5) | - | 0.40 |
-| venue-persist-k4-fixed30 | P1 | 10 | 2.0 | 1.7 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.73 | 6 vs k1-fixed30 | 2.99 (7) | - | 0.33 |
-| venue-persist-k1-per-report-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | - | - (0) | - | 0.57 |
+| venue-persist-k1-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.64 | - | 3.34 (5) | - | 0.42 |
+| venue-persist-k4-fixed30 | P1 | 10 | 2.0 | 1.7 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.73 | 6 vs k1-fixed30 | 2.99 (7) | - | 0.35 |
+| venue-persist-k1-per-report-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | - | - (0) | - | 0.58 |
 | venue-persist-k4-per-report-clean | P1 | 1 | 8.0 | 1.0 | 0 | 0 | 13.1 [13.1-13.1] | - | 0.43 | 0 vs k1-per-report-clean<br>0 vs k4-fixed30-clean | - (0) | - | 0.57 |
-| venue-persist-k4-aligned-per-report-clean | P1 | 1 | 8.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | 0 vs k1-per-report-clean | - (0) | - | 0.57 |
-| venue-persist-k1-fixed30-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | - | - (0) | - | 0.57 |
-| venue-persist-k4-fixed30-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | 0 vs k1-fixed30-clean | - (0) | - | 0.57 |
-| venue-persist-plateau | P2 | 10 | 2.0 | 1.7 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.73 | - | 2.81 (7) | - | 0.33 |
-| venue-growth-k1-per-report | P1 | 10 | 2.0 | 2.4 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.90 | - | 3.46 (14) | - | 0.25 |
-| venue-growth-k4-per-report | P1 | 10 | 8.0 | 2.4 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-k1-per-report | 3.73 (14) | - | 0.26 |
-| venue-growth-k4-aligned-per-report | P1 | 10 | 8.0 | 2.4 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.90 | 6 vs venue-growth-k1-per-report | 3.76 (14) | - | 0.25 |
-| venue-growth-k4-fixed30 | P1 | 10 | 2.0 | 2.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.94 | 17 vs venue-growth-k1-per-report | 3.51 (15) | - | 0.26 |
-| venue-growth-k4-fixed15 | P1 | 10 | 4.0 | 2.4 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-k1-per-report | 3.65 (14) | - | 0.26 |
-| venue-worsen-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 4.05 (10) | - | 0.23 |
-| venue-worsen-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-k1-per-report | 3.69 (10) | - | 0.23 |
-| venue-worsen-k4-aligned-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.8 [11.0-14.0] | 60.0 / 60.0 | 0.86 | 0 vs venue-worsen-k1-per-report | 3.73 (10) | - | 0.23 |
-| venue-worsen-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 3.60 (10) | - | 0.23 |
-| venue-worsen-k4-fixed15 | refire | 10 | 4.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.8] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 3.68 (10) | - | 0.23 |
-| venue-mild-k1-per-report | P2 | 10 | 2.0 | 1.6 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.69 | - | 3.92 (6) | - | 0.41 |
-| venue-mild-k4-per-report | P2 | 10 | 8.0 | 1.5 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.78 (5) | - | 0.43 |
+| venue-persist-k4-aligned-per-report-clean | P1 | 1 | 8.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | 0 vs k1-per-report-clean | - (0) | - | 0.58 |
+| venue-persist-k1-fixed30-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | - | - (0) | - | 0.58 |
+| venue-persist-k4-fixed30-clean | P1 | 1 | 2.0 | 1.0 | 0 | 0 | 13.0 [13.0-13.0] | - | 0.43 | 0 vs k1-fixed30-clean | - (0) | - | 0.58 |
+| venue-persist-plateau | P2 | 10 | 2.0 | 1.7 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.73 | - | 2.81 (7) | - | 0.34 |
+| venue-growth-k1-per-report | P1 | 10 | 2.0 | 2.4 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.90 | - | 3.46 (14) | - | 0.45 |
+| venue-growth-k4-per-report | P1 | 10 | 8.0 | 2.4 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-k1-per-report | 3.73 (14) | - | 0.31 |
+| venue-growth-k4-aligned-per-report | P1 | 10 | 8.0 | 2.4 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.90 | 6 vs venue-growth-k1-per-report | 3.76 (14) | - | 0.30 |
+| venue-growth-k4-fixed30 | P1 | 10 | 2.0 | 2.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.94 | 17 vs venue-growth-k1-per-report | 3.51 (15) | - | 0.45 |
+| venue-growth-k4-fixed15 | P1 | 10 | 4.0 | 2.4 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-k1-per-report | 3.65 (14) | - | 0.36 |
+| venue-worsen-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 4.05 (10) | - | 0.26 |
+| venue-worsen-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-k1-per-report | 3.69 (10) | - | 0.24 |
+| venue-worsen-k4-aligned-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.8 [11.0-14.0] | 60.0 / 60.0 | 0.86 | 0 vs venue-worsen-k1-per-report | 3.73 (10) | - | 0.24 |
+| venue-worsen-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 3.60 (10) | - | 0.26 |
+| venue-worsen-k4-fixed15 | refire | 10 | 4.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.8] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 3.68 (10) | - | 0.25 |
+| venue-mild-k1-per-report | P2 | 10 | 2.0 | 1.6 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.69 | - | 3.92 (6) | - | 0.43 |
+| venue-mild-k4-per-report | P2 | 10 | 8.0 | 1.5 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.78 (5) | - | 0.44 |
 | venue-mild-k4-aligned-per-report | P2 | 10 | 8.0 | 1.8 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.77 | 6 vs venue-mild-k1-per-report | 3.41 (8) | - | 0.35 |
-| venue-mild-k4-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.55 (5) | - | 0.43 |
-| venue-mild-k4-fixed15 | P2 | 10 | 4.0 | 1.5 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.59 (5) | - | 0.43 |
-| venue-growth-with-diversity | P2 | 10 | 2.0 | 16.4 | 0 | 0 | 20.5 [16.0-23.5] | 5.5 / 5.5 | 6.15 | - | 2.24 (154) | - | 0.25 |
-| venue-worsen-with-diversity | P2 | 10 | 2.0 | 2.1 | 0 | 0 | 12.2 [10.5-14.0] | 32.5 / 60.0 | 0.90 | - | 3.96 (11) | - | 0.23 |
+| venue-mild-k4-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.55 (5) | - | 0.45 |
+| venue-mild-k4-fixed15 | P2 | 10 | 4.0 | 1.5 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 3.59 (5) | - | 0.44 |
+| venue-growth-with-diversity | P2 | 10 | 2.0 | 16.4 | 0 | 0 | 20.5 [16.0-23.5] | 5.5 / 5.5 | 6.15 | - | 2.24 (154) | - | 0.84 |
+| venue-worsen-with-diversity | P2 | 10 | 2.0 | 2.1 | 0 | 0 | 12.2 [10.5-14.0] | 32.5 / 60.0 | 0.90 | - | 3.96 (11) | - | 0.26 |
 | school-steady-noise | P2 P3 | 5 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | 7.16 (5) [3.08 / 208.9] | 1.00 |
 
 ## Verdicts per scenario (all seeds), unexplained in brackets
 
 - venue-steady-noise: SKIPPED_NO_TRIGGER 1205
-- venue-surge-ramp4: OPTIMIZED 10 [10], QUEUED 12 [12], SKIPPED_COOLDOWN 909 [909], SKIPPED_NO_TRIGGER 879
-- venue-surge-step3: OPTIMIZED 5 [5], QUEUED 2 [2], SKIPPED_COOLDOWN 532 [532], SKIPPED_NO_TRIGGER 1271
-- venue-surge-ramp4-hist15: OPTIMIZED 4 [4], QUEUED 1 [1], SKIPPED_COOLDOWN 351 [351], SKIPPED_NO_TRIGGER 1454
-- venue-surge-ramp4-hist0: OPTIMIZED 2 [2], QUEUED 1 [1], SKIPPED_COOLDOWN 180 [180], SKIPPED_NO_TRIGGER 1617
-- venue-persist-k1-per-report: OPTIMIZED 15 [15], QUEUED 26 [26], SKIPPED_COOLDOWN 1633 [1633], SKIPPED_NO_TRIGGER 1136
-- venue-persist-k4-per-report: OPTIMIZED 16 [16], QUEUED 29 [29], SKIPPED_COOLDOWN 7038 [7038], SKIPPED_NO_TRIGGER 4127
-- venue-persist-k4-aligned-per-report: OPTIMIZED 15 [15], QUEUED 26 [26], SKIPPED_COOLDOWN 6640 [6640], SKIPPED_NO_TRIGGER 4559
-- venue-persist-k1-fixed30: OPTIMIZED 15 [15], QUEUED 26 [26], SKIPPED_COOLDOWN 1633 [1633], SKIPPED_NO_TRIGGER 1136
-- venue-persist-k4-fixed30: OPTIMIZED 17 [17], QUEUED 27 [27], SKIPPED_COOLDOWN 1829 [1829], SKIPPED_NO_TRIGGER 937
-- venue-persist-k1-per-report-clean: OPTIMIZED 1 [1], QUEUED 2 [2], SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
-- venue-persist-k4-per-report-clean: OPTIMIZED 1 [1], QUEUED 2 [2], SKIPPED_COOLDOWN 477 [477], SKIPPED_NO_TRIGGER 641
-- venue-persist-k4-aligned-per-report-clean: OPTIMIZED 1 [1], QUEUED 5 [5], SKIPPED_COOLDOWN 474 [474], SKIPPED_NO_TRIGGER 644
-- venue-persist-k1-fixed30-clean: OPTIMIZED 1 [1], QUEUED 2 [2], SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
-- venue-persist-k4-fixed30-clean: OPTIMIZED 1 [1], QUEUED 2 [2], SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
-- venue-persist-plateau: OPTIMIZED 17 [17], QUEUED 26 [26], SKIPPED_COOLDOWN 1834 [1834], SKIPPED_NO_TRIGGER 933
-- venue-growth-k1-per-report: OPTIMIZED 24 [24], QUEUED 607 [607], SKIPPED_COOLDOWN 1767 [1767], SKIPPED_NO_TRIGGER 812
-- venue-growth-k4-per-report: OPTIMIZED 24 [24], QUEUED 683 [683], SKIPPED_COOLDOWN 8812 [8812], SKIPPED_NO_TRIGGER 3291
-- venue-growth-k4-aligned-per-report: OPTIMIZED 24 [24], QUEUED 631 [631], SKIPPED_COOLDOWN 8938 [8938], SKIPPED_NO_TRIGGER 3247
-- venue-growth-k4-fixed30: OPTIMIZED 25 [25], QUEUED 622 [622], SKIPPED_COOLDOWN 1741 [1741], SKIPPED_NO_TRIGGER 822
-- venue-growth-k4-fixed15: OPTIMIZED 24 [24], QUEUED 639 [639], SKIPPED_COOLDOWN 4100 [4100], SKIPPED_NO_TRIGGER 1647
-- venue-worsen-k1-per-report: OPTIMIZED 20 [20], QUEUED 62 [62], SKIPPED_COOLDOWN 2078 [2078], SKIPPED_NO_TRIGGER 650
-- venue-worsen-k4-per-report: OPTIMIZED 20 [20], QUEUED 74 [74], SKIPPED_COOLDOWN 8521 [8521], SKIPPED_NO_TRIGGER 2595
-- venue-worsen-k4-aligned-per-report: OPTIMIZED 20 [20], QUEUED 72 [72], SKIPPED_COOLDOWN 8513 [8513], SKIPPED_NO_TRIGGER 2635
-- venue-worsen-k4-fixed30: OPTIMIZED 20 [20], QUEUED 62 [62], SKIPPED_COOLDOWN 2079 [2079], SKIPPED_NO_TRIGGER 649
-- venue-worsen-k4-fixed15: OPTIMIZED 20 [20], QUEUED 74 [74], SKIPPED_COOLDOWN 4215 [4215], SKIPPED_NO_TRIGGER 1301
-- venue-mild-k1-per-report: OPTIMIZED 16 [16], QUEUED 43 [43], SKIPPED_COOLDOWN 1606 [1606], SKIPPED_NO_TRIGGER 1145
-- venue-mild-k4-per-report: OPTIMIZED 15 [15], QUEUED 47 [47], SKIPPED_COOLDOWN 6311 [6311], SKIPPED_NO_TRIGGER 4837
-- venue-mild-k4-aligned-per-report: OPTIMIZED 18 [18], QUEUED 48 [48], SKIPPED_COOLDOWN 7259 [7259], SKIPPED_NO_TRIGGER 3915
-- venue-mild-k4-fixed30: OPTIMIZED 15 [15], QUEUED 42 [42], SKIPPED_COOLDOWN 1540 [1540], SKIPPED_NO_TRIGGER 1213
-- venue-mild-k4-fixed15: OPTIMIZED 15 [15], QUEUED 46 [46], SKIPPED_COOLDOWN 3127 [3127], SKIPPED_NO_TRIGGER 2422
-- venue-growth-with-diversity: OPTIMIZED 164 [164], QUEUED 454 [454], SKIPPED_COOLDOWN 1780 [1780], SKIPPED_NO_TRIGGER 812
-- venue-worsen-with-diversity: OPTIMIZED 21 [21], QUEUED 61 [61], SKIPPED_COOLDOWN 2078 [2078], SKIPPED_NO_TRIGGER 650
+- venue-surge-ramp4: OPTIMIZED 10, QUEUED 12, SKIPPED_COOLDOWN 909 [909], SKIPPED_NO_TRIGGER 879
+- venue-surge-step3: OPTIMIZED 5, QUEUED 2, SKIPPED_COOLDOWN 532 [532], SKIPPED_NO_TRIGGER 1271
+- venue-surge-ramp4-hist15: OPTIMIZED 4, QUEUED 1, SKIPPED_COOLDOWN 351 [351], SKIPPED_NO_TRIGGER 1454
+- venue-surge-ramp4-hist0: OPTIMIZED 2, QUEUED 1, SKIPPED_COOLDOWN 180 [180], SKIPPED_NO_TRIGGER 1617
+- venue-persist-k1-per-report: OPTIMIZED 15 [5], QUEUED 26, SKIPPED_COOLDOWN 1633 [1633], SKIPPED_NO_TRIGGER 1136
+- venue-persist-k4-per-report: OPTIMIZED 16 [6], QUEUED 29, SKIPPED_COOLDOWN 7038 [7038], SKIPPED_NO_TRIGGER 4127
+- venue-persist-k4-aligned-per-report: OPTIMIZED 15 [5], QUEUED 26, SKIPPED_COOLDOWN 6640 [6640], SKIPPED_NO_TRIGGER 4559
+- venue-persist-k1-fixed30: OPTIMIZED 15 [5], QUEUED 26, SKIPPED_COOLDOWN 1633 [1633], SKIPPED_NO_TRIGGER 1136
+- venue-persist-k4-fixed30: OPTIMIZED 17 [7], QUEUED 27, SKIPPED_COOLDOWN 1829 [1829], SKIPPED_NO_TRIGGER 937
+- venue-persist-k1-per-report-clean: OPTIMIZED 1, QUEUED 2, SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
+- venue-persist-k4-per-report-clean: OPTIMIZED 1, QUEUED 2, SKIPPED_COOLDOWN 477 [477], SKIPPED_NO_TRIGGER 641
+- venue-persist-k4-aligned-per-report-clean: OPTIMIZED 1, QUEUED 5, SKIPPED_COOLDOWN 474 [474], SKIPPED_NO_TRIGGER 644
+- venue-persist-k1-fixed30-clean: OPTIMIZED 1, QUEUED 2, SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
+- venue-persist-k4-fixed30-clean: OPTIMIZED 1, QUEUED 2, SKIPPED_COOLDOWN 117 [117], SKIPPED_NO_TRIGGER 161
+- venue-persist-plateau: OPTIMIZED 17 [7], QUEUED 26, SKIPPED_COOLDOWN 1834 [1834], SKIPPED_NO_TRIGGER 933
+- venue-growth-k1-per-report: OPTIMIZED 24 [13], QUEUED 607, SKIPPED_COOLDOWN 1767 [1767], SKIPPED_NO_TRIGGER 812
+- venue-growth-k4-per-report: OPTIMIZED 24 [13], QUEUED 683, SKIPPED_COOLDOWN 8812 [8812], SKIPPED_NO_TRIGGER 3291
+- venue-growth-k4-aligned-per-report: OPTIMIZED 24 [5], QUEUED 631, SKIPPED_COOLDOWN 8938 [8938], SKIPPED_NO_TRIGGER 3247
+- venue-growth-k4-fixed30: OPTIMIZED 25 [13], QUEUED 622, SKIPPED_COOLDOWN 1741 [1741], SKIPPED_NO_TRIGGER 822
+- venue-growth-k4-fixed15: OPTIMIZED 24 [13], QUEUED 639, SKIPPED_COOLDOWN 4100 [4100], SKIPPED_NO_TRIGGER 1647
+- venue-worsen-k1-per-report: OPTIMIZED 20 [10], QUEUED 62, SKIPPED_COOLDOWN 2078 [2078], SKIPPED_NO_TRIGGER 650
+- venue-worsen-k4-per-report: OPTIMIZED 20 [10], QUEUED 74, SKIPPED_COOLDOWN 8521 [8521], SKIPPED_NO_TRIGGER 2595
+- venue-worsen-k4-aligned-per-report: OPTIMIZED 20 [10], QUEUED 72, SKIPPED_COOLDOWN 8513 [8513], SKIPPED_NO_TRIGGER 2635
+- venue-worsen-k4-fixed30: OPTIMIZED 20 [10], QUEUED 62, SKIPPED_COOLDOWN 2079 [2079], SKIPPED_NO_TRIGGER 649
+- venue-worsen-k4-fixed15: OPTIMIZED 20 [10], QUEUED 74, SKIPPED_COOLDOWN 4215 [4215], SKIPPED_NO_TRIGGER 1301
+- venue-mild-k1-per-report: OPTIMIZED 16 [6], QUEUED 43, SKIPPED_COOLDOWN 1606 [1606], SKIPPED_NO_TRIGGER 1145
+- venue-mild-k4-per-report: OPTIMIZED 15 [5], QUEUED 47, SKIPPED_COOLDOWN 6311 [6311], SKIPPED_NO_TRIGGER 4837
+- venue-mild-k4-aligned-per-report: OPTIMIZED 18 [8], QUEUED 48, SKIPPED_COOLDOWN 7259 [7259], SKIPPED_NO_TRIGGER 3915
+- venue-mild-k4-fixed30: OPTIMIZED 15 [5], QUEUED 42, SKIPPED_COOLDOWN 1540 [1540], SKIPPED_NO_TRIGGER 1213
+- venue-mild-k4-fixed15: OPTIMIZED 15 [5], QUEUED 46, SKIPPED_COOLDOWN 3127 [3127], SKIPPED_NO_TRIGGER 2422
+- venue-growth-with-diversity: OPTIMIZED 164, QUEUED 454, SKIPPED_COOLDOWN 1780 [512], SKIPPED_NO_TRIGGER 812
+- venue-worsen-with-diversity: OPTIMIZED 21 [10], QUEUED 61, SKIPPED_COOLDOWN 2078 [2078], SKIPPED_NO_TRIGGER 650
 - school-steady-noise: SKIPPED_NO_TRIGGER 1205
 
 ## Fire times per seed (minutes from t=0)
