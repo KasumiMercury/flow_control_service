@@ -328,7 +328,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -337,7 +337,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -346,7 +346,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "base",
@@ -800,7 +800,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 1,
+        "fallbacks_applied": 2,
         "hot_at_probe": {
           "observation": "OK",
           "history": "SHORT",
@@ -814,7 +814,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -823,7 +823,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "81d99c7049fc4d173fe66be47df3180b07cbd55b209f723c6e2289fda74d1b88"
+        "response_digest": "5a02b8debc8393ad0f435d3b5e13353e33d8a5716a123013d8f78b94420d68e5"
       },
       "stagnation_only": {
         "condition": "short_span",
@@ -1292,7 +1292,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -1301,7 +1301,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -1310,7 +1310,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "e1fd91d051c9c88470bc66bb5ba58dc094137796b03a6848899809340c3b4bff"
+        "response_digest": "ab645c85859c948adb17187438df9d820bf9d923faaa3ac014d2e5e4734a58cd"
       },
       "stagnation_only": {
         "condition": "restart",
@@ -2251,7 +2251,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -2260,7 +2260,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2269,7 +2269,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "8fe24b10e87cf3d08e1622659c3c8f959be36e5acbfb9f4775cd8786b7309832"
+        "response_digest": "8bc3459ed91faf9485424ba232188d82a1c1d35989283aa1d5cda5453169e989"
       },
       "stagnation_only": {
         "condition": "intermittent_1",
@@ -2475,7 +2475,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -2484,7 +2484,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2493,7 +2493,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "0b732acaa6550ad5feeafba1b6b2b63be6d2390cfc5f31bc5ece2949f7b05671"
+        "response_digest": "1edb2d5655a8fef279868d7964cd9532fe5e7cb9c88ae441d2819484ed5c5d32"
       },
       "stagnation_only": {
         "condition": "sparse",
@@ -2935,7 +2935,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -2944,7 +2944,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -2953,7 +2953,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "node_missing",
@@ -4375,7 +4375,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 0,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
@@ -4384,7 +4384,7 @@
           "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
-          "throughput": 75.29536,
+          "throughput": 80.29536,
           "estimation_resolution": {
             "TURNING_EXACT": 6
           },
@@ -4393,7 +4393,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "4343dda6ac34994cd16d0cc2ce98e715172861a21862bf5db07c72d3a3a773f8"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "short_term",

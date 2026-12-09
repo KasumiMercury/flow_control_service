@@ -39,17 +39,17 @@
 
 ## 発火したサイクルの提案（急増の行のみ）
 
-全 54 実行で `fallbacks_applied` は計 1 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
+全 54 実行で `fallbacks_applied` は計 8 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
 
 | 条件 | solver | route_importance | detour_paths | 方向変更 | throughput | estimation_resolution | 補完アーク | 参照値の既定使用 | low_confidence_arc_ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| 長期履歴あり（基準） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 履歴スパン 4 時間未満（p90/baseline/eta が null） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
-| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 間欠ライン（今回値あり・窓の流量 1 点） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 疎なライン（窓の点を 5 分に 1 点へ間引く） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| ノード占有なし | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 短期テナント（term=SHORT・available_history_hours=1） | LIGHTWEIGHT | 7 | 2 | 0 | 75.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 長期履歴あり（基準） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 履歴スパン 4 時間未満（p90/baseline/eta が null） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
+| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 間欠ライン（今回値あり・窓の流量 1 点） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 疎なライン（窓の点を 5 分に 1 点へ間引く） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| ノード占有なし | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 短期テナント（term=SHORT・available_history_hours=1） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
 
 ## Observation から見えない信号
 
