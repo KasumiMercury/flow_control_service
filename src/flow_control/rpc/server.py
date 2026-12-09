@@ -6,7 +6,6 @@ import json
 import logging
 import os
 import signal
-import threading
 import time
 from collections.abc import Callable, Mapping
 from contextlib import suppress
@@ -71,27 +70,11 @@ class _ExecutionPool:
         self._executor: concurrent.futures.ThreadPoolExecutor = (
             concurrent.futures.ThreadPoolExecutor(max_workers=1, thread_name_prefix="flow-control")
         )
-        self._slot: threading.Lock = threading.Lock()
-        self._closed: bool = False
 
     def submit(self, function: Callable[[], T]) -> concurrent.futures.Future[T]:
-        if self._closed or not self._slot.acquire(blocking=False):
-            raise RuntimeError("optimization capacity exhausted")
-
-        def run() -> T:
-            try:
-                return function()
-            finally:
-                self._slot.release()
-
-        try:
-            return self._executor.submit(run)
-        except BaseException:
-            self._slot.release()
-            raise
+        return self._executor.submit(function)
 
     def shutdown(self) -> None:
-        self._closed = True
         self._executor.shutdown(wait=True, cancel_futures=True)
 
 
@@ -122,11 +105,7 @@ class FlowControlService:
 
         try:
             future = self._pool.submit(lambda: self._run(request, deadline))
-        except RuntimeError as exc:
-            if str(exc) == "optimization capacity exhausted":
-                await context.abort(
-                    grpc.StatusCode.RESOURCE_EXHAUSTED, "optimization capacity exhausted"
-                )
+        except RuntimeError:
             await context.abort(grpc.StatusCode.UNAVAILABLE, "optimization executor unavailable")
 
         future.add_done_callback(_consume_future_exception)
@@ -146,6 +125,8 @@ class FlowControlService:
         except Exception:
             LOGGER.exception("optimization worker failed")
             await context.abort(grpc.StatusCode.INTERNAL, "optimization failed")
+        finally:
+            _ = future.cancel()
 
         try:
             encoded = encode_response(response)
@@ -166,6 +147,8 @@ class FlowControlService:
         return encoded
 
     def _run(self, request: OptimizeRequest, deadline: float) -> Response:
+        if time.monotonic() >= deadline:
+            raise TimeoutError
         try:
             domain_request = decode_request(request)
         except ValueError as exc:
