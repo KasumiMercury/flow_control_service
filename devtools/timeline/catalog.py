@@ -457,6 +457,43 @@ def _scenarios() -> list[TimelineScenario]:
             ),
             SEEDS_STEADY,
         ),
+        *(
+            TimelineScenario(
+                f"venue-standing-j1j2-steady-low-p10-{suffix}",
+                "P1 P2",
+                _venue(
+                    f"venue-standing-j1j2-steady-low-p10-{suffix}",
+                    standing=(Standing("edge:e_j1_j2", 5.0, ONSET, 5.0),),
+                    devices=4,
+                    staggered=staggered,
+                    duration_min=120.0,
+                    onset_min=None,
+                    noise="p10",
+                    scale=5.0 / 12.0,
+                ),
+                SEEDS_STEADY,
+                references=("venue-standing-j1j2-steady-low-p10",),
+            )
+            for suffix, staggered in (("k4", True), ("k4-aligned", False))
+        ),
+        *(
+            TimelineScenario(
+                f"venue-persist-plateau-{suffix}",
+                "P1",
+                _venue(
+                    f"venue-persist-plateau-{suffix}",
+                    hot=PLATEAU,
+                    standing=PERSIST_STANDING,
+                    devices=4,
+                    staggered=staggered,
+                    duration_min=PERSIST_ONSET + 120.0,
+                    onset_min=PERSIST_ONSET,
+                ),
+                SEEDS_PERSIST,
+                references=("venue-persist-plateau",),
+            )
+            for suffix, staggered in (("k4", True), ("k4-aligned", False))
+        ),
         TimelineScenario(
             "venue-steady-cold",
             "P2 P4",
