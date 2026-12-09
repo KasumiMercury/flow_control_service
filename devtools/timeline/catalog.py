@@ -51,14 +51,15 @@ def _venue(
     onset_min: float | None = ONSET,
     noise: str | None = "p5",
     probe: bool = False,
+    scale: float = 1.0,
 ) -> RunSpec:
     return RunSpec(
         name=name,
         preset="venue",
         demands=(
-            Demand("in", "out", 12.0, HOT_PATH, hot),
-            Demand("in", "out", 8.0, ("e_in_j1", "e_j1_hallB", "e_hallB_j2", "e_j2_out")),
-            Demand("in", "out", 4.0, ("e_in_j1", "e_j1_j2", "e_j2_out")),
+            Demand("in", "out", 12.0 * scale, HOT_PATH, hot),
+            Demand("in", "out", 8.0 * scale, ("e_in_j1", "e_j1_hallB", "e_hallB_j2", "e_j2_out")),
+            Demand("in", "out", 4.0 * scale, ("e_in_j1", "e_j1_j2", "e_j2_out")),
         ),
         devices=split_devices(VENUE_ANCHORS, devices, staggered=staggered),
         node_people={"hallA": 20.0, "hallB": 15.0},
@@ -182,6 +183,12 @@ STEP3 = Shape("step", 3.0, ONSET)
 PERSIST = Shape("waves", 4.0, PERSIST_ONSET, 15.0, 30.0)
 PLATEAU = Shape("ramp", 4.0, PERSIST_ONSET, 15.0)
 PERSIST_STANDING = (Standing("edge:e_j1_hallA", 5.0, PERSIST_ONSET, 5.0),)
+SURGE_STANDING = (Standing("edge:e_j1_hallA", 5.0, ONSET, 5.0),)
+COLD_ONSET = 5.0
+RAMP2 = Shape("ramp", 2.0, ONSET, 15.0)
+SLOW45 = Shape("ramp", 4.0, ONSET, 45.0)
+BURSTS = Shape("burst", 3.0, -241.0, 3.0, 15.0)
+DIP = Shape("burst", 0.3, ONSET, 10.0)
 
 
 def _persist(
@@ -358,6 +365,99 @@ def _scenarios() -> list[TimelineScenario]:
             ("venue-growth-with-diversity", GROWTH, PERSIST_STANDING, 140.0),
             ("venue-worsen-with-diversity", WORSEN, WORSEN_STANDING, 120.0),
         )
+    ]
+    out += [
+        TimelineScenario(
+            f"venue-persist-plateau-hist{history:g}",
+            "P4",
+            _venue(
+                f"venue-persist-plateau-hist{history:g}",
+                hot=PLATEAU,
+                standing=PERSIST_STANDING,
+                history_min=history,
+                duration_min=PERSIST_ONSET + 60.0,
+                onset_min=PERSIST_ONSET,
+            ),
+            SEEDS_LATENCY,
+        )
+        for history in (15.0, 0.0)
+    ]
+    out += [
+        TimelineScenario(
+            "venue-persist-plateau-cold5",
+            "P4",
+            _venue(
+                "venue-persist-plateau-cold5",
+                hot=Shape("ramp", 4.0, COLD_ONSET, 15.0),
+                standing=(Standing("edge:e_j1_hallA", 5.0, COLD_ONSET, 5.0),),
+                history_min=0.0,
+                duration_min=COLD_ONSET + 60.0,
+                onset_min=COLD_ONSET,
+            ),
+            SEEDS_LATENCY,
+        ),
+        TimelineScenario(
+            "venue-surge-ramp2-standing",
+            "latency",
+            _venue("venue-surge-ramp2-standing", hot=RAMP2, standing=SURGE_STANDING),
+            SEEDS_LATENCY,
+        ),
+        TimelineScenario(
+            "venue-surge-slow45-standing",
+            "latency",
+            _venue("venue-surge-slow45-standing", hot=SLOW45, standing=SURGE_STANDING),
+            SEEDS_LATENCY,
+        ),
+        TimelineScenario(
+            "venue-standing-steady-flow",
+            "P2",
+            _venue(
+                "venue-standing-steady-flow",
+                standing=SURGE_STANDING,
+                duration_min=120.0,
+                onset_min=None,
+            ),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
+            "venue-steady-low-p10",
+            "P2",
+            _venue(
+                "venue-steady-low-p10",
+                duration_min=120.0,
+                onset_min=None,
+                noise="p10",
+                scale=5.0 / 12.0,
+            ),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
+            "venue-steady-cold",
+            "P2 P4",
+            _venue("venue-steady-cold", history_min=0.0, duration_min=120.0, onset_min=None),
+            SEEDS_STEADY,
+        ),
+        TimelineScenario(
+            "venue-steady-dip",
+            "P2",
+            _venue("venue-steady-dip", hot=DIP, duration_min=120.0, onset_min=None),
+            SEEDS_STEADY,
+        ),
+    ]
+    out += [
+        TimelineScenario(
+            f"venue-steady-bursts{suffix}",
+            "P2" if history > 240.0 else "P2 P4",
+            _venue(
+                f"venue-steady-bursts{suffix}",
+                hot=BURSTS,
+                history_min=history,
+                duration_min=120.0,
+                onset_min=None,
+            ),
+            SEEDS_STEADY,
+        )
+        for history, suffix in ((241.0, ""), (15.0, "-hist15"))
     ]
     out.append(
         TimelineScenario(

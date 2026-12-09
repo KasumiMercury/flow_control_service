@@ -31,6 +31,11 @@ class Shape:
             return 1.0
         if self.kind == "step":
             return self.factor
+        if self.kind == "burst":
+            elapsed = minute - self.onset_min
+            if self.period_min:
+                elapsed %= self.period_min
+            return self.factor if elapsed < self.ramp_min else 1.0
         if self.kind in ("ramp", "waves", "exp"):
             elapsed = minute - self.onset_min
             if self.kind == "waves":

@@ -3,7 +3,7 @@ from dataclasses import replace
 from devtools.timeline import metrics
 from devtools.timeline.catalog import SCENARIOS, VENUE_ANCHORS
 from devtools.timeline.runner import simulate
-from devtools.timeline.spec import CyclePolicy, split_devices
+from devtools.timeline.spec import CyclePolicy, Shape, split_devices
 
 SHORT = replace(
     SCENARIOS["venue-surge-ramp4"].spec, history_min=0.0, duration_min=5.0, onset_min=2.0, seed=3
@@ -36,3 +36,11 @@ def test_per_report_cycles_scale_with_device_count() -> None:
     assert len(one.records) > 0
     assert len(four.records) == 4 * len(one.records)
     assert len(fixed.records) == len(one.records)
+
+
+def test_burst_repeats_from_its_onset_and_a_zero_period_bursts_once() -> None:
+    bursts = Shape("burst", 3.0, -10.0, 3.0, 15.0)
+    dip = Shape("burst", 0.3, 30.0, 10.0)
+
+    assert [bursts.at(m) for m in (-11.0, -10.0, -7.5, -7.0, 5.0, 8.0)] == [1, 3, 3, 1, 3, 1]
+    assert [dip.at(m) for m in (29.0, 30.0, 39.5, 40.0, 70.0)] == [1, 0.3, 0.3, 1, 1]
