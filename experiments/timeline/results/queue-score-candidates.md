@@ -142,6 +142,7 @@ B3, decided by P7 between B1 and B3. P2 rules out B2, and B1's P1 result as impl
   Ten minutes after the proposal the aligned queue score was 0.85× the single-device one (median over the 9 seeds whose first proposal matched), and the interval to the first refire was 1.5 min longer (median).
   Staggered devices and fixed30 kept the ratio near 1 (0.97 and 1.01) yet spread as widely, down to −5.12 and −5.00 min.
   A different crediting rule for same-timestamp cycles was not tried.
+  `k4-fixed30` is the cadence ADR-0142 (Proposed, at most one cycle per 30 s per event) would give; B0 and B1 still drifted there (−2.00 to +0.50 and −5.00 to +2.50 min).
 - P2. B2 broke the cooldown in 10 of 10 `venue-mild-k1-per-report` runs and refired before the worsening in 6 of 10 `venue-worsen-k1-per-report` runs. B0, B1 and B3 never broke the cooldown in mild, worsen or the persist rows.
 - P7. B3 removes `queue_score_threshold`. B1 would keep it with a new unit (score·min) and needs a new proto field so an old Observation's 80 is not read as 80 score·min, plus a verdict-dependent watch reset in two Detection modules.
 - §4.3 intent. Only B2 refired soon after the 3× step (10 min), and it also refired without any worsening. B0, B1 and B3 fired at the cooldown end, about 40 min after the step. No score candidate captures "clear worsening".
