@@ -1,5 +1,6 @@
 """INFEASIBLE 時の二段フォールバック（方向固定 LP → 前回結果コピー）"""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 
 from flow_control.detour_routing import DetourResult
@@ -195,16 +196,10 @@ def _graph_narrow_corridor(capacity: float) -> Graph:
     )
 
 
-def test_capacity_overflow_falls_back_with_slack_not_empty():
-    """需要が容量を構造的に超えても、スラック化 LP が非空の提案を返す。
-
-    容量ヒント 5 に対し需要 50。従来は配分・フォールバックとも INFEASIBLE となり
-    提案が空になっていた（過密という最も提案が欲しい局面での空振り）。
-    """
-    obs = Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),))
-    result = optimize(
-        _graph_narrow_corridor(capacity=5.0),
-        obs,
+def _overflow_result(graph: Graph):
+    return optimize(
+        graph,
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
         ForecastResult(
             od_matrix=(ODDemand(_N1, _N2, 50.0),),
             node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
@@ -218,15 +213,31 @@ def test_capacity_overflow_falls_back_with_slack_not_empty():
         time_limit=30.0,
         triggered_edges=(_E1,),
     )
+
+
+def test_unavoidable_capacity_hint_overflow_keeps_the_lightweight_solution():
+    result = _overflow_result(_graph_narrow_corridor(capacity=5.0))
+
     opt = result.optimization_result
-    # 容量を守れないため通常解は得られず劣化経路へ入る（差し戻しではない）
-    assert result.constraint_report.degraded_mode
-    assert not result.constraint_report.fallback_to_previous
-    # スラック化により配分が得られ、重要度が出る（空提案にならない）
-    assert opt.route_importance
+    assert opt.solver_status == SolverStatus.LIGHTWEIGHT
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    assert result.constraint_report.lp_fallback is None
+    assert not result.constraint_report.degraded_mode
     assert any(ri.importance > 0.0 for ri in opt.route_importance)
-    # 残留 τ も評価される（フローが 0 のままなら s_obs がそのまま残り τ は大きい）
     assert opt.objective_values.tau_star < 1.0
+
+
+def test_danger_capacity_overflow_falls_back_with_slack_not_empty():
+    corridor = _graph_narrow_corridor(capacity=100.0)
+    edge = replace(corridor.edges[0], danger_flag=True, danger_flow_capacity=5.0)
+    result = _overflow_result(replace(corridor, edges=(edge,)))
+
+    opt = result.optimization_result
+    assert opt.solver_status == SolverStatus.INFEASIBLE
+    assert result.constraint_report.degraded_mode
+    assert result.constraint_report.relaxed_capacity_hints == ()
+    assert not result.constraint_report.fallback_to_previous
+    assert any(ri.importance > 0.0 for ri in opt.route_importance)
 
 
 def test_capacity_overflow_proposes_overload_limit_when_enabled():

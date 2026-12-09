@@ -180,6 +180,7 @@ class ConstraintReport:
     # fallback_to_previous と独立で、「劣化した新提案」と「前回への差し戻し」を区別する
     degraded_mode: bool = False
     lp_fallback: LpFallback | None = None
+    relaxed_capacity_hints: tuple[EdgeID, ...] = ()
 
 
 @dataclass(frozen=True)

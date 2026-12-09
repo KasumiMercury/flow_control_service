@@ -239,6 +239,32 @@ def test_handle_request_records_the_allocation_lp_fallback(mode, kinds) -> None:
     assert tuple(item.kind for item in response.diagnostics.fallbacks_applied) == kinds
 
 
+def test_handle_request_records_the_relaxed_capacity_hint() -> None:
+    request = _danger_request()
+    edge = replace(request.graph.edges[0], capacity_hint=1.0)
+    request = replace(
+        request,
+        graph=replace(request.graph, edges=(edge,)),
+        observations=Observations(
+            observed_at=NOW, arc_flows=(ArcFlow(edge.edge_id, FlowDirection.A_TO_B, 5.0),)
+        ),
+    )
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert response.optimization_result is not None
+    assert response.optimization_result.solver_status is SolverStatus.LIGHTWEIGHT
+    relaxed = [
+        item
+        for item in response.diagnostics.fallbacks_applied
+        if item.kind is FallbackKind.INFEASIBLE_LP_RELAXED
+    ]
+    assert [item.reason for item in relaxed] == [
+        "capacity_hint raised to the unavoidable flow on e"
+    ]
+
+
 def test_handle_request_records_no_fallback_when_the_allocation_lp_solves() -> None:
     response = handle_request(_danger_request())
 
