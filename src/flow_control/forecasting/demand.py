@@ -16,7 +16,7 @@ class NodeDemand:
     node_id: NodeID
     gross_out: float  # P_v 粗流出
     gross_in: float  # A_v 粗流入
-    production: float  # prod_v = max(0, P_v − A_v + stay_v)。ΔOcc のある混在ノードは max(0, stay_v − ΔOcc_v)（OD 行周辺＝真の生成量）
+    production: float  # prod_v = max(0, P_v − A_v + stay_v)。ΔOcc のある混在ノード（入退出点を除く）は max(0, stay_v − ΔOcc_v)（OD 行周辺＝真の生成量）
     absorption: float  # absorb_v = stay_v（OD 列周辺＝吸収量）
     transit: float  # trans_v = A_v − stay_v（通過量）
     staying: float  # stay_v（滞在＝終端需要）
@@ -113,6 +113,7 @@ def compute_node_demand_result(
         net_out = gross_out - gross_in
         if (
             node.kind == NodeKind.GOAL_TRANSIT_MIXED
+            and not node.has_active_boundary
             and occupancy is not None
             and occupancy.occupancy_delta is not None
         ):

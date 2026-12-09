@@ -1,11 +1,14 @@
 """``compute_node_demand``（Step A: 点需要分解）のテスト"""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 
 import pytest
 
 from flow_control.domain import (
     ArcFlow,
+    Boundary,
+    BoundaryDirection,
     ConfidenceFlag,
     CurrentDirection,
     DirectionConstraint,
@@ -559,6 +562,26 @@ def test_releasing_mixed_production_follows_occupancy_not_line_difference(
     v = _demand_of(compute_node_demand(graph, observations, _config()), "v")
     assert v.staying == 0.0
     assert v.production == 5.0
+
+
+def test_mixed_boundary_production_keeps_line_difference(observed_at: datetime) -> None:
+    """入退出点を兼ねる混在ノードは外部との出入りが ΔOcc に入らないため P−A+stay のまま
+
+    g（入退出点, 混在, ΔOcc=0）から t へ 30 出る → prod=30
+    """
+    gate = replace(
+        _node("g", kind=NodeKind.GOAL_TRANSIT_MIXED),
+        boundary=Boundary(BoundaryDirection.ENTRY_AND_EXIT, active=True),
+    )
+    graph = Graph(nodes=(gate, _node("t")), edges=(_edge("e1", "g", "t"),))
+    observations = Observations(
+        observed_at=observed_at,
+        arc_flows=(_flow("e1", FlowDirection.A_TO_B, 30.0),),
+        node_occupancies=(NodeOccupancy(node_id=NodeID("g"), occupancy=10.0, occupancy_delta=0.0),),
+    )
+
+    g = _demand_of(compute_node_demand(graph, observations, _config()), "g")
+    assert g.production == 30.0
 
 
 def test_mixed_production_without_occupancy_uses_line_difference(observed_at: datetime) -> None:
