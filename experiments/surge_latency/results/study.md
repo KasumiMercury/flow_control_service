@@ -33,7 +33,8 @@
 | false fires: venue-steady-bursts | 0 | 0 | 0 | 0 | 1 |
 | false fires: venue-steady-bursts-hist15 | 0 | 0 | 0 | 0 | 21 |
 | false fires: venue-standing-steady-low-p10 | 0 | 4 | 3 | 11 | 14 |
-| false fires: all scenarios | 0 | 4 | 6 | 21 | 86 |
+| false fires: venue-standing-j1j2-steady-low-p10 | 8 | 16 | 11 | 24 | 32 |
+| false fires: all scenarios | 8 | 20 | 17 | 45 | 118 |
 
 ## Comparison
 
@@ -64,6 +65,11 @@
 | segments | venue-persist-plateau-hist15 | 20 | 0 | 10.2 [6.5-30.5] | 0/20 | 2.15 | 0.5 / 0.5 | 2.65 (20) | - |
 | surge-recent | venue-persist-plateau-hist15 | 20 | 0 | 8.0 [6.5-10.5] | 0/20 | 1.00 | - | 0.15 (20) | - |
 | surge-recent+hold-pause | venue-persist-plateau-hist15 | 20 | 0 | 8.0 [6.5-10.5] | 0/20 | 1.00 | - | 0.15 (20) | - |
+| base | venue-standing-j1j2-steady-low-p10 | 20 | 8 | - | - | 0.40 | 60.0 / 60.0 | 1.30 (7) | 0 (in_j1 0) / 203 (j1_j2 178) / 858 (j1_j2 858) / 10 (j1_j2 10) of 33740 |
+| hold-pause | venue-standing-j1j2-steady-low-p10 | 20 | 11 | - | - | 0.55 | 60.0 / 60.0 | 1.22 (10) | 0 (in_j1 0) / 203 (j1_j2 178) / 1044 (j1_j2 937) / 13 (j1_j2 13) of 33740 |
+| segments | venue-standing-j1j2-steady-low-p10 | 20 | 32 | - | - | 1.60 | 3.0 / 60.0 | 2.22 (17) | 0 (in_j1 0) / 742 (j1_j2 424) / 1223 (j1_j2 1143) / 115 (j1_j2 105) of 33740 |
+| surge-recent | venue-standing-j1j2-steady-low-p10 | 20 | 16 | - | - | 0.80 | 60.0 / 60.0 | 1.48 (15) | 0 (in_j1 0) / 742 (j1_j2 424) / 787 (j1_j2 787) / 18 (j1_j2 18) of 33740 |
+| surge-recent+hold-pause | venue-standing-j1j2-steady-low-p10 | 20 | 24 | - | - | 1.20 | 60.0 / 60.0 | 2.12 (19) | 0 (in_j1 0) / 742 (j1_j2 424) / 958 (j1_j2 855) / 26 (j1_j2 22) of 33740 |
 | base | venue-standing-steady-flow | 20 | 0 | - | - | 0.00 | - | - | 0 (in_j1 0) / 0 (in_j1 0) / 746 (j1_hallA 746) / 0 (in_j1 0) of 33740 |
 | hold-pause | venue-standing-steady-flow | 20 | 0 | - | - | 0.00 | - | - | 0 (in_j1 0) / 0 (in_j1 0) / 778 (j1_hallA 774) / 0 (in_j1 0) of 33740 |
 | segments | venue-standing-steady-flow | 20 | 0 | - | - | 0.00 | - | - | 0 (in_j1 0) / 20 (j1_j2 20) / 939 (j1_hallA 935) / 0 (in_j1 0) of 33740 |
