@@ -1349,7 +1349,7 @@ class ElementStateRecord(_message.Message):
     def __init__(self, target_key: _Optional[str] = ..., observation: _Optional[_Union[ObservationState, str]] = ..., history: _Optional[_Union[HistoryTier, str]] = ..., line_points: _Optional[int] = ..., skipped: _Optional[_Iterable[_Union[Judgement, str]]] = ...) -> None: ...
 
 class TriggerEvidence(_message.Message):
-    __slots__ = ("source", "occurred_at", "edge_id", "node_id", "metric_value", "threshold_value", "duration_min")
+    __slots__ = ("source", "occurred_at", "edge_id", "node_id", "metric_value", "threshold_value", "duration_min", "queued")
     SOURCE_FIELD_NUMBER: _ClassVar[int]
     OCCURRED_AT_FIELD_NUMBER: _ClassVar[int]
     EDGE_ID_FIELD_NUMBER: _ClassVar[int]
@@ -1357,6 +1357,7 @@ class TriggerEvidence(_message.Message):
     METRIC_VALUE_FIELD_NUMBER: _ClassVar[int]
     THRESHOLD_VALUE_FIELD_NUMBER: _ClassVar[int]
     DURATION_MIN_FIELD_NUMBER: _ClassVar[int]
+    QUEUED_FIELD_NUMBER: _ClassVar[int]
     source: TriggerEvidenceSource
     occurred_at: _timestamp_pb2.Timestamp
     edge_id: str
@@ -1364,7 +1365,8 @@ class TriggerEvidence(_message.Message):
     metric_value: float
     threshold_value: float
     duration_min: float
-    def __init__(self, source: _Optional[_Union[TriggerEvidenceSource, str]] = ..., occurred_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., edge_id: _Optional[str] = ..., node_id: _Optional[str] = ..., metric_value: _Optional[float] = ..., threshold_value: _Optional[float] = ..., duration_min: _Optional[float] = ...) -> None: ...
+    queued: bool
+    def __init__(self, source: _Optional[_Union[TriggerEvidenceSource, str]] = ..., occurred_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., edge_id: _Optional[str] = ..., node_id: _Optional[str] = ..., metric_value: _Optional[float] = ..., threshold_value: _Optional[float] = ..., duration_min: _Optional[float] = ..., queued: bool = ...) -> None: ...
 
 class FallbackRecord(_message.Message):
     __slots__ = ("kind", "reason", "affected_targets")

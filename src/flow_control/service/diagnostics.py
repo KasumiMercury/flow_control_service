@@ -52,6 +52,7 @@ class TriggerEvidence:
     metric_value: float | None = None  # 例：傾き %/分、停滞プロキシ
     threshold_value: float | None = None
     duration_min: float | None = None
+    queued: bool = False
 
 
 class FallbackKind(str, Enum):

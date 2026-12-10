@@ -559,6 +559,7 @@ message TriggerEvidence {
   optional double metric_value = 5;
   optional double threshold_value = 6;
   optional double duration_min = 7;
+  optional bool queued = 8;
 }
 
 message FallbackRecord {
