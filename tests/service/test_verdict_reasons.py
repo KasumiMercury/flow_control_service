@@ -11,6 +11,7 @@ from flow_control.detection.state import (
     QueuedTriggerKind,
     RetriggerEntry,
 )
+from flow_control.detection.triggers import Event, EventKind
 from flow_control.domain import (
     ArcFlow,
     ArcHistoryStat,
@@ -164,10 +165,12 @@ def test_queued_trigger_carries_the_evidences_of_what_was_queued():
     response = handle_request(_combined_trigger_request(_in_cooldown()))
 
     assert response.verdict is Verdict.QUEUED
-    assert _sources(_on_the_wire(response)) == [
+    diagnostics = _on_the_wire(response)
+    assert _sources(diagnostics) == [
         TriggerEvidenceSource.HIGH_STAGNATION,
         TriggerEvidenceSource.SURGE,
     ]
+    assert [item.queued for item in diagnostics.trigger_evidences] == [False, False]
 
 
 def test_queue_diversity_fire_carries_the_queue_evidence():
@@ -184,6 +187,7 @@ def test_queue_diversity_fire_carries_the_queue_evidence():
         TriggerEvidenceSource.QUEUE_DIVERSITY,
         *[TriggerEvidenceSource.HIGH_STAGNATION] * 3,
     ]
+    assert [item.queued for item in diagnostics.trigger_evidences] == [False] * 3 + [True] * 3
     diversity = diagnostics.trigger_evidences[2]
     assert diversity.metric_value == 4.0
     assert diversity.threshold_value == request.config.queue_diversity_threshold
@@ -220,10 +224,16 @@ def test_queue_flush_after_the_cooldown_names_each_queued_route():
     assert response.verdict is Verdict.OPTIMIZED
     assert _on_the_wire(response).trigger_evidences == (
         TriggerEvidence(
-            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=3), edge_id="e"
+            TriggerEvidenceSource.HIGH_STAGNATION,
+            NOW - timedelta(minutes=3),
+            edge_id="e",
+            queued=True,
         ),
         TriggerEvidence(
-            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=2), edge_id="other"
+            TriggerEvidenceSource.HIGH_STAGNATION,
+            NOW - timedelta(minutes=2),
+            edge_id="other",
+            queued=True,
         ),
     )
 
@@ -234,7 +244,51 @@ def test_cooldown_skip_names_the_routes_waiting_in_the_queue():
     assert response.verdict is Verdict.SKIPPED_COOLDOWN
     assert _on_the_wire(response).trigger_evidences == (
         TriggerEvidence(
-            TriggerEvidenceSource.HIGH_STAGNATION, NOW - timedelta(minutes=4), edge_id="e"
+            TriggerEvidenceSource.HIGH_STAGNATION,
+            NOW - timedelta(minutes=4),
+            edge_id="e",
+            queued=True,
+        ),
+    )
+
+
+def test_danger_flag_during_the_cooldown_fires_now_and_flushes_the_queued_routes():
+    other = EdgeID("other")
+    state = _in_cooldown(_queued(timedelta(minutes=4), other))
+    request = replace(_quiet(state), events=(Event(EventKind.DANGER_FLAG_UP, "edge:e", NOW),))
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert _on_the_wire(response).trigger_evidences == (
+        TriggerEvidence(TriggerEvidenceSource.DANGER, NOW, edge_id="e"),
+        TriggerEvidence(
+            TriggerEvidenceSource.HIGH_STAGNATION,
+            NOW - timedelta(minutes=4),
+            edge_id="other",
+            queued=True,
+        ),
+    )
+
+
+def test_danger_flag_left_in_the_queue_after_a_timeout_is_marked_as_queued():
+    point = NodeID("a")
+    requeued = QueuedTrigger(
+        QueuedTriggerKind.DANGER,
+        NOW - timedelta(minutes=1),
+        NOW - timedelta(minutes=1),
+        origin_node_id=point,
+    )
+
+    response = handle_request(_quiet(_in_cooldown(requeued)))
+
+    assert response.verdict is Verdict.SKIPPED_COOLDOWN
+    assert _on_the_wire(response).trigger_evidences == (
+        TriggerEvidence(
+            TriggerEvidenceSource.DANGER,
+            NOW - timedelta(minutes=1),
+            node_id="a",
+            queued=True,
         ),
     )
 

@@ -1777,6 +1777,7 @@ def _encode_trigger_evidence(value: TriggerEvidence) -> pb.TriggerEvidence:
     ):
         if number is not None:
             setattr(result, field, _finite(number, f"trigger_evidence.{field}"))
+    result.queued = value.queued
     return result
 
 
@@ -1791,6 +1792,7 @@ def _decode_trigger_evidence(value: pb.TriggerEvidence) -> TriggerEvidence:
         metric_value=_optional_float(value, "metric_value"),
         threshold_value=_optional_float(value, "threshold_value"),
         duration_min=_optional_float(value, "duration_min"),
+        queued=value.queued,
     )
 
 

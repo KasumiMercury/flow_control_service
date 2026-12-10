@@ -410,6 +410,7 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence:
                 item.occurred_at,
                 edge_id=None if item.edge_id is None else item.edge_id.value,
                 node_id=None if item.node_id is None else item.node_id.value,
+                queued=True,
             )
 
 
