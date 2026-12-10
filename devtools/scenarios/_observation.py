@@ -136,7 +136,7 @@ def _observations(cycle: Cycle, *, omit_zero_flows: bool) -> pb.Observations:
 
 def observation_config() -> pb.ResolvedConfig:
     return pb.ResolvedConfig(
-        surge_rate_threshold_percent_per_min=50,
+        surge_rate_threshold_percent_per_min=5,
         high_stagnation_duration_min=5,
         beta=1,
         min_window_samples=5,
@@ -323,7 +323,7 @@ def as_sent_run(graph: Graph) -> ObservationRun:
 
 
 def with_history_run(
-    graph: Graph, *, surge_threshold: float = 10.0, omit_zero_flows: bool = True
+    graph: Graph, *, surge_threshold: float = 5.0, omit_zero_flows: bool = True
 ) -> ObservationRun:
     config = observation_config()
     config.surge_rate_threshold_percent_per_min = surge_threshold
