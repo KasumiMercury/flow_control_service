@@ -763,6 +763,7 @@ enum TriggerEvidenceSource {
   reserved 5;
   reserved "TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE";
   TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY = 6;
+  TRIGGER_EVIDENCE_SOURCE_QUEUE_EXPIRED = 7;
 }
 
 enum FallbackKind {

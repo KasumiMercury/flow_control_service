@@ -40,6 +40,7 @@ class TriggerEvidenceSource(str, Enum):
     PUNCTURE = "PUNCTURE"  # 前処理 P 由来
     DANGER = "DANGER"
     QUEUE_DIVERSITY = "QUEUE_DIVERSITY"
+    QUEUE_EXPIRED = "QUEUE_EXPIRED"
 
 
 @dataclass(frozen=True)

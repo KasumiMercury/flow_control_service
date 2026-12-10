@@ -31,7 +31,7 @@ class HighStagnationEvidence:
     edge_id: EdgeID
     occurred_at: datetime
     stagnation: float  # 観測停滞量
-    percentile_threshold: float  # p90 停滞量
+    percentile_threshold: float | None  # p90 停滞量
     duration_min: float  # 発火に要した継続時間 M 分
 
 
@@ -58,7 +58,7 @@ class DangerEvidence:
 class QueueDiversityEvidence:
     source: ClassVar[EvidenceSource] = EvidenceSource.QUEUE_DIVERSITY
     occurred_at: datetime
-    distinct_origin_count: int  # キュー内の異なる起点アーク数
+    distinct_origin_count: int  # キュー内の異なる起点アークのうち、最後の発火が今のクールタイムの始まりよりクールタイムの長さ以上前か、発火していないものの数
     diversity_threshold: int
 
 
@@ -67,6 +67,14 @@ class QueueExpiredEvidence:
     source: ClassVar[EvidenceSource] = EvidenceSource.QUEUE_EXPIRED
     occurred_at: datetime
     dropped_count: int
+
+
+@dataclass(frozen=True)
+class QueuedEvidence:
+    source: EvidenceSource
+    occurred_at: datetime
+    edge_id: EdgeID | None = None
+    node_id: NodeID | None = None
 
 
 @dataclass(frozen=True)
@@ -89,4 +97,5 @@ TriggerEvidence = (
     | DangerEvidence
     | QueueDiversityEvidence
     | QueueExpiredEvidence
+    | QueuedEvidence
 )

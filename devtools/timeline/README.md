@@ -19,7 +19,7 @@ uv run python -m devtools timeline compare <base> <against>
 
 | 型 | 内容 |
 | --- | --- |
-| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves、exp、pulse。`then` に別の `Shape` を置くと、2 つの倍率を掛けた値になる） |
+| `Demand` | 起点から終点への流れ（人/分）、経路、時間変化（`Shape`: flat、ramp、step、waves、exp、pulse、burst。`then` に別の `Shape` を置くと、2 つの倍率を掛けた値になる） |
 | `Standing` | 辺またはノードに立ち止まる人数と、その立ち上がり |
 | `Device` | 端末 ID、受け持つアンカー（`edge:<id>` または `node:<id>`）、報告の周期、オフセット、遅れの幅 |
 | `CyclePolicy` | `PER_REPORT`（報告ごとにサイクル、現在の Observation）または `FIXED_INTERVAL`（一定間隔） |
@@ -100,6 +100,7 @@ explained は次のとおり判定する。
 - OPTIMIZED: `diagnostics.trigger_evidences` が 1 件以上ある。
 - SKIPPED_NO_TRIGGER: 判定そのものが「条件を満たした対象がない」という理由なので、常に満たす。
 - QUEUED、SKIPPED_COOLDOWN、SKIPPED_WARMUP、SKIPPED_TIME: 抑えた対象を `trigger_evidences` か `warnings` で 1 件以上示す。
+- ただし、キューが空のままの SKIPPED_COOLDOWN は、抑えたトリガーがないので SKIPPED_NO_TRIGGER と同じく常に満たす。
 - エラー: 満たさない。
 
 ## カタログ
@@ -116,12 +117,28 @@ explained は次のとおり判定する。
 | `venue-growth-<cadence>` | P1 | 20 分から hallA を通る流れが毎分 6% の割合で 120 分増え続け（約 1300 倍）、`e_j1_hallA` に 5 人が立ち止まる。急増と停滞警戒がクールタイムの間も成り立ち続ける |
 | `venue-worsen-<cadence>` | refire | `venue-persist-plateau` の流れと立ち止まりに加えて、52 分（最初の提案から約 20 分後）から 5 分で流れが 3 倍に、立ち止まる人が 25 人になる |
 | `venue-mild-<cadence>` | P2 | 20 分から流れが毎分 6% の割合で 30 分だけ増え（約 6 倍）、5 人が立ち止まる。条件が成り立つのはクールタイムの前半だけである |
-| `venue-growth-with-diversity`、`venue-worsen-with-diversity` | P2 | 上の growth と worsen を 1 台で動かす。多様性の条件は既定のままにする |
+| `venue-growth-with-diversity-<cadence>`、`venue-worsen-with-diversity-<cadence>` | P1、P2 | 上の growth と worsen で、多様性しきい値を既定の 3 のままにする。`<cadence>` は `k1-per-report`、`k4-per-report`、`k4-fixed30` |
+| `venue-growth-diversity1-<cadence>` | P1、P2 | 上の growth で、多様性しきい値を 1 にする。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `venue-spread-diversity1-<cadence>` | refire | 20 分から hallB を通る流れが 15 分で 4 倍になり `e_j1_hallB` に 5 人が立ち止まる。45 分から hallA を通る流れも 15 分で 4 倍になり `e_j1_hallA` に 5 人が立ち止まる。多様性しきい値は 1。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `venue-persist-plateau-hist15`、`-hist0` | P4 | 上の 4 倍と立ち止まりを、開始前の履歴 15 分と 0 分で。始まりから 60 分を測る |
+| `venue-persist-plateau-cold5` | P4 | 履歴 0 分で、5 分から上の 4 倍と立ち止まりが始まる。窓がまだ短いうちの変化 |
+| `venue-surge-ramp2-standing`、`venue-surge-slow45-standing` | 検出の遅れ | 30 分から hallA を通る流れが 15 分で 2 倍、または 45 分で 4 倍になり、同時に `e_j1_hallA` に 5 人が立ち止まる |
+| `venue-standing-steady-flow` | P2 | 流れは変わらず、30 分から `e_j1_hallA` に 5 人が立ち止まる。流量が増えないので発火しないのが正しい |
+| `venue-steady-low-p10` | P2 | 流れを 5/12 倍（hallA を通る流れが毎分 5 人）にし、揺れを周期 10 秒の係数にする |
+| `venue-standing-steady-low-p10` | P2 | 上の少ない流れと揺れで、30 分から `e_j1_hallA` に 5 人が立ち止まる |
+| `venue-standing-j1j2-steady-low-p10` | P2 | 上と同じで、立ち止まる辺を流れの最も少ない `e_j1_j2` にする |
+| `venue-standing-j1j2-steady-low-p10-k4`、`-k4-aligned` | P1、P2 | 上を、オフセットをずらした 4 台と、オフセットなしの 4 台で |
+| `venue-persist-plateau-k4`、`-k4-aligned` | P1 | `venue-persist-plateau` を、オフセットをずらした 4 台と、オフセットなしの 4 台で |
+| `venue-steady-cold` | P2、P4 | 変化なしで、開始前の履歴 0 分 |
+| `venue-steady-dip` | P2 | 30 分から 10 分だけ hallA を通る流れが 0.3 倍に下がって戻る |
+| `venue-steady-bursts[-hist15]` | P2、P4 | 履歴の始まりから、hallA を通る流れが 15 分ごとに 3 分だけ 3 倍になる。履歴にも同じ波があるので発火しないのが正しい。`-hist15` は開始前の履歴 15 分 |
 | `school-steady-noise` | P2、P3 | school で、北階段で 6 階へ上がり南階段で戻る流れ（MER-414） |
+| `school-spread-<cadence>` | refire | school で、20 分から北の階段を上る流れが、45 分から南の階段を下る流れが 15 分で 4 倍になり、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `school-relay-<cadence>` | P1、P2 | school で、20 分から北の階段を上る流れが、22 分から南の階段を下る流れが毎分 6% の割合で増え続け、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。2 組のルートが M + δ 分より短い間をおいて発火し、どちらも条件が続く。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
 | `venue-fill-drain[-clean]` | P3 | `venue-steady-noise` に、30 分から 10 分間 in→hallA を 6 人/分足して hallA に 60 人ためる。60 分から 10 分間 hallA→out を 6 人/分足して同じ 60 人をはけさせる |
 | `ring-transfer[-clean]` | P3 | Closed モードの `closed-ring`。n0 と n3 の間を 10 人/分ずつ行き来する流れに、30 分から 10 分間 n0→n3 を 6 人/分、60 分から 10 分間 n3→n0 を 6 人/分足し、60 人を移す |
 
 `<cadence>` は `k1-per-report`、`k4-per-report`、`k4-aligned-per-report`、`k4-fixed30`、`k4-fixed15` の 5 通りで、どれも `k1-per-report` と発火時刻を比べる。
 `k4-fixed15` は 15 秒ごとにサイクルを回し、Observation を 2 つ動かしたときの近似とする。
 growth、worsen、mild の組は多様性の条件が成り立たないようにする（`queue_diversity_threshold` を 99 にする）。
-hot path の 4 辺がそろって条件を満たすと多様性の条件でクールタイム中に発火するので、ほかの規則で発火し直すかを分けて測るためである。
+hot path の 4 辺がそろって条件を満たすとき、多様性の条件によらずに、ほかの規則で発火し直すかを測るためである。
