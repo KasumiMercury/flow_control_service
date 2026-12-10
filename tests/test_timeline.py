@@ -44,3 +44,9 @@ def test_burst_repeats_from_its_onset_and_a_zero_period_bursts_once() -> None:
 
     assert [bursts.at(m) for m in (-11.0, -10.0, -7.5, -7.0, 5.0, 8.0)] == [1, 3, 3, 1, 3, 1]
     assert [dip.at(m) for m in (29.0, 30.0, 39.5, 40.0, 70.0)] == [1, 0.3, 0.3, 1, 1]
+
+
+def test_cooldown_skip_explains_itself_only_when_nothing_is_queued() -> None:
+    skip = {"verdict": "SKIPPED_COOLDOWN", "evidences": [], "warnings": []}
+    assert metrics.explains_itself({**skip, "queue": 0})
+    assert not metrics.explains_itself({**skip, "queue": 2})

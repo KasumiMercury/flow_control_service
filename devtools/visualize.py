@@ -432,9 +432,13 @@ def _evidence_line(ev: Any) -> str:
             f"{ev.rate_percent_per_min:.1f}%/min > {ev.threshold_percent_per_min:.0f}"
         )
     if name == "HighStagnationEvidence":
+        p90 = (
+            "without p90"
+            if ev.percentile_threshold is None
+            else f">= p90 {ev.percentile_threshold:.1f}"
+        )
         return (
-            f"stagnation {ev.edge_id.value}: s={ev.stagnation:.1f} "
-            f">= p90 {ev.percentile_threshold:.1f} ({ev.duration_min:.0f}min)"
+            f"stagnation {ev.edge_id.value}: s={ev.stagnation:.1f} {p90} ({ev.duration_min:.0f}min)"
         )
     if name == "DangerEvidence":
         edge_id = getattr(ev, "edge_id", None)
@@ -445,6 +449,9 @@ def _evidence_line(ev: Any) -> str:
         return f"queue diversity {ev.distinct_origin_count} > {ev.diversity_threshold}"
     if name == "QueueExpiredEvidence":
         return f"queue expired (dropped {ev.dropped_count})"
+    if name == "QueuedEvidence":
+        target = ev.edge_id.value if ev.edge_id else (ev.node_id.value if ev.node_id else "?")
+        return f"queued {ev.source.value.lower()} {target} at {ev.occurred_at:%H:%M:%S}"
     return name
 
 

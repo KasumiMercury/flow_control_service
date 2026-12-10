@@ -42,6 +42,7 @@ def _venue(
     name: str,
     *,
     hot: Shape = FLAT,
+    hall_b: Shape = FLAT,
     standing: tuple[Standing, ...] = (),
     devices: int = 1,
     staggered: bool = True,
@@ -58,7 +59,13 @@ def _venue(
         preset="venue",
         demands=(
             Demand("in", "out", 12.0 * scale, HOT_PATH, hot),
-            Demand("in", "out", 8.0 * scale, ("e_in_j1", "e_j1_hallB", "e_hallB_j2", "e_j2_out")),
+            Demand(
+                "in",
+                "out",
+                8.0 * scale,
+                ("e_in_j1", "e_j1_hallB", "e_hallB_j2", "e_j2_out"),
+                hall_b,
+            ),
             Demand("in", "out", 4.0 * scale, ("e_in_j1", "e_j1_j2", "e_j2_out")),
         ),
         devices=split_devices(VENUE_ANCHORS, devices, staggered=staggered),
@@ -73,12 +80,26 @@ def _venue(
     )
 
 
-def _school_steady(name: str) -> RunSpec:
+def _school_steady(
+    name: str,
+    *,
+    up_shape: Shape = FLAT,
+    down_shape: Shape = FLAT,
+    standing: tuple[Standing, ...] = (),
+    devices: int = 1,
+    duration_min: float = 120.0,
+    onset_min: float | None = None,
+    probe: bool = True,
+) -> RunSpec:
     up = school_gathering_od_specs(staircase="north")
     down = school_gathering_od_specs(staircase="south")
     demands = tuple(
         Demand(
-            od.origin.value, od.destination.value, od.rate, tuple(e.value for e in od.path or ())
+            od.origin.value,
+            od.destination.value,
+            od.rate,
+            tuple(e.value for e in od.path or ()),
+            up_shape,
         )
         for od in up
     ) + tuple(
@@ -87,6 +108,7 @@ def _school_steady(name: str) -> RunSpec:
             od.origin.value,
             od.rate,
             tuple(e.value for e in reversed(od.path or ())),
+            down_shape,
         )
         for od in down
     )
@@ -100,11 +122,12 @@ def _school_steady(name: str) -> RunSpec:
         name=name,
         preset="school",
         demands=demands,
-        devices=split_devices(anchors, 1),
+        devices=split_devices(anchors, devices),
         node_people={f"elevator_hall_f{f}": 5.0 for f in range(1, 7)},
-        duration_min=120.0,
-        onset_min=None,
-        demand_probe=True,
+        standing=standing,
+        duration_min=duration_min,
+        onset_min=onset_min,
+        demand_probe=probe,
     )
 
 
@@ -218,6 +241,15 @@ WORSEN = replace(PLATEAU, then=Shape("ramp", 3.0, WORSEN_ONSET, 5.0))
 WORSEN_STANDING = (*PERSIST_STANDING, Standing("edge:e_j1_hallA", 20.0, WORSEN_ONSET, 5.0))
 MILD = Shape("exp", math.exp(0.06 * 30.0), PERSIST_ONSET, 30.0)
 NO_DIVERSITY = 99
+DEFAULT_DIVERSITY = 3
+SPREAD_ONSET = 45.0
+SPREAD_A = Shape("ramp", 4.0, SPREAD_ONSET, 15.0)
+SPREAD_STANDING = (
+    Standing("edge:e_j1_hallB", 5.0, PERSIST_ONSET, 5.0),
+    Standing("edge:e_j1_hallA", 5.0, SPREAD_ONSET, 5.0),
+)
+RELAY_ONSET = 22.0
+RELAY_B = Shape("exp", GROWTH.factor, RELAY_ONSET, 120.0)
 CADENCES: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = (
     ("k1-per-report", 1, True, CyclePolicy.PER_REPORT, 30.0),
     ("k4-per-report", 4, True, CyclePolicy.PER_REPORT, 30.0),
@@ -228,7 +260,15 @@ CADENCES: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = (
 
 
 def _held(
-    prefix: str, falsifies: str, hot: Shape, standing: tuple[Standing, ...], duration_min: float
+    prefix: str,
+    falsifies: str,
+    hot: Shape,
+    standing: tuple[Standing, ...],
+    duration_min: float,
+    *,
+    hall_b: Shape = FLAT,
+    diversity: int = NO_DIVERSITY,
+    cadences: tuple[tuple[str, int, bool, CyclePolicy, float], ...] = CADENCES,
 ) -> list[TimelineScenario]:
     reference = f"{prefix}-{CADENCES[0][0]}"
     return [
@@ -239,6 +279,7 @@ def _held(
                 _venue(
                     f"{prefix}-{suffix}",
                     hot=hot,
+                    hall_b=hall_b,
                     standing=standing,
                     devices=devices,
                     staggered=staggered,
@@ -247,12 +288,12 @@ def _held(
                     onset_min=PERSIST_ONSET,
                 ),
                 interval_s=interval_s,
-                config={"queue_diversity_threshold": NO_DIVERSITY},
+                config={"queue_diversity_threshold": diversity},
             ),
             SEEDS_PERSIST,
             references=() if f"{prefix}-{suffix}" == reference else (reference,),
         )
-        for suffix, devices, staggered, policy, interval_s in CADENCES
+        for suffix, devices, staggered, policy, interval_s in cadences
     ]
 
 
@@ -348,24 +389,43 @@ def _scenarios() -> list[TimelineScenario]:
     out += _held("venue-growth", "P1", GROWTH, PERSIST_STANDING, PERSIST_ONSET + 140.0)
     out += _held("venue-worsen", "refire", WORSEN, WORSEN_STANDING, PERSIST_ONSET + 120.0)
     out += _held("venue-mild", "P2", MILD, PERSIST_STANDING, PERSIST_ONSET + 120.0)
-    out += [
-        TimelineScenario(
-            name,
-            "P2",
-            _venue(
-                name,
-                hot=hot,
-                standing=standing,
-                duration_min=PERSIST_ONSET + minutes,
-                onset_min=PERSIST_ONSET,
-            ),
-            SEEDS_PERSIST,
-        )
-        for name, hot, standing, minutes in (
-            ("venue-growth-with-diversity", GROWTH, PERSIST_STANDING, 140.0),
-            ("venue-worsen-with-diversity", WORSEN, WORSEN_STANDING, 120.0),
-        )
-    ]
+    out += _held(
+        "venue-growth-with-diversity",
+        "P1 P2",
+        GROWTH,
+        PERSIST_STANDING,
+        PERSIST_ONSET + 140.0,
+        diversity=DEFAULT_DIVERSITY,
+        cadences=(CADENCES[0], CADENCES[1], CADENCES[3]),
+    )
+    out += _held(
+        "venue-worsen-with-diversity",
+        "refire",
+        WORSEN,
+        WORSEN_STANDING,
+        PERSIST_ONSET + 120.0,
+        diversity=DEFAULT_DIVERSITY,
+        cadences=(CADENCES[0], CADENCES[1], CADENCES[3]),
+    )
+    out += _held(
+        "venue-growth-diversity1",
+        "P1 P2",
+        GROWTH,
+        PERSIST_STANDING,
+        PERSIST_ONSET + 140.0,
+        diversity=1,
+        cadences=CADENCES[:2],
+    )
+    out += _held(
+        "venue-spread-diversity1",
+        "refire",
+        SPREAD_A,
+        SPREAD_STANDING,
+        PERSIST_ONSET + 120.0,
+        hall_b=PLATEAU,
+        diversity=1,
+        cadences=CADENCES[:2],
+    )
     out += [
         TimelineScenario(
             f"venue-persist-plateau-hist{history:g}",
@@ -527,6 +587,50 @@ def _scenarios() -> list[TimelineScenario]:
             "school-steady-noise", "P2 P3", _school_steady("school-steady-noise"), SEEDS_STEADY
         )
     )
+    out += [
+        TimelineScenario(
+            f"school-spread-{suffix}",
+            "refire",
+            _school_steady(
+                f"school-spread-{suffix}",
+                up_shape=PLATEAU,
+                down_shape=SPREAD_A,
+                standing=(
+                    Standing("edge:e_north_stairs_f1_2", 5.0, PERSIST_ONSET, 5.0),
+                    Standing("edge:e_south_stairs_f1_2", 5.0, SPREAD_ONSET, 5.0),
+                ),
+                devices=devices,
+                duration_min=PERSIST_ONSET + 120.0,
+                onset_min=PERSIST_ONSET,
+                probe=False,
+            ),
+            SEEDS_PERSIST,
+            references=() if devices == 1 else ("school-spread-k1-per-report",),
+        )
+        for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
+    ]
+    out += [
+        TimelineScenario(
+            f"school-relay-{suffix}",
+            "P1 P2",
+            _school_steady(
+                f"school-relay-{suffix}",
+                up_shape=GROWTH,
+                down_shape=RELAY_B,
+                standing=(
+                    Standing("edge:e_north_stairs_f1_2", 5.0, PERSIST_ONSET, 5.0),
+                    Standing("edge:e_south_stairs_f1_2", 5.0, RELAY_ONSET, 5.0),
+                ),
+                devices=devices,
+                duration_min=PERSIST_ONSET + 150.0,
+                onset_min=PERSIST_ONSET,
+                probe=False,
+            ),
+            SEEDS_PERSIST,
+            references=() if devices == 1 else ("school-relay-k1-per-report",),
+        )
+        for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
+    ]
     for noise, suffix, seeds in (("p5", "", SEEDS_STEADY), (None, "-clean", (0,))):
         out += [
             TimelineScenario(

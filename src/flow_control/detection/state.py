@@ -69,9 +69,6 @@ class DetectionState:
                 return entry
         return None
 
-    def is_in_cooldown(self, server_time: datetime) -> bool:
-        return self.cooldown_until is not None and server_time < self.cooldown_until
-
     def warmup_until_of(self, target_key: str) -> datetime | None:
         for warmup in self.warmup_states:
             if warmup.target_key == target_key:
