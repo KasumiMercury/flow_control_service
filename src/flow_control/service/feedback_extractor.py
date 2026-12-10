@@ -9,7 +9,7 @@ from collections import Counter
 
 from ..detour_routing import DetourResult
 from ..domain.enums import FlowDirection, Mode
-from ..domain.graph import Graph
+from ..domain.graph import EdgeID, Graph
 from ..domain.history import HistoryDigest
 from ..domain.observations import ConfidenceFlag, Observations
 from ..forecasting import ForecastResult
@@ -88,7 +88,7 @@ def extract_feedback(
             used_edges_count=len(fallback.used_reference_edges),
         ),
         quality_metrics=QualityMetrics(
-            vector_coverage_ratio=_coverage_ratio(forecast_result),
+            vector_coverage_ratio=_vector_coverage_ratio(graph, observations),
             low_confidence_arc_ratio=_low_confidence_arc_ratio(graph, observations),
             history_completeness=history_digest.completeness,
         ),
@@ -110,17 +110,27 @@ def extract_feedback(
     )
 
 
-def _coverage_ratio(result: ForecastResult) -> float:
-    if not result.node_confidence:
+def _vector_coverage_ratio(graph: Graph, observations: Observations) -> float:
+    edges = {edge.edge_id for edge in graph.enabled_edges()}
+    if not edges:
         return 0.0
-    covered = sum(1 for item in result.node_confidence if item.confidence > 0.0)
-    return covered / len(result.node_confidence)
+    observed = {
+        (item.edge_id, item.direction) for item in observations.arc_flows if item.edge_id in edges
+    }
+    covered = observed - _low_confidence_arcs(edges, observations)
+    return len(covered) / (2 * len(edges))
 
 
 def _low_confidence_arc_ratio(graph: Graph, observations: Observations) -> float:
     edges = {edge.edge_id for edge in graph.enabled_edges()}
     if not edges:
         return 0.0
+    return len(_low_confidence_arcs(edges, observations)) / (2 * len(edges))
+
+
+def _low_confidence_arcs(
+    edges: set[EdgeID], observations: Observations
+) -> set[tuple[EdgeID, FlowDirection]]:
     low = {ConfidenceFlag.HOLD, ConfidenceFlag.INVALID}
     arcs = {
         (item.edge_id, item.direction)
@@ -133,4 +143,4 @@ def _low_confidence_arc_ratio(graph: Graph, observations: Observations) -> float
         if item.edge_id in edges and item.confidence_flag in low
         for direction in FlowDirection
     }
-    return len(arcs) / (2 * len(edges))
+    return arcs
