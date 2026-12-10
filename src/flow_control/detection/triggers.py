@@ -448,9 +448,7 @@ def evaluate_cooldown(
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
             merged_queue = _merge_into_queue(previous_state.trigger_queue, normal_triggers)
-            diverse_edges = _diverse_queue_edges(
-                merged_queue, previous_state, cooldown_until, config
-            )
+            diverse_edges = _diverse_queue_edges(merged_queue, previous_state, config)
             if len(diverse_edges) > config.queue_diversity_threshold:
                 decision = _fire(
                     previous_state,
@@ -622,23 +620,21 @@ def _find_same_route(queue: list[QueuedTrigger], trigger: FiredTrigger) -> int |
     return None
 
 
-def _distinct_queue_edges(queue: tuple[QueuedTrigger, ...]) -> set[EdgeID]:
-    return {entry.origin_edge_id for entry in queue if entry.origin_edge_id is not None}
-
-
 def _diverse_queue_edges(
     queue: tuple[QueuedTrigger, ...],
     state: DetectionState,
-    cooldown_until: datetime,
     config: ResolvedConfig,
 ) -> set[EdgeID]:
-    since = cooldown_until - timedelta(minutes=2 * config.cooldown_duration_min)
+    cooldown = timedelta(minutes=config.cooldown_duration_min)
     return {
-        edge_id
-        for edge_id in _distinct_queue_edges(queue)
-        if (entry := state.retrigger_entry_of(edge_id)) is None
-        or entry.last_fired_at is None
-        or entry.last_fired_at <= since
+        item.origin_edge_id
+        for item in queue
+        if item.origin_edge_id is not None
+        and (
+            (entry := state.retrigger_entry_of(item.origin_edge_id)) is None
+            or entry.last_fired_at is None
+            or item.first_fired_at - entry.last_fired_at >= cooldown
+        )
     }
 
 
