@@ -1,0 +1,12 @@
+prod[entrance]=0.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=2.00 abs[floor6_goal]=26.00 od[entrance>floor6_goal]=1.99
+prod[entrance]=6.00 abs[floor6_goal]=4.00 od[entrance>floor6_goal]=4.00
+prod[entrance]=2.00 abs[floor6_goal]=2.00 od[entrance>floor6_goal]=1.85
+prod[entrance]=2.00 abs[floor6_goal]=2.00 od[entrance>floor6_goal]=1.82
+prod[entrance]=2.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=4.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=4.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=6.00 abs[floor6_goal]=14.00 od[entrance>floor6_goal]=5.96
+prod[entrance]=0.00 abs[floor6_goal]=12.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=0.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
+prod[entrance]=0.00 abs[floor6_goal]=0.00 od[entrance>floor6_goal]=0.00
