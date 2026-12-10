@@ -942,14 +942,14 @@ def render_optimization_route_importance(run: PipelineRun, built: BuiltGraph, pa
         show_edge_labels=False,
         show_direction=False,
     )
-    imp_by, cmap, norm = (
-        {r.edge_id.value: r for r in res.route_importance},
+    edge_by, cmap, norm = (
+        {e.edge_id.value: e for e in graph.edges},
         plt.get_cmap("plasma"),
         Normalize(vmin=0.0, vmax=1.0),
     )
-    for edge in graph.edges:
-        route = imp_by.get(edge.edge_id.value)
-        if route is None:
+    for route in sorted(res.route_importance, key=lambda r: r.importance):
+        edge = edge_by.get(route.edge_id.value)
+        if edge is None:
             continue
         pa, pb = _edge_endpoints(pos, edge)
         color = cmap(norm(route.importance))
@@ -1050,12 +1050,12 @@ def render_optimization(run: PipelineRun, built: BuiltGraph, path: Path) -> None
         show_edge_labels=True,
         show_direction=False,
     )
-    imp_by = {(r.edge_id.value): r for r in res.route_importance}
+    edge_by = {e.edge_id.value: e for e in graph.edges}
     norm = Normalize(vmin=0.0, vmax=1.0)
     cmap = plt.get_cmap("plasma")
-    for edge in graph.edges:
-        r = imp_by.get(edge.edge_id.value)
-        if r is None:
+    for r in sorted(res.route_importance, key=lambda r: r.importance):
+        edge = edge_by.get(r.edge_id.value)
+        if edge is None:
             continue
         pa, pb = _edge_endpoints(pos, edge)
         col = cmap(norm(r.importance))

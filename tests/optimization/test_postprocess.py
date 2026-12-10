@@ -17,6 +17,7 @@ from flow_control.optimization.postprocess import (
     compute_detour_path_proposals,
     compute_route_importance,
 )
+from flow_control.optimization.results import ImportanceDirection
 
 _N1, _N2, _N3, _N4 = NodeID("n1"), NodeID("n2"), NodeID("n3"), NodeID("n4")
 _E_MAIN = EdgeID("e_main")  # n1-n2（トリガー起点）
@@ -275,7 +276,35 @@ def test_importance_blends_emphasis(diamond_graph):
         epsilon_0=1e-6,
         detour_emphasis={"e_up|A_TO_B": 10.0, "e_down|A_TO_B": 10.0},
     )
-    by_edge = {ri.edge_id: ri for ri in importance}
-    assert by_edge[_E_MAIN].importance == pytest.approx(1.0, abs=1e-3)
-    assert by_edge[_E_UP].importance == pytest.approx(1.0, abs=1e-3)
-    assert by_edge[_E_ALT1].importance == pytest.approx(0.0, abs=1e-9)
+    by_key = {(ri.edge_id, ri.direction): ri.importance for ri in importance}
+    assert by_key[(_E_MAIN, ImportanceDirection.A_TO_B)] == pytest.approx(1.0, abs=1e-3)
+    assert by_key[(_E_UP, ImportanceDirection.A_TO_B)] == pytest.approx(1.0, abs=1e-3)
+    assert all(edge != _E_ALT1 for edge, _ in by_key)
+
+
+def _importance_by_key(diamond_graph, flow):
+    arc_model = build_arc_model(diamond_graph)
+    importance = compute_route_importance(arc_model, _solution(arc_model, flow), epsilon_0=1e-6)
+    return {(ri.edge_id, ri.direction): ri.importance for ri in importance}
+
+
+def test_importance_is_output_per_direction_with_flow(diamond_graph):
+    by_key = _importance_by_key(
+        diamond_graph, {"e_main|A_TO_B": 6.0, "e_main|B_TO_A": 4.0, "e_up|B_TO_A": 5.0}
+    )
+
+    assert by_key == {
+        (_E_MAIN, ImportanceDirection.A_TO_B): pytest.approx(0.6, abs=1e-6),
+        (_E_MAIN, ImportanceDirection.B_TO_A): pytest.approx(0.4, abs=1e-6),
+        (_E_UP, ImportanceDirection.B_TO_A): pytest.approx(0.5, abs=1e-6),
+    }
+    edge_sum = sum(value for (edge, _), value in by_key.items() if edge == _E_MAIN)
+    assert edge_sum == pytest.approx(1.0, abs=1e-6)
+
+
+def test_importance_keeps_both_directions_when_the_larger_one_swaps(diamond_graph):
+    before = _importance_by_key(diamond_graph, {"e_main|A_TO_B": 6.0, "e_main|B_TO_A": 4.0})
+    after = _importance_by_key(diamond_graph, {"e_main|A_TO_B": 4.0, "e_main|B_TO_A": 6.0})
+
+    assert before.keys() == after.keys()
+    assert after[(_E_MAIN, ImportanceDirection.A_TO_B)] == pytest.approx(0.4, abs=1e-6)
