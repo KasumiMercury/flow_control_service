@@ -223,6 +223,8 @@ def handle_request(
         detour_result,
         optimize_result,
         req.previous_result,
+        req.graph,
+        detection.effective_snapshot,
         req.history_digest,
         req.config,
         mode,
