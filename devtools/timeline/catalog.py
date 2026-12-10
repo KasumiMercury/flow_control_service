@@ -297,6 +297,55 @@ def _held(
     ]
 
 
+REVISIT_ONSET = 20.0
+REVISIT_FIRST_MIN = 11.0
+REVISIT_RELAY_ONSET = 55.0
+REVISIT_SPREAD_ONSET = 85.0
+REVISIT_RATE = 4.0
+REVISIT_FACTOR = 10.0
+
+
+def _north_extra(lower: int, upper: int, onset: float, length: float) -> Demand:
+    return Demand(
+        f"elevator_hall_f{lower}",
+        f"elevator_hall_f{upper}",
+        REVISIT_RATE,
+        (
+            f"e_hall_north_landing_f{lower}",
+            *(f"e_north_stairs_f{f}_{f + 1}" for f in range(lower, upper)),
+            f"e_hall_north_landing_f{upper}",
+        ),
+        Shape("ramp", REVISIT_FACTOR, onset, 10.0, then=Shape("pulse", 1.0, onset, 0.0, length)),
+    )
+
+
+def _school_simultaneous_spread(name: str, devices: int) -> RunSpec:
+    spec = _school_steady(
+        name,
+        down_shape=Shape("ramp", 4.0, REVISIT_RELAY_ONSET, 15.0),
+        standing=(
+            Standing("edge:e_north_stairs_f1_2", 5.0, REVISIT_ONSET, 5.0),
+            Standing("edge:e_north_stairs_f1_2", -5.0, REVISIT_ONSET + REVISIT_FIRST_MIN, 0.5),
+            Standing("edge:e_south_stairs_f1_2", 5.0, REVISIT_RELAY_ONSET, 5.0),
+            Standing("edge:e_north_stairs_f1_2", 5.0, REVISIT_SPREAD_ONSET, 5.0),
+            Standing("edge:e_north_stairs_f3_4", 5.0, REVISIT_SPREAD_ONSET, 5.0),
+        ),
+        devices=devices,
+        duration_min=REVISIT_SPREAD_ONSET + 60.0,
+        onset_min=REVISIT_SPREAD_ONSET,
+        probe=False,
+    )
+    return replace(
+        spec,
+        demands=(
+            *spec.demands,
+            _north_extra(1, 2, REVISIT_ONSET, REVISIT_FIRST_MIN),
+            _north_extra(1, 2, REVISIT_SPREAD_ONSET, 60.0),
+            _north_extra(2, 5, REVISIT_SPREAD_ONSET, 60.0),
+        ),
+    )
+
+
 def _scenarios() -> list[TimelineScenario]:
     out = [
         TimelineScenario(
@@ -628,6 +677,16 @@ def _scenarios() -> list[TimelineScenario]:
             ),
             SEEDS_PERSIST,
             references=() if devices == 1 else ("school-relay-k1-per-report",),
+        )
+        for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
+    ]
+    out += [
+        TimelineScenario(
+            f"school-simultaneous-spread-{suffix}",
+            "refire",
+            _school_simultaneous_spread(f"school-simultaneous-spread-{suffix}", devices),
+            SEEDS_PERSIST,
+            references=() if devices == 1 else ("school-simultaneous-spread-k1-per-report",),
         )
         for suffix, devices in (("k1-per-report", 1), ("k4-per-report", 4))
     ]
