@@ -224,6 +224,19 @@ def test_response_round_trip_preserves_all_verdicts(verdict: Verdict) -> None:
     assert codec.decode_response(encoded) == response
 
 
+def test_response_without_feedback_leaves_the_field_unset() -> None:
+    response = Response(
+        request_id="r1",
+        verdict=Verdict.SKIPPED_NO_TRIGGER,
+        updated_detection_state=DetectionState(),
+    )
+
+    encoded = codec.encode_response(response)
+
+    assert not encoded.HasField("feedback_values")
+    assert codec.decode_response(encoded) == response
+
+
 def test_response_round_trip_preserves_nondefault_feedback_and_diagnostics() -> None:
     response = Response(
         request_id="r1",
@@ -269,7 +282,7 @@ def test_public_codec_rejects_missing_unknown_nan_and_bad_reference() -> None:
     with pytest.raises(ValueError, match="unknown verdict"):
         _ = codec.decode_response(unknown)
 
-    nonfinite = codec.encode_response(response)
+    nonfinite = codec.encode_response(replace(response, feedback_values=FeedbackValues()))
     nonfinite.feedback_values.quality_metrics.vector_coverage_ratio = math.nan
     with pytest.raises(ValueError, match=r"non-finite quality\.vector_coverage_ratio"):
         _ = codec.decode_response(nonfinite)
