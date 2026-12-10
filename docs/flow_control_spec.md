@@ -106,6 +106,7 @@ enum Verdict {
   テナント境界は `tenant_id`／`event_id` の必須受領（下記の検証点）と、強制点を観測に集約する現行の分担で維持する
   監査相関のため、呼び出し元は W3C Trace Context（`traceparent`）をリクエストメタデータで伝搬する
 - 不変条件の検証点: `event_id`、`tenant_context.tenant_id`、`event_context.term` はいずれも必須（欠落と `EVENT_TERM_UNSPECIFIED` は `invalid_argument`）、グラフ・検知状態・履歴の要約は毎回受領（保持しない）
+  観測・履歴の要約・イベント・設定（`throughput_target_edges`／`throughput_max_per_edge`）がグラフにない ID を参照する要求も `invalid_argument` を返す（ADR-0154）
 - 履歴の同梱方式の採用理由: 本サービスを純関数に保ち、リクエスト完結（再現性・テスト容易性）とテナント保護境界の強制点を観測1箇所に維持するため
   観測の永続化層（PostgreSQL の時系列テーブル。Observation）は観測コンテキスト内部の実装詳細であり、本サービスは直接参照しない
 - 履歴の要約（`history_digest`）の統計と時系列は観測が事前に計算する。時系列窓の期間はイベントの観測設定値（観測が保持する `ObservationSettings.history_window_days`。既定 30 日）に従い観測が決める。履歴が短いときの縮退は、利用できる履歴の長さと観測要素ごとの履歴の状態で決め、イベントの期間区分では決めない（ADR-0131）
