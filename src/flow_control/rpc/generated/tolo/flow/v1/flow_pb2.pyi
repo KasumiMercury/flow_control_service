@@ -197,6 +197,7 @@ class TriggerEvidenceSource(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     TRIGGER_EVIDENCE_SOURCE_PUNCTURE: _ClassVar[TriggerEvidenceSource]
     TRIGGER_EVIDENCE_SOURCE_DANGER: _ClassVar[TriggerEvidenceSource]
     TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY: _ClassVar[TriggerEvidenceSource]
+    TRIGGER_EVIDENCE_SOURCE_QUEUE_EXPIRED: _ClassVar[TriggerEvidenceSource]
 
 class FallbackKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -392,6 +393,7 @@ TRIGGER_EVIDENCE_SOURCE_HIGH_STAGNATION: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_PUNCTURE: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_DANGER: TriggerEvidenceSource
 TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY: TriggerEvidenceSource
+TRIGGER_EVIDENCE_SOURCE_QUEUE_EXPIRED: TriggerEvidenceSource
 FALLBACK_KIND_UNSPECIFIED: FallbackKind
 FALLBACK_KIND_REFERENCE_USED: FallbackKind
 FALLBACK_KIND_DEFAULT_ETA_USED: FallbackKind

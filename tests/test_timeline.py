@@ -36,3 +36,9 @@ def test_per_report_cycles_scale_with_device_count() -> None:
     assert len(one.records) > 0
     assert len(four.records) == 4 * len(one.records)
     assert len(fixed.records) == len(one.records)
+
+
+def test_cooldown_skip_explains_itself_only_when_nothing_is_queued() -> None:
+    skip = {"verdict": "SKIPPED_COOLDOWN", "evidences": [], "warnings": []}
+    assert metrics.explains_itself({**skip, "queue": 0})
+    assert not metrics.explains_itself({**skip, "queue": 2})

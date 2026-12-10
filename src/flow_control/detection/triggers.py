@@ -17,9 +17,11 @@ from ..domain.element_state import (
 from ..domain.observations import Observations
 from .config import ResolvedConfig
 from .diagnostics import (
+    EvidenceSource,
     HighStagnationEvidence,
     PartialCombinedTrigger,
     PunctureEvidence,
+    QueuedEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
     SkippedJudgements,
@@ -181,16 +183,15 @@ def detect_metric_triggers(
                 )
             )
             triggered_edges.append(edge.edge_id)
-            if basis.p90 is not None:
-                evidences.append(
-                    HighStagnationEvidence(
-                        edge_id=edge.edge_id,
-                        occurred_at=server_time,
-                        stagnation=basis.current,
-                        percentile_threshold=basis.p90,
-                        duration_min=config.high_stagnation_duration_min,
-                    )
+            evidences.append(
+                HighStagnationEvidence(
+                    edge_id=edge.edge_id,
+                    occurred_at=server_time,
+                    stagnation=basis.current,
+                    percentile_threshold=basis.p90,
+                    duration_min=config.high_stagnation_duration_min,
                 )
+            )
             evidences.append(
                 SurgeEvidence(
                     edge_id=edge.edge_id,
@@ -324,7 +325,7 @@ def _resumed_watch_since(
         return None
     gap = server_time - last_held_at
     if gap > consecutive_within:
-        return watch_since + gap - expected_interval
+        return watch_since + max(gap - expected_interval, timedelta(0))
     return watch_since
 
 
@@ -429,8 +430,10 @@ def evaluate_cooldown(
     # watched_edges: 現時点で停滞警戒（パーセンタイル超過または相対増分超過）を満たすエッジ集合（鮮度ガード用）
     danger_triggers = tuple(t for t in fired_triggers if t.kind == QueuedTriggerKind.DANGER)
     normal_triggers = tuple(t for t in fired_triggers if t.kind != QueuedTriggerKind.DANGER)
+    queued = _queued_evidences(previous_state.trigger_queue)
 
-    if previous_state.is_in_cooldown(server_time):
+    cooldown_until = previous_state.cooldown_until
+    if cooldown_until is not None and server_time < cooldown_until:
         if danger_triggers:
             # 危険フラグはクールタイム中でも即時発火
             # abort: 発火副作用なし（cooldown・キュー据え置き，危険フラグはキューに積まない）
@@ -440,24 +443,35 @@ def evaluate_cooldown(
                 config,
                 previous_state.trigger_queue,
                 fired_triggers,
+                evidences=queued,
             )
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
             merged_queue = _merge_into_queue(previous_state.trigger_queue, normal_triggers)
-            if _queue_is_diverse(merged_queue, config):
+            diverse_edges = _diverse_queue_edges(
+                merged_queue, previous_state, cooldown_until, config
+            )
+            if len(diverse_edges) > config.queue_diversity_threshold:
                 decision = _fire(
                     previous_state,
                     server_time,
                     config,
                     merged_queue,
-                    evidences=(_queue_diversity_evidence(merged_queue, config, server_time),),
+                    evidences=(
+                        QueueDiversityEvidence(
+                            occurred_at=server_time,
+                            distinct_origin_count=len(diverse_edges),
+                            diversity_threshold=config.queue_diversity_threshold,
+                        ),
+                        *queued,
+                    ),
                 )
                 # abort: キュー追加は副作用でない（消化はしない）・cooldown 据え置き
                 abort = replace(previous_state, trigger_queue=merged_queue)
                 return replace(decision, abort_state=abort)
             queued_state = replace(previous_state, trigger_queue=merged_queue)
             return CooldownDecision(
-                VerdictHint.QUEUED, (), (), queued_state, abort_state=queued_state
+                VerdictHint.QUEUED, (), (), queued_state, queued, abort_state=queued_state
             )
         # クールタイム中，トリガーなし
         return CooldownDecision(
@@ -465,6 +479,7 @@ def evaluate_cooldown(
             (),
             (),
             previous_state,
+            queued,
             abort_state=previous_state,
         )
 
@@ -477,6 +492,7 @@ def evaluate_cooldown(
             config,
             previous_state.trigger_queue,
             fired_triggers,
+            evidences=queued,
         )
         return replace(decision, abort_state=previous_state)
 
@@ -489,6 +505,7 @@ def evaluate_cooldown(
                 server_time,
                 config,
                 previous_state.trigger_queue,
+                evidences=queued,
             )
             return replace(decision, abort_state=previous_state)
         # 鮮度切れ → キューを破棄し QUEUE_EXPIRED を記録して未検出
@@ -528,6 +545,18 @@ def _fire(
     )
 
 
+def _queued_evidences(queue: tuple[QueuedTrigger, ...]) -> tuple[QueuedEvidence, ...]:
+    return tuple(
+        QueuedEvidence(
+            source=EvidenceSource(entry.kind.value),
+            occurred_at=entry.last_fired_at,
+            edge_id=entry.origin_edge_id,
+            node_id=entry.origin_node_id,
+        )
+        for entry in queue
+    )
+
+
 def _queue_fresh(
     queue: tuple[QueuedTrigger, ...],
     watched_edges: frozenset[EdgeID],
@@ -549,18 +578,6 @@ def _queue_fresh(
     # キュー対象アークのいずれかが現時点で停滞警戒（パーセンタイル超過または相対増分超過）を満たすか
     return any(
         entry.origin_edge_id in watched_edges for entry in queue if entry.origin_edge_id is not None
-    )
-
-
-def _queue_diversity_evidence(
-    queue: tuple[QueuedTrigger, ...],
-    config: ResolvedConfig,
-    server_time: datetime,
-) -> QueueDiversityEvidence:
-    return QueueDiversityEvidence(
-        occurred_at=server_time,
-        distinct_origin_count=len(_distinct_queue_edges(queue)),
-        diversity_threshold=config.queue_diversity_threshold,
     )
 
 
@@ -609,8 +626,20 @@ def _distinct_queue_edges(queue: tuple[QueuedTrigger, ...]) -> set[EdgeID]:
     return {entry.origin_edge_id for entry in queue if entry.origin_edge_id is not None}
 
 
-def _queue_is_diverse(queue: tuple[QueuedTrigger, ...], config: ResolvedConfig) -> bool:
-    return len(_distinct_queue_edges(queue)) > config.queue_diversity_threshold
+def _diverse_queue_edges(
+    queue: tuple[QueuedTrigger, ...],
+    state: DetectionState,
+    cooldown_until: datetime,
+    config: ResolvedConfig,
+) -> set[EdgeID]:
+    since = cooldown_until - timedelta(minutes=2 * config.cooldown_duration_min)
+    return {
+        edge_id
+        for edge_id in _distinct_queue_edges(queue)
+        if (entry := state.retrigger_entry_of(edge_id)) is None
+        or entry.last_fired_at is None
+        or entry.last_fired_at <= since
+    }
 
 
 # origin_edge_id / origin_node_id を持つトリガー (QueuedTrigger / FiredTrigger) の共通形

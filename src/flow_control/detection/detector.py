@@ -118,15 +118,18 @@ def detect(
     )
 
     # 再発火カウントの更新は実際の発火（verdict）でゲート
-    # - TRIGGERED: 実発火した通常トリガー起点のみ加算（危険フラグ＝規則4で除外）
+    # - TRIGGERED: 実発火した通常トリガー起点のみ加算（危険フラグだけの起点＝規則4で除外）
     # - QUEUED:    変更なし（キュー追加は発火ではない）
     # - SKIPPED_COOLDOWN / NO_TRIGGER: 発火なし → 沈静化カウント進行（fired=()）
     if decision.verdict == VerdictHint.QUEUED:
         retrigger_counts = metric_result.new_state.arc_retrigger_counts
     else:
-        danger_edges = set(manual_result.triggered_edges)
+        normal_edges = {
+            origin.origin_edge_id
+            for origin in (*metric_result.new_state.trigger_queue, *metric_result.fired_triggers)
+        }
         if decision.verdict == VerdictHint.TRIGGERED:
-            fired_normal_edges = tuple(e for e in decision.triggered_edges if e not in danger_edges)
+            fired_normal_edges = tuple(e for e in decision.triggered_edges if e in normal_edges)
         else:
             fired_normal_edges = ()
         retrigger_counts = update_retrigger_counts(

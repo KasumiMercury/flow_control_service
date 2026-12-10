@@ -53,10 +53,9 @@
 
 ## Observation から見えない信号
 
-tolo-observation は verdict、`updated_detection_state`、`optimization_result`、`feedback_values` を保存し、`Diagnostics` を捨てる。
+tolo-observation は verdict、`updated_detection_state`、`optimization_result`、`Diagnostics` を保存し、`feedback_values` を tolo-operation に送る。`GetEventOverview` が `Diagnostics` から返すのは `element_states` と警告だけである。
 
-- `element_states` と `PARTIAL_COMBINED_TRIGGER` の警告は `Diagnostics` にしか出ないので、Observation が保存するまで（O3）見えない。
-- `fallbacks_applied` は配分 LP がフォールバックしたサイクルで記録する。`trigger_evidences` は `handle_request` が詰めない。
+- `fallbacks_applied` は配分 LP がフォールバックしたサイクルで記録する。`trigger_evidences` は発火と保留の根拠を記録する。どちらも保存した `Diagnostics` には入るが、`GetEventOverview` は返さない。
 - `feedback_values.warnings` は空のまま、`quality_metrics.low_confidence_arc_ratio` は 0.0 固定である。HOLD/INVALID を送っても feedback には現れない。
 - feedback から読めるのは `estimation_resolution` の解像度と補完アーク、`reference_usage.used_default` だけである。
 

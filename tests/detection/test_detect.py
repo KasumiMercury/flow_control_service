@@ -304,3 +304,42 @@ def test_high_stagnation_fires_through_detect(
     assert result.verdict_hint == VerdictHint.TRIGGERED
     assert result.triggered_edges == (edge_id,)
     assert result.new_state.cooldown_until == base_time + timedelta(minutes=60.0)
+
+
+def test_a_route_that_keeps_firing_does_not_break_the_cooldown_it_started(
+    base_time: datetime,
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    make_combined_firing,
+):
+    config = _config(diversity_threshold=0)
+    history, observations, previous = make_combined_firing(edge_id, base_time)
+    first = detect(
+        graph=basic_graph,
+        observations=observations,
+        element_states=assess_elements(basic_graph, observations, history, base_time),
+        previous_state=previous,
+        events=(),
+        config=config,
+        server_time=base_time,
+    )
+    later = base_time + timedelta(minutes=6)
+    history, observations, again = make_combined_firing(edge_id, later)
+
+    def detect_later(state: DetectionState) -> DetectionResult:
+        return detect(
+            graph=basic_graph,
+            observations=observations,
+            element_states=assess_elements(basic_graph, observations, history, later),
+            previous_state=replace(state, arc_watch_states=again.arc_watch_states),
+            events=(),
+            config=config,
+            server_time=later,
+        )
+
+    assert first.verdict_hint == VerdictHint.TRIGGERED
+    assert detect_later(first.new_state).verdict_hint == VerdictHint.QUEUED
+    assert (
+        detect_later(replace(first.new_state, arc_retrigger_counts=())).verdict_hint
+        == VerdictHint.TRIGGERED
+    )
