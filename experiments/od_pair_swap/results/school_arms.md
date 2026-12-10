@@ -38,13 +38,13 @@
 
 ## jitter
 
-| scenario | arm | probe_ri_l1 | probe_oracle_ri_l1 | fire_ri_l1 | fire_oracle_ri_l1 | fire_proposal_changes |
-|---|---|---|---|---|---|---|
-| school-steady-noise | anchor_f6 | 0.052 | 0.267 | - | - | - |
-| school-steady-noise | docc_exact | 0.491 | 0.267 | - | - | - |
-| school-spread-k1-per-report | anchor_f6 | - | - | 8.885 | 2.426 | 0.000 |
-| school-spread-k1-per-report | docc_exact | - | - | 8.839 | 2.426 | 0.000 |
-| school-relay-k1-per-report | anchor_f6 | - | - | 7.134 | 1.125 | 0.000 |
-| school-relay-k1-per-report | docc_exact | - | - | 9.305 | 1.125 | 0.333 |
-| school-simultaneous-spread-k1-per-report | anchor_f6 | - | - | 7.611 | 6.147 | 0.000 |
-| school-simultaneous-spread-k1-per-report | docc_exact | - | - | 7.607 | 6.147 | 0.000 |
+| scenario | arm | probe_ri_l1 | probe_vs_oracle | probe_oracle_ri_l1 | fire_ri_l1 | fire_oracle_ri_l1 | fire_proposal_changes |
+|---|---|---|---|---|---|---|---|
+| school-steady-noise | anchor_f6 | 0.052 | - | 0.267 | - | - | - |
+| school-steady-noise | docc_exact | 0.491 | - | 0.267 | - | - | - |
+| school-spread-k1-per-report | anchor_f6 | - | - | - | 8.885 | 2.426 | 0.000 |
+| school-spread-k1-per-report | docc_exact | - | - | - | 8.839 | 2.426 | 0.000 |
+| school-relay-k1-per-report | anchor_f6 | - | - | - | 7.134 | 1.125 | 0.000 |
+| school-relay-k1-per-report | docc_exact | - | - | - | 9.305 | 1.125 | 0.333 |
+| school-simultaneous-spread-k1-per-report | anchor_f6 | - | - | - | 7.611 | 6.147 | 0.000 |
+| school-simultaneous-spread-k1-per-report | docc_exact | - | - | - | 7.607 | 6.147 | 0.000 |

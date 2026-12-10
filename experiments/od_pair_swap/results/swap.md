@@ -68,16 +68,16 @@
 
 ## jitter
 
-| scenario | arm | probe_ri_l1 | probe_oracle_ri_l1 | fire_ri_l1 | fire_oracle_ri_l1 | fire_proposal_changes |
-|---|---|---|---|---|---|---|
-| venue-steady-noise | base | 0.421 | 0.475 | - | - | - |
-| venue-steady-dwell | base | 0.407 | 0.548 | - | - | - |
-| school-steady-noise | base | 0.522 | 0.267 | - | - | - |
-| venue-persist-k1-per-report | base | - | - | 1.404 | 1.348 | 0.000 |
-| venue-persist-plateau | base | - | - | 0.961 | 1.318 | 0.000 |
-| venue-surge-ramp4 | base | - | - | - | - | - |
-| venue-worsen-with-diversity-k1-per-report | base | - | - | 2.268 | 2.990 | 1.000 |
-| school-spread-k1-per-report | base | - | - | 8.841 | 2.426 | 0.000 |
-| school-relay-k1-per-report | base | - | - | 9.305 | 1.125 | 0.333 |
-| school-simultaneous-spread-k1-per-report | base | - | - | 7.609 | 6.147 | 0.000 |
-| ring-transfer | base | 0.668 | 0.157 | - | - | - |
+| scenario | arm | probe_ri_l1 | probe_vs_oracle | probe_oracle_ri_l1 | fire_ri_l1 | fire_oracle_ri_l1 | fire_proposal_changes |
+|---|---|---|---|---|---|---|---|
+| venue-steady-noise | base | 0.421 | - | 0.475 | - | - | - |
+| venue-steady-dwell | base | 0.407 | - | 0.548 | - | - | - |
+| school-steady-noise | base | 0.522 | - | 0.267 | - | - | - |
+| venue-persist-k1-per-report | base | - | - | - | 1.404 | 1.348 | 0.000 |
+| venue-persist-plateau | base | - | - | - | 0.961 | 1.318 | 0.000 |
+| venue-surge-ramp4 | base | - | - | - | - | - | - |
+| venue-worsen-with-diversity-k1-per-report | base | - | - | - | 2.268 | 2.990 | 1.000 |
+| school-spread-k1-per-report | base | - | - | - | 8.841 | 2.426 | 0.000 |
+| school-relay-k1-per-report | base | - | - | - | 9.305 | 1.125 | 0.333 |
+| school-simultaneous-spread-k1-per-report | base | - | - | - | 7.609 | 6.147 | 0.000 |
+| ring-transfer | base | 0.668 | - | 0.157 | - | - | - |

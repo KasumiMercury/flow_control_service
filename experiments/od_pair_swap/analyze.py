@@ -122,7 +122,7 @@ def main() -> None:
         _table(
             ["scenario", "arm", *JITTER_KEYS],
             [
-                [s, a, *(_mean(r[k] for r in g) for k in JITTER_KEYS)]
+                [s, a, *(_mean(r.get(k) for r in g) for k in JITTER_KEYS)]
                 for (s, a), g in groups.items()
             ],
         )
