@@ -55,11 +55,13 @@ from flow_control.service import (
     Request,
     ResolvedConfig,
     Response,
+    RestrictionMetrics,
     TenantContext,
     Verdict,
     handle_request,
 )
 from flow_control.service import ObjectiveValues as FeedbackObjectiveValues
+from flow_control.service import RestrictionReason as FeedbackRestrictionReason
 
 
 def test_graph_round_trip_preserves_optional_values() -> None:
@@ -249,6 +251,9 @@ def test_response_round_trip_preserves_nondefault_feedback_and_diagnostics() -> 
                 vector_coverage_ratio=1.0,
                 low_confidence_arc_ratio=0.25,
                 history_completeness=0.5,
+            ),
+            restriction_metrics=RestrictionMetrics(
+                proposed_count=1, by_reason=((FeedbackRestrictionReason.OVERLOAD, 1),)
             ),
         ),
         diagnostics=replace(

@@ -84,6 +84,7 @@ class RestrictionReason(str, Enum):
     RESIDUAL_TAU = "RESIDUAL_TAU"
     PUNCTURE = "PUNCTURE"
     NODE_DANGER_UPSTREAM = "NODE_DANGER_UPSTREAM"
+    OVERLOAD = "OVERLOAD"
 
 
 @dataclass(frozen=True)
