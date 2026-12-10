@@ -1,6 +1,9 @@
 """INFEASIBLE 時の二段フォールバック（方向固定 LP → 前回結果コピー）"""
 
+from dataclasses import replace
 from datetime import UTC, datetime
+
+import pytest
 
 from flow_control.detour_routing import DetourResult
 from flow_control.domain import (
@@ -195,16 +198,10 @@ def _graph_narrow_corridor(capacity: float) -> Graph:
     )
 
 
-def test_capacity_overflow_falls_back_with_slack_not_empty():
-    """需要が容量を構造的に超えても、スラック化 LP が非空の提案を返す。
-
-    容量ヒント 5 に対し需要 50。従来は配分・フォールバックとも INFEASIBLE となり
-    提案が空になっていた（過密という最も提案が欲しい局面での空振り）。
-    """
-    obs = Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),))
-    result = optimize(
-        _graph_narrow_corridor(capacity=5.0),
-        obs,
+def _overflow_result(graph: Graph):
+    return optimize(
+        graph,
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
         ForecastResult(
             od_matrix=(ODDemand(_N1, _N2, 50.0),),
             node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
@@ -218,15 +215,31 @@ def test_capacity_overflow_falls_back_with_slack_not_empty():
         time_limit=30.0,
         triggered_edges=(_E1,),
     )
+
+
+def test_unavoidable_capacity_hint_overflow_keeps_the_lightweight_solution():
+    result = _overflow_result(_graph_narrow_corridor(capacity=5.0))
+
     opt = result.optimization_result
-    # 容量を守れないため通常解は得られず劣化経路へ入る（差し戻しではない）
-    assert result.constraint_report.degraded_mode
-    assert not result.constraint_report.fallback_to_previous
-    # スラック化により配分が得られ、重要度が出る（空提案にならない）
-    assert opt.route_importance
+    assert opt.solver_status == SolverStatus.LIGHTWEIGHT
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    assert result.constraint_report.lp_fallback is None
+    assert not result.constraint_report.degraded_mode
     assert any(ri.importance > 0.0 for ri in opt.route_importance)
-    # 残留 τ も評価される（フローが 0 のままなら s_obs がそのまま残り τ は大きい）
     assert opt.objective_values.tau_star < 1.0
+
+
+def test_danger_capacity_overflow_falls_back_with_slack_not_empty():
+    corridor = _graph_narrow_corridor(capacity=100.0)
+    edge = replace(corridor.edges[0], danger_flag=True, danger_flow_capacity=5.0)
+    result = _overflow_result(replace(corridor, edges=(edge,)))
+
+    opt = result.optimization_result
+    assert opt.solver_status == SolverStatus.INFEASIBLE
+    assert result.constraint_report.degraded_mode
+    assert result.constraint_report.relaxed_capacity_hints == ()
+    assert not result.constraint_report.fallback_to_previous
+    assert any(ri.importance > 0.0 for ri in opt.route_importance)
 
 
 def test_capacity_overflow_proposes_overload_limit_when_enabled():
@@ -308,3 +321,79 @@ def test_capacity_slack_not_used_when_feasible():
     )
     assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
     assert not result.constraint_report.fallback_to_previous
+
+
+def test_overload_limit_replaces_the_resume_of_a_relaxed_capacity_hint():
+    from flow_control.optimization import (
+        RestrictionAction,
+        RestrictionProposal,
+        RestrictionReason,
+    )
+
+    previous = OptimizationResult(
+        restriction_proposal=(
+            RestrictionProposal(_E1, RestrictionAction.LIMIT, 5.0, RestrictionReason.OVERLOAD),
+        ),
+        solver_status=SolverStatus.LIGHTWEIGHT,
+    )
+    result = optimize(
+        _graph_narrow_corridor(capacity=5.0),
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 50.0),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=previous,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=100.0),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    assert [
+        (p.edge_id, p.action, p.reason) for p in result.optimization_result.restriction_proposal
+    ] == [(_E1, RestrictionAction.LIMIT, RestrictionReason.OVERLOAD)]
+
+
+@pytest.mark.parametrize(("demand", "limited"), [(50.0, False), (70.0, True)])
+def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the_hint(
+    demand, limited
+):
+    from flow_control.domain import ArcScalarFlow
+    from flow_control.optimization import RestrictionReason
+
+    corridor = _graph_narrow_corridor(capacity=60.0)
+    edge = replace(corridor.edges[0], observation_type=ObservationType.SCALAR)
+    result = optimize(
+        replace(corridor, edges=(edge,)),
+        Observations(
+            observed_at=_OBS_AT,
+            arc_scalar_flows=(ArcScalarFlow(_E1, 20.0),),
+            arc_stagnations=(ArcStagnation(_E1, 30.0),),
+        ),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, demand),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
+    assert result.constraint_report.relaxed_capacity_hints == (_E1,)
+    overloads = [
+        p.limit_value
+        for p in result.optimization_result.restriction_proposal
+        if p.reason == RestrictionReason.OVERLOAD
+    ]
+    assert overloads == ([60.0] if limited else [])

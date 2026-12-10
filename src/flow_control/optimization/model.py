@@ -315,6 +315,7 @@ def build_assignment_lp(
     *,
     fixed_x: dict[str, int],
     allow_capacity_slack: bool = False,
+    relax_capacity_hint: bool = False,
     congestion_increment: float = 0.0,
     tau_cap: float | None = None,
     drainable: frozenset[EdgeID] = _NO_EDGES,
@@ -437,7 +438,7 @@ def build_assignment_lp(
             np.asarray([inputs.capacity_hint[e] for e in hint_edges]), coords=[hint_idx]
         )
         lhs = edge_total(hint_edges)
-        if allow_capacity_slack:
+        if allow_capacity_slack or relax_capacity_hint:
             sl = model.add_variables(lower=0.0, coords=[hint_idx], name="sl_hint")
             slacks.append(sl)
             lhs = lhs - sl
@@ -455,7 +456,7 @@ def build_assignment_lp(
                 coords=[punct_idx],
             )
             lhs = edge_total(scalar_capped)
-            if allow_capacity_slack:
+            if allow_capacity_slack or relax_capacity_hint:
                 sl = model.add_variables(lower=0.0, coords=[punct_idx], name="sl_punct")
                 slacks.append(sl)
                 lhs = lhs - sl

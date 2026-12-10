@@ -461,6 +461,11 @@ _FALLBACK_REASONS = {
 
 def _fallback_records(result: OptimizeResult, mode: OptimizationMode) -> tuple[FallbackRecord, ...]:
     stage = result.constraint_report.lp_fallback
+    relaxed = result.constraint_report.relaxed_capacity_hints
+    if stage is None and relaxed:
+        edges = ", ".join(e.value for e in relaxed)
+        reason = f"capacity_hint raised to the unavoidable flow on {edges}"
+        return (FallbackRecord(FallbackKind.INFEASIBLE_LP_RELAXED, reason),)
     if stage is None:
         return ()
     reason = _FALLBACK_REASONS[stage]

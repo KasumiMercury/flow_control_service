@@ -706,7 +706,7 @@ NOTES = [
     "- 端末脱落の行は依頼どおり今回値を送らない形にした。Observation の `NewSnapshot` は欠損 15 分以内を HOLD（最後の値を保持）、それより長いと INVALID として送るので、本番の形は HOLD（凍結）と INVALID の行に当たる。",
     "- HOLD（凍結）の行は急増開始 +3 分から最後まで HOLD のままにした。本番では 15 分で INVALID に変わるが、HOLD の間に一度も発火していないので結論は変わらない。",
     "- 古い観測の行は `observed_at` だけを 10 分戻し、値は今回のものを使った。古いとみなすのは観測分解能の 2 倍（下限 60 秒）以上の遅れで、分解能 60 秒では 120 秒になる。",
-    "- `devtools/observation_shaped_request.md` は、両方向の `ArcFlow` を送ると OD が空になり throughput が 0 になると書く。今回は両方向を送っても throughput は発火時の急増エッジ流量に等しかった（原因は未調査）。発火が遅い行で INFEASIBLE になるのは、`e_in_j1` の需要が capacity_hint 80 を超えるためと推測する。",
+    "- `devtools/observation_shaped_request.md` は、両方向の `ArcFlow` を送ると OD が空になり throughput が 0 になると書く。今回は両方向を送っても throughput は発火時の急増エッジ流量に等しかった（原因は未調査）。`e_in_j1` の需要が capacity_hint 80 を超える行では、容量ヒントを避けられない流量まで引き上げて解き直し、`fallbacks_applied` に `INFEASIBLE_LP_RELAXED` が残る。",
     "- ラインなし（0 人/分）の行は、ラインのない観測点でも Observation が `RouteScore` の両方向 0 を送るという推測に基づく（`appendArcObservations` は常に 2 本の `ArcFlow` を足す）。",
     "",
 ]

@@ -39,17 +39,17 @@
 
 ## 発火したサイクルの提案（急増の行のみ）
 
-全 54 実行で `fallbacks_applied` は計 15 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
+全 54 実行で `fallbacks_applied` は計 8 件だった。INFEASIBLE で発火したサイクルに記録がないと、スクリプトが止まる。
 
 | 条件 | solver | route_importance | detour_paths | 方向変更 | throughput | estimation_resolution | 補完アーク | 参照値の既定使用 | low_confidence_arc_ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| 長期履歴あり（基準） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 履歴スパン 4 時間未満（p90/baseline/eta が null） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
-| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 間欠ライン（今回値あり・窓の流量 1 点） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 疎なライン（窓の点を 5 分に 1 点へ間引く） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| ノード占有なし | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
-| 短期テナント（term=SHORT・available_history_hours=1） | INFEASIBLE | 7 | 0 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 長期履歴あり（基準） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 履歴スパン 4 時間未満（p90/baseline/eta が null） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | あり | 0.0 |
+| 急増開始時に再起動（直近窓が空から 1 分ずつ戻る） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 間欠ライン（今回値あり・窓の流量 1 点） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 疎なライン（窓の点を 5 分に 1 点へ間引く） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| ノード占有なし | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
+| 短期テナント（term=SHORT・available_history_hours=1） | LIGHTWEIGHT | 7 | 2 | 0 | 80.29536 | TURNING_EXACT:6 | - | なし | 0.0 |
 
 ## Observation から見えない信号
 
@@ -64,5 +64,5 @@ tolo-observation は verdict、`updated_detection_state`、`optimization_result`
 - 端末脱落の行は依頼どおり今回値を送らない形にした。Observation の `NewSnapshot` は欠損 15 分以内を HOLD（最後の値を保持）、それより長いと INVALID として送るので、本番の形は HOLD（凍結）と INVALID の行に当たる。
 - HOLD（凍結）の行は急増開始 +3 分から最後まで HOLD のままにした。本番では 15 分で INVALID に変わるが、HOLD の間に一度も発火していないので結論は変わらない。
 - 古い観測の行は `observed_at` だけを 10 分戻し、値は今回のものを使った。古いとみなすのは観測分解能の 2 倍（下限 60 秒）以上の遅れで、分解能 60 秒では 120 秒になる。
-- `devtools/observation_shaped_request.md` は、両方向の `ArcFlow` を送ると OD が空になり throughput が 0 になると書く。今回は両方向を送っても throughput は発火時の急増エッジ流量に等しかった（原因は未調査）。発火が遅い行で INFEASIBLE になるのは、`e_in_j1` の需要が capacity_hint 80 を超えるためと推測する。
+- `devtools/observation_shaped_request.md` は、両方向の `ArcFlow` を送ると OD が空になり throughput が 0 になると書く。今回は両方向を送っても throughput は発火時の急増エッジ流量に等しかった（原因は未調査）。`e_in_j1` の需要が capacity_hint 80 を超える行では、容量ヒントを避けられない流量まで引き上げて解き直し、`fallbacks_applied` に `INFEASIBLE_LP_RELAXED` が残る。
 - ラインなし（0 人/分）の行は、ラインのない観測点でも Observation が `RouteScore` の両方向 0 を送るという推測に基づく（`appendArcObservations` は常に 2 本の `ArcFlow` を足す）。

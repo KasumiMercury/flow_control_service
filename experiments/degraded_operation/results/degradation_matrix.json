@@ -328,13 +328,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -346,7 +346,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "base",
@@ -800,7 +800,7 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 3,
+        "fallbacks_applied": 2,
         "hot_at_probe": {
           "observation": "OK",
           "history": "SHORT",
@@ -809,9 +809,9 @@
         },
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -823,7 +823,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "e419335daa85f404ee4774e5a6ad0a04b90a97b14865f32675b09b770af151c3"
+        "response_digest": "5d5e39e9c1765ae62cf7dfbf57ff387251084cedf43905849066cbd93c793d6f"
       },
       "stagnation_only": {
         "condition": "short_span",
@@ -1292,13 +1292,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -1310,7 +1310,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "d14369b3e4dd2d57cd45921dd4714a97e78d2010e03d220eb02a4ef42090bab8"
+        "response_digest": "ab645c85859c948adb17187438df9d820bf9d923faaa3ac014d2e5e4734a58cd"
       },
       "stagnation_only": {
         "condition": "restart",
@@ -2251,13 +2251,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -2269,7 +2269,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "3022f7e88aa3914ec02d9931c3c7a830c196520019a591a3874cd2e292db5e3e"
+        "response_digest": "8bc3459ed91faf9485424ba232188d82a1c1d35989283aa1d5cda5453169e989"
       },
       "stagnation_only": {
         "condition": "intermittent_1",
@@ -2475,13 +2475,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -2493,7 +2493,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "fce262e1ab2c07905152e695371d4b4dfa2a70d7d29194c2a15b28aaf8191612"
+        "response_digest": "1edb2d5655a8fef279868d7964cd9532fe5e7cb9c88ae441d2819484ed5c5d32"
       },
       "stagnation_only": {
         "condition": "sparse",
@@ -2935,13 +2935,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -2953,7 +2953,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "node_missing",
@@ -4375,13 +4375,13 @@
           "delta": true,
           "surge": true
         },
-        "fallbacks_applied": 2,
+        "fallbacks_applied": 1,
         "hot_at_probe": null,
         "hot_partial_held": [],
         "at_fire": {
-          "solver_status": "INFEASIBLE",
+          "solver_status": "LIGHTWEIGHT",
           "route_importance": 7,
-          "detour_paths": 0,
+          "detour_paths": 2,
           "direction_changes": 0,
           "proposal_non_empty": true,
           "throughput": 80.29536,
@@ -4393,7 +4393,7 @@
           "low_confidence_arc_ratio": 0.0,
           "feedback_warnings": 0
         },
-        "response_digest": "2cb257aa0068dcb92b694f57452bda2821270859e67c5c75e0bec865bed91cb6"
+        "response_digest": "323c7765cdd4f20a7b3ef0b0197e7e6e0dffed2ffa9f4c287b5086703aa711b5"
       },
       "stagnation_only": {
         "condition": "short_term",
