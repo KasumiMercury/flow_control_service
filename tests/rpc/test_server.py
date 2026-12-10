@@ -1,10 +1,13 @@
 import asyncio
+import json
+import logging
 import threading
 import time
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
+from typing import cast
 
 import grpc
 import pytest
@@ -12,16 +15,18 @@ from grpc_health.v1 import health_pb2
 
 import flow_control.rpc.server as server
 from flow_control.detection.state import DetectionState
+from flow_control.detection.triggers import Event, EventKind
 from flow_control.domain.enums import (
     BoundaryDirection,
     CurrentDirection,
     DirectionConstraint,
+    FlowDirection,
     NodeKind,
     ObservationType,
 )
 from flow_control.domain.graph import Boundary, Edge, EdgeID, Graph, Node, NodeID
 from flow_control.domain.history import HistoryDigest
-from flow_control.domain.observations import Observations
+from flow_control.domain.observations import ArcFlow, Observations
 from flow_control.domain.references import Reference
 from flow_control.rpc import codec
 from flow_control.rpc.generated.tolo.flow.v1 import flow_pb2 as pb
@@ -318,6 +323,70 @@ def test_optimize_over_grpc() -> None:
         assert response.request_id == "r1"
 
     asyncio.run(run())
+
+
+def _rejection(request: pb.OptimizeRequest) -> tuple[grpc.StatusCode, str | None]:
+    async def run() -> tuple[grpc.StatusCode, str | None]:
+        async with _serve(server.ServerSettings()) as (optimize, _):
+            with pytest.raises(grpc.aio.AioRpcError) as error:
+                _ = await optimize(request)
+        return error.value.code(), error.value.details()
+
+    return asyncio.run(run())
+
+
+def test_rejection_names_the_observation_edge_missing_from_the_graph(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    now = datetime.now(UTC)
+    observations = Observations(
+        observed_at=now, arc_flows=(ArcFlow(EdgeID("e1"), FlowDirection.A_TO_B, 1.0),)
+    )
+    request = codec.encode_request(
+        replace(_request(), observations=observations), event_id="event-1"
+    )
+    request.observations.arc_flows[0].edge_id = "e9"
+
+    with caplog.at_level(logging.WARNING, logger="flow_control.rpc"):
+        status, details = _rejection(request)
+
+    assert status == grpc.StatusCode.INVALID_ARGUMENT
+    assert details == "invalid optimization request: unknown observation edge: e9"
+    logged = [cast(dict[str, object], json.loads(record.getMessage())) for record in caplog.records]
+    assert [
+        (entry["request_id"], entry["event_id"], entry["cause"])
+        for entry in logged
+        if entry.get("event") == "rpc_rejected"
+    ] == [("r1", "event-1", "unknown observation edge: e9")]
+
+
+def test_rejection_names_the_event_node_missing_from_the_graph() -> None:
+    event = Event(kind=EventKind.DISABLE, target_id="node:n1", occurred_at=datetime.now(UTC))
+    request = codec.encode_request(replace(_request(), events=(event,)), event_id="event-1")
+    request.events[0].target_id = "node:n9"
+
+    status, details = _rejection(request)
+
+    assert status == grpc.StatusCode.INVALID_ARGUMENT
+    assert details == "invalid optimization request: unknown event node: node:n9"
+
+
+def test_rejection_detail_is_capped_for_a_huge_id() -> None:
+    now = datetime.now(UTC)
+    observations = Observations(
+        observed_at=now, arc_flows=(ArcFlow(EdgeID("e1"), FlowDirection.A_TO_B, 1.0),)
+    )
+    request = codec.encode_request(
+        replace(_request(), observations=observations), event_id="event-1"
+    )
+    request.observations.arc_flows[0].edge_id = "x" * 100_000
+
+    status, details = _rejection(request)
+
+    assert status == grpc.StatusCode.INVALID_ARGUMENT
+    assert details is not None
+    assert details.startswith("invalid optimization request: unknown observation edge: xxx")
+    assert len(details) <= len("invalid optimization request: ") + server.MAX_REJECTION_CAUSE_CHARS
 
 
 def test_optimize_over_grpc_applies_configured_graph_size_limit() -> None:

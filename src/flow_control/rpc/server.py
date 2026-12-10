@@ -24,6 +24,7 @@ LOGGER = logging.getLogger("flow_control.rpc")
 SERVICE_NAME = "tolo.flow.v1.FlowControlService"
 DEFAULT_MAX_REQUEST_BYTES = 8 * 1024 * 1024
 DEFAULT_MAX_EXECUTION_SEC = 720.0
+MAX_REJECTION_CAUSE_CHARS = 256
 T = TypeVar("T")
 
 
@@ -120,8 +121,23 @@ class FlowControlService:
         except asyncio.CancelledError:
             _log_finished("canceled", started)
             raise
-        except _DecodeFailureError:
-            await context.abort(grpc.StatusCode.INVALID_ARGUMENT, "invalid optimization request")
+        except _DecodeFailureError as exc:
+            cause = str(exc)[:MAX_REJECTION_CAUSE_CHARS]
+            LOGGER.warning(
+                json.dumps(
+                    {
+                        "event": "rpc_rejected",
+                        "request_id": request.request_id,
+                        "event_id": request.event_id,
+                        "cause": cause,
+                        "elapsed_ms": _elapsed(started),
+                    },
+                    separators=(",", ":"),
+                )
+            )
+            await context.abort(
+                grpc.StatusCode.INVALID_ARGUMENT, f"invalid optimization request: {cause}"
+            )
         except Exception:
             LOGGER.exception("optimization worker failed")
             await context.abort(grpc.StatusCode.INTERNAL, "optimization failed")
@@ -152,7 +168,7 @@ class FlowControlService:
         try:
             domain_request = decode_request(request)
         except ValueError as exc:
-            raise _DecodeFailureError from exc
+            raise _DecodeFailureError(str(exc)) from exc
         return handle_request(
             domain_request, deadline=deadline, graph_size_limit=self._graph_size_limit
         )

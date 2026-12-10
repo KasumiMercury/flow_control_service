@@ -1892,43 +1892,45 @@ def _validate_request(value: Request) -> None:
     edge_set = set(edge_ids)
     for flow in value.observations.arc_flows:
         if flow.edge_id.value not in edge_set:
-            raise ValueError("unknown observation edge")
+            raise ValueError(f"unknown observation edge: {flow.edge_id.value}")
     for stagnation in value.observations.arc_stagnations:
         if stagnation.edge_id.value not in edge_set:
-            raise ValueError("unknown stagnation edge")
+            raise ValueError(f"unknown stagnation edge: {stagnation.edge_id.value}")
     for scalar in value.observations.arc_scalar_flows:
         if scalar.edge_id.value not in edge_set:
-            raise ValueError("unknown scalar flow edge")
+            raise ValueError(f"unknown scalar flow edge: {scalar.edge_id.value}")
     for occupancy in value.observations.node_occupancies:
         if occupancy.node_id.value not in node_set:
-            raise ValueError("unknown occupancy node")
+            raise ValueError(f"unknown occupancy node: {occupancy.node_id.value}")
     for turning in value.observations.node_turning:
-        if turning.node_id.value not in node_set or turning.from_edge_id.value not in edge_set:
-            raise ValueError("unknown turning reference")
+        if turning.node_id.value not in node_set:
+            raise ValueError(f"unknown turning node: {turning.node_id.value}")
+        if turning.from_edge_id.value not in edge_set:
+            raise ValueError(f"unknown turning source edge: {turning.from_edge_id.value}")
         if turning.to_edge_id is not None and turning.to_edge_id.value not in edge_set:
-            raise ValueError("unknown turning destination")
+            raise ValueError(f"unknown turning destination: {turning.to_edge_id.value}")
     for stat in value.history_digest.arc_stats:
         if stat.edge_id.value not in edge_set:
-            raise ValueError("unknown history edge")
+            raise ValueError(f"unknown history edge: {stat.edge_id.value}")
     for series in value.history_digest.window_series:
         if series.edge_id.value not in edge_set:
-            raise ValueError("unknown history window edge")
+            raise ValueError(f"unknown history window edge: {series.edge_id.value}")
         for samples in (series.flow_samples, series.stagnation_samples):
             if tuple(samples) != tuple(sorted(samples, key=lambda sample: sample[0])):
-                raise ValueError("history samples are not ordered")
+                raise ValueError(f"history samples are not ordered: {series.edge_id.value}")
         if series.directional_flow_samples is not None:
             for _, samples in series.directional_flow_samples:
                 if tuple(samples) != tuple(sorted(samples, key=lambda sample: sample[0])):
-                    raise ValueError("directional samples are not ordered")
+                    raise ValueError(f"directional samples are not ordered: {series.edge_id.value}")
     for item in value.detection_state.warmup_states:
         if not item.target_key.startswith(("edge:", "node:")) or not item.target_key[5:]:
-            raise ValueError("invalid warmup target")
+            raise ValueError(f"invalid warmup target: {item.target_key}")
     for edge in value.config.throughput_target_edges:
         if edge.value not in edge_set:
-            raise ValueError("unknown throughput edge")
+            raise ValueError(f"unknown throughput edge: {edge.value}")
     for edge, _ in value.config.throughput_max_per_edge:
         if edge.value not in edge_set:
-            raise ValueError("unknown throughput limit edge")
+            raise ValueError(f"unknown throughput limit edge: {edge.value}")
     for event in value.events:
         if not event.target_id:
             raise ValueError("empty event target")
@@ -1939,15 +1941,15 @@ def _validate_request(value: Request) -> None:
             and event.target_id[5:] not in edge_set
             and event.kind != EventKind.ADD_EDGE
         ):
-            raise ValueError("unknown event edge")
+            raise ValueError(f"unknown event edge: {event.target_id}")
         if (
             event.target_id.startswith("node:")
             and event.target_id[5:] not in node_set
             and event.kind != EventKind.ADD_NODE
         ):
-            raise ValueError("unknown event node")
+            raise ValueError(f"unknown event node: {event.target_id}")
         if not event.target_id.startswith(("edge:", "node:")):
-            raise ValueError("invalid event target")
+            raise ValueError(f"invalid event target: {event.target_id}")
 
 
 def _decode_request_message(wire: pb.OptimizeRequest) -> Request:
