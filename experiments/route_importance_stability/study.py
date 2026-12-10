@@ -121,9 +121,16 @@ def _magnitude(ri: dict[str, float] | None) -> dict[str, float] | None:
 def _flips(a: dict[str, float] | None, b: dict[str, float] | None) -> int | None:
     if a is None or b is None:
         return None
-    da = {k.rsplit(":", 1)[0]: k for k, v in a.items() if v > 0.0}
-    db = {k.rsplit(":", 1)[0]: k for k, v in b.items() if v > 0.0}
+    da, db = _dominant(a), _dominant(b)
     return sum(1 for e in da.keys() & db.keys() if da[e] != db[e])
+
+
+def _dominant(ri: dict[str, float]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for key, value in sorted(ri.items(), key=lambda item: item[1]):
+        if value > 0.0:
+            out[key.rsplit(":", 1)[0]] = key
+    return out
 
 
 def _proposal(result) -> tuple:
