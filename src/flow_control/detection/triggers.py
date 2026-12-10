@@ -17,9 +17,11 @@ from ..domain.element_state import (
 from ..domain.observations import Observations
 from .config import ResolvedConfig
 from .diagnostics import (
+    EvidenceSource,
     HighStagnationEvidence,
     PartialCombinedTrigger,
     PunctureEvidence,
+    QueuedEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
     SkippedJudgements,
@@ -181,16 +183,15 @@ def detect_metric_triggers(
                 )
             )
             triggered_edges.append(edge.edge_id)
-            if basis.p90 is not None:
-                evidences.append(
-                    HighStagnationEvidence(
-                        edge_id=edge.edge_id,
-                        occurred_at=server_time,
-                        stagnation=basis.current,
-                        percentile_threshold=basis.p90,
-                        duration_min=config.high_stagnation_duration_min,
-                    )
+            evidences.append(
+                HighStagnationEvidence(
+                    edge_id=edge.edge_id,
+                    occurred_at=server_time,
+                    stagnation=basis.current,
+                    percentile_threshold=basis.p90,
+                    duration_min=config.high_stagnation_duration_min,
                 )
+            )
             evidences.append(
                 SurgeEvidence(
                     edge_id=edge.edge_id,
@@ -429,6 +430,7 @@ def evaluate_cooldown(
     # watched_edges: 現時点で停滞警戒（パーセンタイル超過または相対増分超過）を満たすエッジ集合（鮮度ガード用）
     danger_triggers = tuple(t for t in fired_triggers if t.kind == QueuedTriggerKind.DANGER)
     normal_triggers = tuple(t for t in fired_triggers if t.kind != QueuedTriggerKind.DANGER)
+    queued = _queued_evidences(previous_state.trigger_queue)
 
     cooldown_until = previous_state.cooldown_until
     if cooldown_until is not None and server_time < cooldown_until:
@@ -441,6 +443,7 @@ def evaluate_cooldown(
                 config,
                 previous_state.trigger_queue,
                 fired_triggers,
+                evidences=queued,
             )
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
@@ -460,6 +463,7 @@ def evaluate_cooldown(
                             distinct_origin_count=len(diverse_edges),
                             diversity_threshold=config.queue_diversity_threshold,
                         ),
+                        *queued,
                     ),
                 )
                 # abort: キュー追加は副作用でない（消化はしない）・cooldown 据え置き
@@ -467,7 +471,7 @@ def evaluate_cooldown(
                 return replace(decision, abort_state=abort)
             queued_state = replace(previous_state, trigger_queue=merged_queue)
             return CooldownDecision(
-                VerdictHint.QUEUED, (), (), queued_state, abort_state=queued_state
+                VerdictHint.QUEUED, (), (), queued_state, queued, abort_state=queued_state
             )
         # クールタイム中，トリガーなし
         return CooldownDecision(
@@ -475,6 +479,7 @@ def evaluate_cooldown(
             (),
             (),
             previous_state,
+            queued,
             abort_state=previous_state,
         )
 
@@ -487,6 +492,7 @@ def evaluate_cooldown(
             config,
             previous_state.trigger_queue,
             fired_triggers,
+            evidences=queued,
         )
         return replace(decision, abort_state=previous_state)
 
@@ -499,6 +505,7 @@ def evaluate_cooldown(
                 server_time,
                 config,
                 previous_state.trigger_queue,
+                evidences=queued,
             )
             return replace(decision, abort_state=previous_state)
         # 鮮度切れ → キューを破棄し QUEUE_EXPIRED を記録して未検出
@@ -535,6 +542,18 @@ def _fire(
     new_state = replace(previous_state, cooldown_until=cooldown_until, trigger_queue=())
     return CooldownDecision(
         VerdictHint.TRIGGERED, triggered_edges, triggered_nodes, new_state, evidences
+    )
+
+
+def _queued_evidences(queue: tuple[QueuedTrigger, ...]) -> tuple[QueuedEvidence, ...]:
+    return tuple(
+        QueuedEvidence(
+            source=EvidenceSource(entry.kind.value),
+            occurred_at=entry.last_fired_at,
+            edge_id=entry.origin_edge_id,
+            node_id=entry.origin_node_id,
+        )
+        for entry in queue
     )
 
 

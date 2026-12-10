@@ -280,8 +280,7 @@ def test_routes_last_fired_a_cooldown_duration_before_the_cooldown_count_toward_
     assert queued.verdict == VerdictHint.QUEUED
     assert fired.verdict == VerdictHint.TRIGGERED
     assert fired.triggered_edges == tuple(EdgeID(e) for e in ("e1", "e2", "e3", "e4", "e5"))
-    (evidence,) = fired.evidences
-    assert isinstance(evidence, QueueDiversityEvidence)
+    (evidence,) = (e for e in fired.evidences if isinstance(e, QueueDiversityEvidence))
     assert evidence.distinct_origin_count == 4
 
 

@@ -812,7 +812,9 @@ def test_p90_missing_uses_delta_only(
     )
 
     assert result.triggered_edges == (edge_id,)
-    assert [e for e in result.evidences if isinstance(e, HighStagnationEvidence)] == []
+    (stagnation,) = (e for e in result.evidences if isinstance(e, HighStagnationEvidence))
+    assert stagnation.edge_id == edge_id
+    assert stagnation.percentile_threshold is None
 
 
 # ---------------------------------------------------------------------------

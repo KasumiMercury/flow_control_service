@@ -12,6 +12,7 @@ from ..detection.diagnostics import (
     DangerEvidence,
     HighStagnationEvidence,
     PunctureEvidence,
+    QueuedEvidence,
     QueueDiversityEvidence,
     QueueExpiredEvidence,
     SurgeEvidence,
@@ -119,11 +120,7 @@ def handle_request(
     diagnostics = Diagnostics(
         mode=mode,
         warnings=_detection_warnings(detection),
-        trigger_evidences=tuple(
-            evidence
-            for item in detection.evidences
-            if (evidence := _trigger_evidence(item)) is not None
-        ),
+        trigger_evidences=tuple(_trigger_evidence(item) for item in detection.evidences),
         element_states=_element_state_records(element_states, detection),
     )
 
@@ -363,9 +360,7 @@ def _detection_warnings(det: DetectionResult) -> tuple[Warning, ...]:
     )
 
 
-def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
-    if isinstance(item, QueueExpiredEvidence):
-        return None
+def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence:
     source = TriggerEvidenceSource(item.source.value)
     match item:
         case SurgeEvidence():
@@ -406,6 +401,15 @@ def _trigger_evidence(item: DetectionEvidence) -> TriggerEvidence | None:
                 item.occurred_at,
                 metric_value=float(item.distinct_origin_count),
                 threshold_value=float(item.diversity_threshold),
+            )
+        case QueueExpiredEvidence():
+            return TriggerEvidence(source, item.occurred_at, metric_value=float(item.dropped_count))
+        case QueuedEvidence():
+            return TriggerEvidence(
+                source,
+                item.occurred_at,
+                edge_id=None if item.edge_id is None else item.edge_id.value,
+                node_id=None if item.node_id is None else item.node_id.value,
             )
 
 

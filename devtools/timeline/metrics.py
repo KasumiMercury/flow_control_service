@@ -17,6 +17,8 @@ def explains_itself(record: dict[str, Any]) -> bool:
         return bool(record["evidences"])
     if verdict == "SKIPPED_NO_TRIGGER":
         return True
+    if verdict == "SKIPPED_COOLDOWN" and record["queue"] == 0:
+        return True
     if verdict in GATE_VERDICTS:
         return bool(record["evidences"] or record["warnings"])
     return False
