@@ -21,10 +21,7 @@ from flow_control.optimization.model import ArcSolution, PhaseResult
 
 
 def _importance_of(opt_result, edge_value):
-    for ri in opt_result.route_importance:
-        if ri.edge_id.value == edge_value:
-            return ri
-    raise AssertionError(f"no importance for {edge_value}")
+    return [ri for ri in opt_result.route_importance if ri.edge_id.value == edge_value]
 
 
 def test_worked_example_reproduces_golden_values(
@@ -57,11 +54,17 @@ def test_worked_example_reproduces_golden_values(
 
     # 重要度（迂回候補加重あり・既定）: 起点 e12 の再誘導対象量 12 が
     # 迂回路 e13→e23 へ加算され、迂回路を構成するエッジが誘導対象として現れる
-    assert _importance_of(opt, "e12").importance == pytest.approx(0.5, abs=1e-3)
-    assert _importance_of(opt, "e23").importance == pytest.approx(1.0, abs=1e-3)
-    assert _importance_of(opt, "e13").importance == pytest.approx(0.5, abs=1e-3)
-    assert _importance_of(opt, "e12").direction == ImportanceDirection.A_TO_B
-    assert _importance_of(opt, "e13").direction == ImportanceDirection.A_TO_B
+    (e12,) = _importance_of(opt, "e12")
+    (e13,) = _importance_of(opt, "e13")
+    e23 = {ri.direction: ri.importance for ri in _importance_of(opt, "e23")}
+    assert e12.importance == pytest.approx(0.5, abs=1e-3)
+    assert e13.importance == pytest.approx(0.5, abs=1e-3)
+    assert e23 == {
+        ImportanceDirection.A_TO_B: pytest.approx(0.5, abs=1e-3),
+        ImportanceDirection.B_TO_A: pytest.approx(0.5, abs=1e-3),
+    }
+    assert e12.direction == ImportanceDirection.A_TO_B
+    assert e13.direction == ImportanceDirection.A_TO_B
 
     # 採用迂回パス: 加重割当を受けた e13→e23 が起点 e12 の迂回としてパス出力される
     assert len(opt.detour_paths) == 1
@@ -105,10 +108,11 @@ def test_worked_example_importance_without_detour_emphasis(
     )
     opt = result.optimization_result
 
-    assert _importance_of(opt, "e12").importance == pytest.approx(1.0, abs=1e-3)
-    assert _importance_of(opt, "e23").importance == pytest.approx(1.0, abs=1e-3)
-    assert _importance_of(opt, "e13").importance == pytest.approx(0.0, abs=1e-6)
-    assert _importance_of(opt, "e13").direction == ImportanceDirection.NONE
+    (e12,) = _importance_of(opt, "e12")
+    (e23,) = _importance_of(opt, "e23")
+    assert e12.importance == pytest.approx(1.0, abs=1e-3)
+    assert e23.importance == pytest.approx(1.0, abs=1e-3)
+    assert _importance_of(opt, "e13") == []
 
 
 def test_strict_phases_share_remaining_deadline(

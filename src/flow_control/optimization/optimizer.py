@@ -750,7 +750,9 @@ def _compute_restrictions(
         edge.edge_id: tuple(arc.key for arc in arc_model.arcs_of_edge.get(edge.edge_id, ()))
         for edge in arc_model.active_edges
     }
-    importance_map = {ri.edge_id: ri.importance for ri in importance}
+    importance_map: dict[EdgeID, float] = {}
+    for ri in importance:
+        importance_map[ri.edge_id] = importance_map.get(ri.edge_id, 0.0) + ri.importance
     triggered_set = frozenset(triggered_edges)
 
     proposals: list[RestrictionProposal] = []

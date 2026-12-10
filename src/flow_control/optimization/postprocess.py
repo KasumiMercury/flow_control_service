@@ -25,48 +25,35 @@ def compute_route_importance(
     epsilon_0: float,
     detour_emphasis: Mapping[str, float] | None = None,
 ) -> tuple[RouteImportance, ...]:
-    """各エッジの重要度 w = f_e / (max f_e' + ε0) を算出する
+    """向きごとの重要度 w_a = f_a / (max f_e' + ε0) を算出する
 
-    向きはエッジ上で支配的なフロー方向を示す（両方向ゼロなら NONE）
+    フローが正の向きだけを出力するので、1 エッジにつき 0〜2 件になる。
+    分母はエッジ総フローの最大値なので、エッジの 2 件の和は w_e = f_e / (max f_e' + ε0) に等しい
     ``detour_emphasis``（アーク key → 加算フロー）が与えられた場合は
-    迂回候補加重を合成した値で正規化・支配方向判定を行う
+    迂回候補加重を合成した値で正規化する
     """
     emphasis: Mapping[str, float] = detour_emphasis or {}
-
-    edge_flow: dict[str, float] = {}
-    for edge in arc_model.active_edges:
-        arc_ab, arc_ba = arc_model.arcs_of_edge[edge.edge_id]
-        edge_flow[edge.edge_id.value] = (
-            solution.flow.get(arc_ab.key, 0.0)
-            + solution.flow.get(arc_ba.key, 0.0)
-            + emphasis.get(arc_ab.key, 0.0)
-            + emphasis.get(arc_ba.key, 0.0)
-        )
-    max_flow = max(edge_flow.values(), default=0.0)
+    arc_flow = {
+        arc.key: solution.flow.get(arc.key, 0.0) + emphasis.get(arc.key, 0.0)
+        for edge in arc_model.active_edges
+        for arc in arc_model.arcs_of_edge[edge.edge_id]
+    }
+    max_flow = max(
+        (
+            sum(arc_flow[arc.key] for arc in arc_model.arcs_of_edge[edge.edge_id])
+            for edge in arc_model.active_edges
+        ),
+        default=0.0,
+    )
     denom = max_flow + epsilon_0
 
-    result: list[RouteImportance] = []
-    for edge in arc_model.active_edges:
-        arc_ab, arc_ba = arc_model.arcs_of_edge[edge.edge_id]
-        flow_ab = solution.flow.get(arc_ab.key, 0.0) + emphasis.get(arc_ab.key, 0.0)
-        flow_ba = solution.flow.get(arc_ba.key, 0.0) + emphasis.get(arc_ba.key, 0.0)
-        importance = edge_flow[edge.edge_id.value] / denom
-
-        if flow_ab == 0.0 and flow_ba == 0.0:
-            direction = ImportanceDirection.NONE
-        elif flow_ba > flow_ab:
-            direction = ImportanceDirection.B_TO_A
-        else:
-            direction = ImportanceDirection.A_TO_B
-
-        result.append(
-            RouteImportance(
-                edge_id=edge.edge_id,
-                direction=direction,
-                importance=importance,
-            )
-        )
-    return tuple(result)
+    labels = (ImportanceDirection.A_TO_B, ImportanceDirection.B_TO_A)
+    return tuple(
+        RouteImportance(edge_id=edge.edge_id, direction=label, importance=arc_flow[arc.key] / denom)
+        for edge in arc_model.active_edges
+        for arc, label in zip(arc_model.arcs_of_edge[edge.edge_id], labels, strict=True)
+        if arc_flow[arc.key] > 0.0
+    )
 
 
 _NO_TRIGGERED_EDGES: frozenset[EdgeID] = frozenset()
