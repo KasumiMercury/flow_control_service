@@ -1,6 +1,6 @@
 """FeedbackExtractor Step.
 
-外部 I/O を持たず、各 Step の結果だけをサービス境界の FeedbackValues に写像する。
+外部 I/O を持たず、各 Step の結果と、品質指標に使うリクエストの入力をサービス境界の FeedbackValues に写像する。
 """
 
 from __future__ import annotations
@@ -8,8 +8,10 @@ from __future__ import annotations
 from collections import Counter
 
 from ..detour_routing import DetourResult
-from ..domain.enums import Mode
+from ..domain.enums import FlowDirection, Mode
+from ..domain.graph import Graph
 from ..domain.history import HistoryDigest
+from ..domain.observations import ConfidenceFlag, Observations
 from ..forecasting import ForecastResult
 from ..optimization import DirectionChangeType, OptimizeResult
 from ..optimization.results import OptimizationResult
@@ -34,6 +36,8 @@ def extract_feedback(
     detour_result: DetourResult,
     optimize_result: OptimizeResult,
     previous_result: OptimizationResult | None,
+    graph: Graph,
+    observations: Observations,
     history_digest: HistoryDigest,
     config: ResolvedConfig,
     mode: Mode,
@@ -85,7 +89,7 @@ def extract_feedback(
         ),
         quality_metrics=QualityMetrics(
             vector_coverage_ratio=_coverage_ratio(forecast_result),
-            low_confidence_arc_ratio=0.0,
+            low_confidence_arc_ratio=_low_confidence_arc_ratio(graph, observations),
             history_completeness=history_digest.completeness,
         ),
         detour_metrics=DetourMetrics(
@@ -111,3 +115,22 @@ def _coverage_ratio(result: ForecastResult) -> float:
         return 0.0
     covered = sum(1 for item in result.node_confidence if item.confidence > 0.0)
     return covered / len(result.node_confidence)
+
+
+def _low_confidence_arc_ratio(graph: Graph, observations: Observations) -> float:
+    edges = {edge.edge_id for edge in graph.enabled_edges()}
+    if not edges:
+        return 0.0
+    low = {ConfidenceFlag.HOLD, ConfidenceFlag.INVALID}
+    arcs = {
+        (item.edge_id, item.direction)
+        for item in observations.arc_flows
+        if item.edge_id in edges and item.confidence_flag in low
+    }
+    arcs |= {
+        (item.edge_id, direction)
+        for item in observations.arc_scalar_flows
+        if item.edge_id in edges and item.confidence_flag in low
+        for direction in FlowDirection
+    }
+    return len(arcs) / (2 * len(edges))

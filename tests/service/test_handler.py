@@ -18,7 +18,7 @@ from flow_control.domain.enums import (
 )
 from flow_control.domain.graph import Boundary, Edge, EdgeID, Graph, Node, NodeID
 from flow_control.domain.history import HistoryDigest
-from flow_control.domain.observations import ArcFlow, Observations
+from flow_control.domain.observations import ArcFlow, ArcScalarFlow, ConfidenceFlag, Observations
 from flow_control.domain.references import Reference
 from flow_control.forecasting import forecast as forecasting_forecast
 from flow_control.optimization import SolverStatus
@@ -35,6 +35,7 @@ from flow_control.service import (
     StepStatus,
     TenantContext,
     Verdict,
+    WarningCode,
     handle_request,
 )
 
@@ -192,6 +193,67 @@ def test_handle_request_runs_all_steps_for_manual_danger_trigger() -> None:
         "OPTIMIZATION",
         "FEEDBACK",
     ]
+
+
+_OK, _HOLD, _INVALID = ConfidenceFlag.OK, ConfidenceFlag.HOLD, ConfidenceFlag.INVALID
+
+
+@pytest.mark.parametrize(
+    ("flags", "scalar", "ratio"),
+    [
+        ((), None, 0.0),
+        ((_OK, _OK), None, 0.0),
+        ((_OK, _INVALID), None, 0.5),
+        ((_HOLD, _OK), None, 0.5),
+        ((_HOLD, _INVALID), None, 1.0),
+        ((_INVALID, _INVALID, _INVALID), None, 1.0),
+        ((), _INVALID, 1.0),
+    ],
+)
+def test_handle_request_reports_the_share_of_held_or_invalid_arcs(flags, scalar, ratio) -> None:
+    request = _danger_request()
+    directions = (FlowDirection.A_TO_B, FlowDirection.B_TO_A, FlowDirection.A_TO_B)
+    observations = replace(
+        request.observations,
+        arc_flows=tuple(
+            ArcFlow(EdgeID("e"), direction, 1.0, flag)
+            for direction, flag in zip(directions, flags, strict=False)
+        ),
+        arc_scalar_flows=() if scalar is None else (ArcScalarFlow(EdgeID("e"), 1.0, scalar),),
+    )
+
+    response = handle_request(replace(request, observations=observations))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert response.feedback_values.quality_metrics.low_confidence_arc_ratio == ratio
+    assert WarningCode.LOW_COVERAGE not in {item.code for item in response.diagnostics.warnings}
+
+
+def test_handle_request_leaves_disabled_routes_out_of_the_low_confidence_ratio() -> None:
+    request = _danger_request()
+    disabled = Edge(
+        EdgeID("off"),
+        NodeID("a"),
+        NodeID("b"),
+        DirectionConstraint.BIDIRECTIONAL_PRIOR,
+        CurrentDirection.BIDIRECTIONAL,
+        False,
+        ObservationType.VECTOR,
+    )
+    graph = replace(request.graph, edges=(*request.graph.edges, disabled))
+    observations = replace(
+        request.observations,
+        arc_flows=(
+            ArcFlow(EdgeID("e"), FlowDirection.A_TO_B, 1.0, _INVALID),
+            ArcFlow(EdgeID("off"), FlowDirection.A_TO_B, 1.0, _INVALID),
+            ArcFlow(EdgeID("off"), FlowDirection.B_TO_A, 1.0, _INVALID),
+        ),
+    )
+
+    response = handle_request(replace(request, graph=graph, observations=observations))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert response.feedback_values.quality_metrics.low_confidence_arc_ratio == 0.5
 
 
 def _oneway_danger_request(mode: OptimizationMode) -> Request:
