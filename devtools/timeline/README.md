@@ -135,6 +135,7 @@ explained は次のとおり判定する。
 | `school-steady-noise` | P2、P3 | school で、北階段で 6 階へ上がり南階段で戻る流れ（MER-414） |
 | `school-spread-<cadence>` | refire | school で、20 分から北の階段を上る流れが、45 分から南の階段を下る流れが 15 分で 4 倍になり、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
 | `school-relay-<cadence>` | P1、P2 | school で、20 分から北の階段を上る流れが、22 分から南の階段を下る流れが毎分 6% の割合で増え続け、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。2 組のルートが M + δ 分より短い間をおいて発火し、どちらも条件が続く。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `school-simultaneous-spread-<cadence>` | refire | school で、20 分から北の階段を 1 階から 2 階へ上る流れが加わって 10 分で毎分 4 人から 40 人に増え、`e_north_stairs_f1_2` に 5 人が立ち止まる。どちらも 31 分で止む。55 分から南の階段を下る流れが 15 分で 4 倍になり、`e_south_stairs_f1_2` に 5 人が立ち止まる。85 分から、北の階段の 1 階から 2 階と、2 階から 5 階に同じ流れが加わり、`e_north_stairs_f1_2` と `e_north_stairs_f3_4` に 5 人が立ち止まる。最初の発火の起点の `e_north_stairs_f1_2` は南の即時の発火で始まり直したクールタイムの途中でまた混み、最後の発火から 60 分以上たってからキューにそろう。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
 | `venue-fill-drain[-clean]` | P3 | `venue-steady-noise` に、30 分から 10 分間 in→hallA を 6 人/分足して hallA に 60 人ためる。60 分から 10 分間 hallA→out を 6 人/分足して同じ 60 人をはけさせる |
 | `ring-transfer[-clean]` | P3 | Closed モードの `closed-ring`。n0 と n3 の間を 10 人/分ずつ行き来する流れに、30 分から 10 分間 n0→n3 を 6 人/分、60 分から 10 分間 n3→n0 を 6 人/分足し、60 人を移す |
 
