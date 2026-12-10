@@ -1,3 +1,4 @@
+from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from ..domain.enums import Mode
@@ -35,6 +36,7 @@ def forecast(
     triggered_edges: tuple[EdgeID, ...],
     config: ResolvedConfig,
     mode: Mode | None = None,
+    short_history_edges: Collection[EdgeID] = (),
 ) -> ForecastResult:
     # triggered_edges は DetourRouting / Optimization 向けの引き回し
     # Forecasting では未使用
@@ -73,7 +75,9 @@ def forecast(
     )
 
     # フロー感度 η_e（エッジ単位）
-    sensitivity = resolve_arc_flow_sensitivity(graph, history_digest, references, config)
+    sensitivity = resolve_arc_flow_sensitivity(
+        graph, history_digest, references, config, short_history_edges
+    )
 
     return ForecastResult(
         od_matrix=od_result.od_matrix,

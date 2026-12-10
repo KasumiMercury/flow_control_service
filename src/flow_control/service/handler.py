@@ -19,10 +19,18 @@ from ..detection.diagnostics import (
 )
 from ..detection.diagnostics import TriggerEvidence as DetectionEvidence
 from ..detection.state import DetectionState, QueuedTrigger, QueuedTriggerKind
+from ..detection.triggers import EventKind
 from ..detour_routing import route_detour
 from ..detour_routing.config import ResolvedConfig as DetourConfig
-from ..domain.element_state import ElementStates, Judgement, assess_elements
+from ..domain.element_state import (
+    SHORT_HISTORY_HOURS,
+    ElementStates,
+    HistoryTier,
+    Judgement,
+    assess_elements,
+)
 from ..domain.enums import Mode
+from ..domain.history import HistoryDigest
 from ..forecasting import FallbackReport, forecast
 from ..forecasting.config import ResolvedConfig as ForecastConfig
 from ..optimization import optimize
@@ -52,6 +60,7 @@ from .verdict import Verdict
 BUFFER_SEC = 60.0
 RPC_MARGIN_SEC = 5.0
 MIN_OPT_BUDGET = 30.0
+SHORT_HISTORY_WARMUP_MIN = 15.0
 
 
 @dataclass(frozen=True)
@@ -96,6 +105,7 @@ def handle_request(
             ),
         )
 
+    req = replace(req, history_digest=_without_sensor_set_changed_stats(req))
     mode = Mode.OPEN if req.graph.boundary_nodes() else Mode.CLOSED
     steps = [_step(StepKind.VALIDATION, started), _step(StepKind.MODE_DECISION, started)]
     detection_started = time.monotonic()
@@ -113,7 +123,7 @@ def handle_request(
         element_states,
         req.detection_state,
         req.events,
-        _detection_config(req.config),
+        _warmup_shortened(_detection_config(req.config), req.event_context.available_history_hours),
         req.server_time,
     )
     steps.append(_step(StepKind.DETECTION, detection_started))
@@ -161,6 +171,7 @@ def handle_request(
         detection.triggered_edges,
         _forecast_config(req.config),
         mode,
+        frozenset(e for e, state in element_states.items() if state.history is HistoryTier.SHORT),
     )
     steps.append(_step(StepKind.FORECASTING, forecast_started))
     diagnostics = replace(
@@ -537,6 +548,21 @@ def _validation_errors(req: Request) -> tuple[str, ...]:
     ):
         errors.append("config range")
     return tuple(errors)
+
+
+def _without_sensor_set_changed_stats(req: Request) -> HistoryDigest:
+    changed = {e.target_id for e in req.events if e.kind is EventKind.SENSOR_SET_CHANGED}
+    digest = req.history_digest
+    return replace(
+        digest,
+        arc_stats=tuple(s for s in digest.arc_stats if f"edge:{s.edge_id.value}" not in changed),
+    )
+
+
+def _warmup_shortened(cfg: DetectionConfig, available_history_hours: float) -> DetectionConfig:
+    if available_history_hours >= SHORT_HISTORY_HOURS:
+        return cfg
+    return replace(cfg, warmup_duration_min=min(cfg.warmup_duration_min, SHORT_HISTORY_WARMUP_MIN))
 
 
 def _detection_config(cfg: ServiceConfig) -> DetectionConfig:
