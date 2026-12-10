@@ -305,12 +305,63 @@ def test_routes_of_the_fire_before_the_current_cooldown_still_do_not_count(base_
     assert result.verdict == VerdictHint.QUEUED
 
 
-def test_routes_whose_cooldown_overlaps_the_current_one_do_not_count(base_time: datetime):
+def test_routes_requeued_within_a_cooldown_duration_of_their_last_fire_do_not_count(
+    base_time: datetime,
+):
+    first_fire = base_time - timedelta(minutes=62)
+    second_fire = base_time - timedelta(minutes=58)
+    requeued = first_fire + timedelta(minutes=5.5)
+    state = DetectionState(
+        cooldown_until=second_fire + timedelta(minutes=60),
+        trigger_queue=(_queued("e1", requeued), _queued("e2", requeued)),
+        arc_retrigger_counts=(
+            RetriggerEntry(edge_id=EdgeID("e1"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e3"), last_fired_at=second_fire),
+        ),
+    )
+
+    result = evaluate_cooldown(
+        state, (_surge("e1", base_time),), base_time, _config(diversity_threshold=1)
+    )
+
+    assert result.verdict == VerdictHint.QUEUED
+
+
+def test_routes_whose_condition_persists_stay_queued_through_a_restarted_cooldown(
+    base_time: datetime,
+):
+    first_fire = base_time
+    second_fire = base_time + timedelta(minutes=4)
+    state = DetectionState(
+        cooldown_until=second_fire + timedelta(minutes=60),
+        arc_retrigger_counts=(
+            RetriggerEntry(edge_id=EdgeID("e1"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=first_fire),
+            RetriggerEntry(edge_id=EdgeID("e3"), last_fired_at=second_fire),
+        ),
+    )
+    config = _config(diversity_threshold=1)
+
+    now = first_fire + timedelta(minutes=5.5)
+    while now < second_fire + timedelta(minutes=60):
+        triggers = (_surge("e1", now), _surge("e2", now))
+        result = evaluate_cooldown(state, triggers, now, config)
+        assert result.verdict == VerdictHint.QUEUED
+        state = result.new_state
+        now += timedelta(minutes=5.5)
+
+    assert now > first_fire + timedelta(minutes=60)
+
+
+def test_routes_requeued_a_cooldown_duration_after_their_last_fire_count(
+    base_time: datetime,
+):
     first_fire = base_time - timedelta(minutes=62)
     second_fire = base_time - timedelta(minutes=58)
     state = DetectionState(
         cooldown_until=second_fire + timedelta(minutes=60),
-        trigger_queue=(_queued("e1", base_time),),
+        trigger_queue=(_queued("e1", base_time - timedelta(minutes=1)),),
         arc_retrigger_counts=(
             RetriggerEntry(edge_id=EdgeID("e1"), last_fired_at=first_fire),
             RetriggerEntry(edge_id=EdgeID("e2"), last_fired_at=first_fire),
@@ -322,7 +373,10 @@ def test_routes_whose_cooldown_overlaps_the_current_one_do_not_count(base_time: 
         state, (_surge("e2", base_time),), base_time, _config(diversity_threshold=1)
     )
 
-    assert result.verdict == VerdictHint.QUEUED
+    assert result.verdict == VerdictHint.TRIGGERED
+    assert result.triggered_edges == (EdgeID("e1"), EdgeID("e2"))
+    (evidence,) = (e for e in result.evidences if isinstance(e, QueueDiversityEvidence))
+    assert evidence.distinct_origin_count == 2
 
 
 def test_danger_fires_during_cooldown_and_integrates_queue(base_time: datetime):
