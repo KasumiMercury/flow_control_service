@@ -1,0 +1,22 @@
+| scenario | arm | probe_ri_l1 | probe_mag_l1 | probe_flips | oracle_ri_l1 | oracle_mag_l1 | oracle_flips | probe_vs_oracle | fire_ri_l1 | fire_mag_l1 | fire_flips | fire_oracle_ri_l1 | fire_vs_oracle | fire_directions | proposal_changes | nudge_l1_mean | nudge_jumps |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| school-steady-noise | base | 0.46 | 0.44 | 1.38 | 1.06 | 0.41 | 1.80 | 8.53 | - | - | - | - | - | - | - | 1.08 | 0.41 |
+| school-steady-noise | quadratic | 0.46 | 0.44 | 1.38 | 2.38 | 0.30 | 3.67 | 6.67 | - | - | - | - | - | - | - | 2.72 | 0.50 |
+| school-steady-noise | tiebreak | 0.46 | 0.44 | 1.38 | 0.27 | 0.27 | 0.00 | 8.83 | - | - | - | - | - | - | - | 0.60 | 0.38 |
+| school-steady-noise | clean | 0.00 | 0.00 | 0.00 | 0.14 | 0.14 | 0.00 | 8.63 | - | - | - | - | - | - | - | 1.14 | 0.39 |
+| school-steady-noise | no_emphasis | 4.59 | 2.69 | 1.89 | 0.82 | 0.17 | 1.82 | 6.87 | - | - | - | - | - | - | - | 1.10 | 0.46 |
+| venue-growth-with-diversity | base | - | - | - | - | - | - | - | 0.71 | 0.66 | 0.06 | 0.71 | 0.09 | 0.00 | 0.64 | 0.00 | 0.00 |
+| venue-growth-with-diversity | quadratic | - | - | - | - | - | - | - | 0.26 | 0.21 | 0.06 | 0.27 | 0.09 | 0.00 | 0.64 | 0.00 | 0.00 |
+| venue-growth-with-diversity | tiebreak | - | - | - | - | - | - | - | 0.26 | 0.20 | 0.06 | 0.26 | 0.08 | 0.00 | 0.64 | 0.00 | 0.00 |
+| venue-growth-with-diversity | clean | - | - | - | - | - | - | - | 0.18 | 0.18 | 0.00 | 0.18 | 0.01 | 0.00 | 0.64 | 0.00 | 0.00 |
+| venue-growth-with-diversity | no_emphasis | - | - | - | - | - | - | - | 0.67 | 0.67 | 0.00 | 0.67 | 0.06 | 0.00 | 0.64 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | base | - | - | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.43 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | quadratic | - | - | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.43 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | tiebreak | - | - | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.43 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | clean | - | - | - | - | - | - | - | 1.82 | 1.82 | 0.00 | 1.76 | 0.03 | 0.00 | 0.40 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | no_emphasis | - | - | - | - | - | - | - | 1.26 | 1.26 | 0.00 | 1.57 | 0.23 | 0.00 | 0.43 | 0.00 | 0.00 |
+| venue-persist-plateau | base | - | - | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | quadratic | - | - | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | tiebreak | - | - | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | clean | - | - | - | - | - | - | - | 0.28 | 0.28 | 0.00 | 0.22 | 0.03 | 0.00 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | no_emphasis | - | - | - | - | - | - | - | 0.15 | 0.15 | 0.00 | 0.41 | 0.25 | 0.00 | 0.00 | 0.00 | 0.00 |

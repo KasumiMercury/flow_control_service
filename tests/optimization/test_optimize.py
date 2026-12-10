@@ -668,6 +668,45 @@ def test_congestion_increment_spreads_across_equal_cost_parallel_routes():
     assert len(used(concentrated)) < 4
 
 
+@pytest.mark.parametrize(("through", "local"), [(60.0, 10.0), (120.0, 40.0), (200.0, 40.0)])
+def test_route_importance_does_not_depend_on_the_order_of_the_od_entries(through, local):
+    from datetime import datetime
+
+    from devtools import graph_builder
+    from flow_control.domain import HistoryDigest, NodeID, Observations
+    from flow_control.forecasting import ForecastResult, ODDemand
+
+    graph = graph_builder.get_preset("venue").graph
+    od = (
+        ODDemand(NodeID("in"), NodeID("out"), through),
+        ODDemand(NodeID("in"), NodeID("hallA"), local),
+        ODDemand(NodeID("hallB"), NodeID("out"), local / 2),
+    )
+
+    def importance(od_matrix):
+        result = optimize(
+            graph,
+            Observations(observed_at=datetime(2026, 6, 18, tzinfo=UTC)),
+            ForecastResult(od_matrix=od_matrix),
+            DetourResult(),
+            HistoryDigest(),
+            previous_result=None,
+            config=ResolvedConfig(),
+            seed=1,
+            time_limit=30.0,
+        )
+        return {
+            (ri.edge_id.value, ri.direction): ri.importance
+            for ri in result.optimization_result.route_importance
+        }
+
+    forward = importance(od)
+    backward = importance(od[::-1])
+    assert forward.keys() == backward.keys()
+    for key, value in forward.items():
+        assert backward[key] == pytest.approx(value, abs=1e-4), key
+
+
 def test_lightweight_solves_when_demand_exceeds_stagnation_on_every_edge(
     worked_example_graph, worked_example_detour, observed_at
 ):

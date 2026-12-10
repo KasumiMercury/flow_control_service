@@ -1,0 +1,26 @@
+| scenario | arm | probe_ri_l1 | probe_mag_l1 | probe_flips | oracle_ri_l1 | probe_vs_oracle | fire_ri_l1 | fire_mag_l1 | fire_flips | fire_oracle_ri_l1 | fire_vs_oracle | fire_directions | nudge_l1_mean | nudge_jumps |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| venue-steady-noise | base | 0.43 | 0.43 | 0.00 | 0.49 | 0.24 | - | - | - | - | - | - | 0.00 | 0.00 |
+| venue-steady-noise | quadratic | 0.43 | 0.43 | 0.00 | 0.49 | 0.24 | - | - | - | - | - | - | 0.00 | 0.00 |
+| venue-steady-noise | tiebreak | 0.43 | 0.43 | 0.00 | 0.49 | 0.24 | - | - | - | - | - | - | 0.00 | 0.00 |
+| venue-steady-noise | no_spread | 0.43 | 0.43 | 0.00 | 0.49 | 0.24 | - | - | - | - | - | - | 0.00 | 0.00 |
+| school-steady-noise | base | 0.46 | 0.44 | 1.38 | 1.06 | 8.53 | - | - | - | - | - | - | 1.08 | 0.41 |
+| school-steady-noise | quadratic | 0.46 | 0.44 | 1.38 | 2.38 | 6.67 | - | - | - | - | - | - | 2.72 | 0.50 |
+| school-steady-noise | tiebreak | 0.46 | 0.44 | 1.38 | 0.27 | 8.83 | - | - | - | - | - | - | 0.60 | 0.38 |
+| school-steady-noise | no_spread | 0.46 | 0.44 | 1.38 | 0.52 | 6.32 | - | - | - | - | - | - | 0.60 | 0.38 |
+| venue-growth-with-diversity | base | - | - | - | - | - | 0.71 | 0.66 | 0.06 | 0.71 | 0.09 | 0.00 | 0.00 | 0.00 |
+| venue-growth-with-diversity | quadratic | - | - | - | - | - | 0.26 | 0.21 | 0.06 | 0.27 | 0.09 | 0.00 | 0.00 | 0.00 |
+| venue-growth-with-diversity | tiebreak | - | - | - | - | - | 0.26 | 0.20 | 0.06 | 0.26 | 0.08 | 0.00 | 0.00 | 0.00 |
+| venue-growth-with-diversity | no_spread | - | - | - | - | - | 0.29 | 0.23 | 0.06 | 0.24 | 0.06 | 0.00 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | base | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | quadratic | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | tiebreak | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.82 | 0.25 | 0.00 | 0.00 | 0.00 |
+| venue-worsen-with-diversity | no_spread | - | - | - | - | - | 2.58 | 1.75 | 0.83 | 2.86 | 0.25 | 0.00 | 0.00 | 0.00 |
+| venue-persist-k1-per-report | base | - | - | - | - | - | - | - | - | - | 0.35 | 0.00 | 0.00 | 0.00 |
+| venue-persist-k1-per-report | quadratic | - | - | - | - | - | - | - | - | - | 0.35 | 0.00 | 0.00 | 0.00 |
+| venue-persist-k1-per-report | tiebreak | - | - | - | - | - | - | - | - | - | 0.35 | 0.00 | 0.00 | 0.00 |
+| venue-persist-k1-per-report | no_spread | - | - | - | - | - | - | - | - | - | 0.35 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | base | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | quadratic | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | tiebreak | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 |
+| venue-persist-plateau | no_spread | - | - | - | - | - | 0.92 | 0.76 | 0.50 | 1.13 | 0.29 | 0.00 | 0.00 | 0.00 |

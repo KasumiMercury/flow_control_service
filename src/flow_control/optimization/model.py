@@ -43,6 +43,8 @@ _SLACK_PENALTY = 1e6
 # 混雑逓増コストの分割数（アーク総フローを等幅で何段に分けるか）
 _COST_SEGMENTS = 3
 
+_TIE_BREAK_STEP = 1e-6
+
 # 既定値用の空集合（パラメータ既定式での関数呼び出しを避ける）
 _NO_EDGES: frozenset[EdgeID] = frozenset()
 
@@ -524,7 +526,10 @@ def build_assignment_lp(
     # 上げる（凸な区分線形コスト）。等コストの並列ルートがあるとき 1 本へ集中
     # させるより分けた方が総コストが下がるため、配分が並列路へ分散する。
     # 重みはすべて正のままなので構造的非循環は保たれる。
-    objective = f.sum()
+    tie_break = xr.DataArray(
+        1.0 + _TIE_BREAK_STEP * np.arange(1, len(enabled) + 1), coords=[arc_idx]
+    )
+    objective = (tie_break * f).sum()
     if congestion_increment > 0.0 and _COST_SEGMENTS > 1:
         total_demand = sum(k.demand for k in commodities)
         if total_demand > 0.0:

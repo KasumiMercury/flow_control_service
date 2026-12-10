@@ -1,0 +1,8270 @@
+[
+ {
+  "scenario": "school-steady-noise",
+  "arm": "base",
+  "seed": 0,
+  "fires": 0,
+  "probe_ri_l1": 0.5347800438133734,
+  "oracle_ri_l1": 0.9738628687367127,
+  "probe_vs_oracle": 8.547802872475229,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5160284231688943,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.35857625670299303,
+  "oracle_flips": 1.6271186440677967,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.1975566493270884,
+  "nudge_jumps": 0.39166666666666666,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "base",
+  "seed": 1,
+  "fires": 0,
+  "probe_ri_l1": 0.29031902578471014,
+  "oracle_ri_l1": 1.2389042598970508,
+  "probe_vs_oracle": 8.558668997651685,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.2670274506394282,
+  "probe_flips": 1.3559322033898304,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.4662785840238845,
+  "oracle_flips": 2.135593220338983,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.028937269688442,
+  "nudge_jumps": 0.4083333333333333,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "base",
+  "seed": 2,
+  "fires": 0,
+  "probe_ri_l1": 0.5574664360478052,
+  "oracle_ri_l1": 0.974069862718062,
+  "probe_vs_oracle": 8.492482898745642,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5414369809495752,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.40115157609892665,
+  "oracle_flips": 1.6440677966101696,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.0190610798262807,
+  "nudge_jumps": 0.4166666666666667,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "quadratic",
+  "seed": 0,
+  "fires": 0,
+  "probe_ri_l1": 0.5347800526539235,
+  "oracle_ri_l1": 2.3479968596359844,
+  "probe_vs_oracle": 6.624556416294636,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5160284320094444,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.2666409794664936,
+  "oracle_flips": 3.1186440677966103,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 2.873913698984218,
+  "nudge_jumps": 0.49166666666666664,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "quadratic",
+  "seed": 1,
+  "fires": 0,
+  "probe_ri_l1": 0.29031902578471014,
+  "oracle_ri_l1": 2.7624532496458367,
+  "probe_vs_oracle": 6.794405428292557,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.2670274506394282,
+  "probe_flips": 1.3559322033898304,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.3442852902140736,
+  "oracle_flips": 4.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 2.7946390498891094,
+  "nudge_jumps": 0.5,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "quadratic",
+  "seed": 2,
+  "fires": 0,
+  "probe_ri_l1": 0.5574664452035551,
+  "oracle_ri_l1": 2.0422320131720224,
+  "probe_vs_oracle": 6.596874591595511,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5414369901053251,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.2930795145279566,
+  "oracle_flips": 3.8983050847457625,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 2.500761651179101,
+  "nudge_jumps": 0.5,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "tiebreak",
+  "seed": 0,
+  "fires": 0,
+  "probe_ri_l1": 0.5347800438133734,
+  "oracle_ri_l1": 0.24845916173921434,
+  "probe_vs_oracle": 8.84928373671254,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5160284231688943,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.24845916173921434,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 0.604582210800055,
+  "nudge_jumps": 0.35,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "tiebreak",
+  "seed": 1,
+  "fires": 0,
+  "probe_ri_l1": 0.29031902578471014,
+  "oracle_ri_l1": 0.2842835059899848,
+  "probe_vs_oracle": 8.819455460566436,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.2670274506394282,
+  "probe_flips": 1.3559322033898304,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.2842835059899848,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 0.6293843824980871,
+  "nudge_jumps": 0.4,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "tiebreak",
+  "seed": 2,
+  "fires": 0,
+  "probe_ri_l1": 0.5574664360478052,
+  "oracle_ri_l1": 0.27966100995762727,
+  "probe_vs_oracle": 8.806322247951737,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 0.5414369809495752,
+  "probe_flips": 1.3898305084745763,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.27966100995762727,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 0.5594269618064983,
+  "nudge_jumps": 0.39166666666666666,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "clean",
+  "seed": 0,
+  "fires": 0,
+  "probe_ri_l1": 4.132230957409888e-08,
+  "oracle_ri_l1": 0.13636363295454562,
+  "probe_vs_oracle": 8.625757255774806,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 4.132230957409888e-08,
+  "probe_flips": 0.0,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.13636363295454562,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.1935434486223842,
+  "nudge_jumps": 0.38333333333333336,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "clean",
+  "seed": 1,
+  "fires": 0,
+  "probe_ri_l1": 4.132230957409888e-08,
+  "oracle_ri_l1": 0.13636363295454562,
+  "probe_vs_oracle": 8.625757255774806,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 4.132230957409888e-08,
+  "probe_flips": 0.0,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.13636363295454562,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.1290704319327745,
+  "nudge_jumps": 0.4166666666666667,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "clean",
+  "seed": 2,
+  "fires": 0,
+  "probe_ri_l1": 4.132230957409888e-08,
+  "oracle_ri_l1": 0.13636363295454562,
+  "probe_vs_oracle": 8.625757255774806,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 4.132230957409888e-08,
+  "probe_flips": 0.0,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.13636363295454562,
+  "oracle_flips": 0.0,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.1054498384586051,
+  "nudge_jumps": 0.375,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "no_emphasis",
+  "seed": 0,
+  "fires": 0,
+  "probe_ri_l1": 4.761452277319214,
+  "oracle_ri_l1": 0.7507621690025726,
+  "probe_vs_oracle": 6.804985723847463,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 2.723753627953058,
+  "probe_flips": 1.847457627118644,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.13000108532272575,
+  "oracle_flips": 1.694915254237288,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.217227184502193,
+  "nudge_jumps": 0.4666666666666667,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "no_emphasis",
+  "seed": 1,
+  "fires": 0,
+  "probe_ri_l1": 4.389496305708896,
+  "oracle_ri_l1": 0.9935998993758037,
+  "probe_vs_oracle": 6.826626482335848,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 2.3847096997067023,
+  "probe_flips": 1.9491525423728813,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.23484171159971004,
+  "oracle_flips": 2.135593220338983,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.0445721764798148,
+  "nudge_jumps": 0.4583333333333333,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "school-steady-noise",
+  "arm": "no_emphasis",
+  "seed": 2,
+  "fires": 0,
+  "probe_ri_l1": 4.620222582585797,
+  "oracle_ri_l1": 0.7106708396082496,
+  "probe_vs_oracle": 6.983149838586588,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": null,
+  "probe_mag_l1": 2.954736668608964,
+  "probe_flips": 1.88135593220339,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": 0.14607304584735775,
+  "oracle_flips": 1.6440677966101696,
+  "proposal_changes": null,
+  "proposals": [],
+  "fire_directions": null,
+  "nudge_l1_mean": 1.0436930074235011,
+  "nudge_jumps": 0.4666666666666667,
+  "paths": {
+   "LIGHTWEIGHT": 120
+  },
+  "fire_times": []
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "base",
+  "seed": 0,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.6857292728240876,
+  "fire_oracle_ri_l1": 0.6526307199775264,
+  "fire_vs_oracle": 0.0718021447836293,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.6375928190021503,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00012690961801782507,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   42.5,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "base",
+  "seed": 1,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.9147251413774468,
+  "fire_oracle_ri_l1": 0.8305675132050041,
+  "fire_vs_oracle": 0.08844080163545148,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.8374674221921382,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00013825662330775755,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   40.0,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "base",
+  "seed": 2,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.5365621300104237,
+  "fire_oracle_ri_l1": 0.6533756666206472,
+  "fire_vs_oracle": 0.112439814457481,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.49489546353315106,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0001749548333689048,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   36.0,
+   60.0,
+   65.5,
+   71.0,
+   77.5,
+   83.0,
+   88.5,
+   94.0,
+   99.5,
+   105.0,
+   110.5,
+   116.0,
+   121.5,
+   127.0,
+   132.5,
+   138.0,
+   143.5
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "quadratic",
+  "seed": 0,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.19752033539751102,
+  "fire_oracle_ri_l1": 0.16300002597660343,
+  "fire_vs_oracle": 0.0733346192346979,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.15261877527053194,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00012631703938750035,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   42.5,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "quadratic",
+  "seed": 1,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.3773384586787746,
+  "fire_oracle_ri_l1": 0.29975218475725585,
+  "fire_vs_oracle": 0.08844080163545148,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.30008073949346603,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00013825662330776354,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   40.0,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "quadratic",
+  "seed": 2,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.2136848550561206,
+  "fire_oracle_ri_l1": 0.33914122356154625,
+  "fire_vs_oracle": 0.09539444332488362,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.16538940073019082,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00016556638185314903,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   36.0,
+   60.0,
+   65.5,
+   71.0,
+   77.5,
+   83.0,
+   88.5,
+   94.0,
+   99.5,
+   105.0,
+   110.5,
+   116.0,
+   121.5,
+   127.0,
+   132.5,
+   138.0,
+   143.5
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "tiebreak",
+  "seed": 0,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.1981870008534694,
+  "fire_oracle_ri_l1": 0.16298590310708846,
+  "fire_vs_oracle": 0.07140778809822333,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.15005054703153206,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0001263124700663447,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   42.5,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "tiebreak",
+  "seed": 1,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.3643442010843378,
+  "fire_oracle_ri_l1": 0.29087160460935296,
+  "fire_vs_oracle": 0.08845260066992311,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.28708648189902924,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00013825116125974407,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   40.0,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "tiebreak",
+  "seed": 2,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.21368485505612056,
+  "fire_oracle_ri_l1": 0.32936318341347104,
+  "fire_vs_oracle": 0.08291672502152923,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.15876061288153379,
+  "fire_flips": 0.0625,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0001655663818531561,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   36.0,
+   60.0,
+   65.5,
+   71.0,
+   77.5,
+   83.0,
+   88.5,
+   94.0,
+   99.5,
+   105.0,
+   110.5,
+   116.0,
+   121.5,
+   127.0,
+   132.5,
+   138.0,
+   143.5
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "clean",
+  "seed": 0,
+  "fires": 16,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.17794969424142146,
+  "fire_oracle_ri_l1": 0.17506022211848984,
+  "fire_vs_oracle": 0.005359991216516245,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.17794969424142146,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.6382978723404256,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00010375783003484542,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 18,
+   "RELAXED_HINTS": 30
+  },
+  "fire_times": [
+   42.0,
+   66.0,
+   71.5,
+   77.0,
+   82.5,
+   88.0,
+   93.5,
+   99.0,
+   104.5,
+   110.0,
+   115.5,
+   121.0,
+   126.5,
+   132.0,
+   137.5,
+   143.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "clean",
+  "seed": 1,
+  "fires": 16,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.17794969424142146,
+  "fire_oracle_ri_l1": 0.17506022211848984,
+  "fire_vs_oracle": 0.005359991216516245,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.17794969424142146,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.6382978723404256,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00013057483115747648,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 18,
+   "RELAXED_HINTS": 30
+  },
+  "fire_times": [
+   42.0,
+   66.0,
+   71.5,
+   77.0,
+   82.5,
+   88.0,
+   93.5,
+   99.0,
+   104.5,
+   110.0,
+   115.5,
+   121.0,
+   126.5,
+   132.0,
+   137.5,
+   143.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "clean",
+  "seed": 2,
+  "fires": 16,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.17794969424142146,
+  "fire_oracle_ri_l1": 0.17506022211848984,
+  "fire_vs_oracle": 0.005359991216516245,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.17794969424142146,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.6382978723404256,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00016174613584681868,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 18,
+   "RELAXED_HINTS": 30
+  },
+  "fire_times": [
+   42.0,
+   66.0,
+   71.5,
+   77.0,
+   82.5,
+   88.0,
+   93.5,
+   99.0,
+   104.5,
+   110.0,
+   115.5,
+   121.0,
+   126.5,
+   132.0,
+   137.5,
+   143.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 0,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.6755147879885807,
+  "fire_oracle_ri_l1": 0.6498840884581537,
+  "fire_vs_oracle": 0.05136273260101795,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.6755147879885807,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 9.007695043924111e-05,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   42.5,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 1,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.7988385633089212,
+  "fire_oracle_ri_l1": 0.779845015951854,
+  "fire_vs_oracle": 0.02713350011345323,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.7988385633089212,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00010745335849253944,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   40.0,
+   59.5,
+   65.0,
+   70.5,
+   76.0,
+   81.5,
+   87.0,
+   92.5,
+   98.0,
+   103.5,
+   109.0,
+   114.5,
+   120.0,
+   125.5,
+   131.0,
+   136.5,
+   142.0
+  ]
+ },
+ {
+  "scenario": "venue-growth-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 2,
+  "fires": 17,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.5254653069841573,
+  "fire_oracle_ri_l1": 0.5714020097562346,
+  "fire_vs_oracle": 0.10761801252996994,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.5254653069841573,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.64,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 8.424738292876394e-05,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 19,
+   "RELAXED_HINTS": 32
+  },
+  "fire_times": [
+   36.0,
+   60.0,
+   65.5,
+   71.0,
+   77.5,
+   83.0,
+   88.5,
+   94.0,
+   99.5,
+   105.0,
+   110.5,
+   116.0,
+   121.5,
+   127.0,
+   132.5,
+   138.0,
+   143.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "base",
+  "seed": 0,
+  "fires": 3,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.08042429603821,
+  "fire_oracle_ri_l1": 2.1499855239927563,
+  "fire_vs_oracle": 0.17055169663510805,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.4744371762760242,
+  "fire_flips": 0.5,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.5,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0005072318451648662,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 5,
+   "RELAXED_HINTS": 4
+  },
+  "fire_times": [
+   34.0,
+   66.5,
+   126.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "base",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.8637358511735775,
+  "fire_oracle_ri_l1": 3.0446450834876977,
+  "fire_vs_oracle": 0.24311159035729393,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 2.060116446657819,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0011544854811174222,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "base",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.7828997338682777,
+  "fire_oracle_ri_l1": 3.2629156296647683,
+  "fire_vs_oracle": 0.33145544617004,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.7009733307309665,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.001209164983717217,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "quadratic",
+  "seed": 0,
+  "fires": 3,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.08042429603821,
+  "fire_oracle_ri_l1": 2.1499855239927563,
+  "fire_vs_oracle": 0.17055169663510805,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.4744371762760242,
+  "fire_flips": 0.5,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.5,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0005072318451648662,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 5,
+   "RELAXED_HINTS": 4
+  },
+  "fire_times": [
+   34.0,
+   66.5,
+   126.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "quadratic",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.8637358511735775,
+  "fire_oracle_ri_l1": 3.0446450834876977,
+  "fire_vs_oracle": 0.24311159035729393,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 2.060116446657819,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0011544854811174222,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "quadratic",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.7828997338682777,
+  "fire_oracle_ri_l1": 3.2629156296647683,
+  "fire_vs_oracle": 0.33145544617004,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.7009733307309665,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.001209164983717217,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "tiebreak",
+  "seed": 0,
+  "fires": 3,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.0803508189225264,
+  "fire_oracle_ri_l1": 2.1499013314645548,
+  "fire_vs_oracle": 0.17053740941841758,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.4742902220446565,
+  "fire_flips": 0.5,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.5,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0005071900706427099,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 5,
+   "RELAXED_HINTS": 4
+  },
+  "fire_times": [
+   34.0,
+   66.5,
+   126.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "tiebreak",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.8637358511735775,
+  "fire_oracle_ri_l1": 3.044464244982756,
+  "fire_vs_oracle": 0.24329242886223545,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 2.060116446657819,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0011544436239383817,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "tiebreak",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 2.7827384767029635,
+  "fire_oracle_ri_l1": 3.2627222474837763,
+  "fire_vs_oracle": 0.3314233211543621,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.7006508164003384,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0012090583196238762,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "clean",
+  "seed": 0,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.8162393193957433,
+  "fire_oracle_ri_l1": 1.755852846567711,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.8162393193957433,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0007131663486995937,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "clean",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.8162393193957433,
+  "fire_oracle_ri_l1": 1.755852846567711,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.8162393193957433,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0008164931649783193,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "clean",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.8162393193957433,
+  "fire_oracle_ri_l1": 1.755852846567711,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.8162393193957433,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0011026618474754368,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 0,
+  "fires": 3,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.7586737096573521,
+  "fire_oracle_ri_l1": 0.8215775314819508,
+  "fire_vs_oracle": 0.149128438484986,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.7586737096573521,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.5,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00044570646577201886,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 5,
+   "RELAXED_HINTS": 4
+  },
+  "fire_times": [
+   34.0,
+   66.5,
+   126.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.6591127464719828,
+  "fire_oracle_ri_l1": 1.9454382843528883,
+  "fire_vs_oracle": 0.2361860236080449,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.6591127464719828,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0007446545262901291,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-worsen-with-diversity",
+  "arm": "no_emphasis",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.352193631482786,
+  "fire_oracle_ri_l1": 1.9454382843528883,
+  "fire_vs_oracle": 0.296685746470004,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.352193631482786,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.4,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    [
+     "e_in_j1",
+     "e_j2_out"
+    ]
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0010937197951167053,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 4,
+   "RELAXED_HINTS": 2
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "base",
+  "seed": 0,
+  "fires": 1,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": 0.38451255495803294,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.001124279740788603,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 3
+  },
+  "fire_times": [
+   34.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "base",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.3858728844839208,
+  "fire_oracle_ri_l1": 0.527557785362043,
+  "fire_vs_oracle": 0.21086175336516372,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.3858728844839208,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0012432106871709404,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "base",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.4569278511011432,
+  "fire_oracle_ri_l1": 1.7243438810532665,
+  "fire_vs_oracle": 0.27744514821696115,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.1255050150841168,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0016338896493331336,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "quadratic",
+  "seed": 0,
+  "fires": 1,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": 0.38451255495803294,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.001124279740788603,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 3
+  },
+  "fire_times": [
+   34.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "quadratic",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.3858728844839208,
+  "fire_oracle_ri_l1": 0.527557785362043,
+  "fire_vs_oracle": 0.21086175336516372,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.3858728844839208,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0012432106871709404,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "quadratic",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.4569278511011432,
+  "fire_oracle_ri_l1": 1.7243438810532665,
+  "fire_vs_oracle": 0.27744514821696115,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.1255050150841168,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0016338896493331336,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "tiebreak",
+  "seed": 0,
+  "fires": 1,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": 0.38446969330796155,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.001124154417222134,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 3
+  },
+  "fire_times": [
+   34.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "tiebreak",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.3862687531821128,
+  "fire_oracle_ri_l1": 0.5279069698596839,
+  "fire_vs_oracle": 0.21100215392567528,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.3862687531821128,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0012430411875112037,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "tiebreak",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 1.4572559990120388,
+  "fire_oracle_ri_l1": 1.724806172193679,
+  "fire_vs_oracle": 0.27741271195108985,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 1.1255050150841168,
+  "fire_flips": 1.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0016335950831222687,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "clean",
+  "seed": 0,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.27809100686940347,
+  "fire_oracle_ri_l1": 0.217697724661976,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.27809100686940347,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.00081948621515112,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "clean",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.27809100686940347,
+  "fire_oracle_ri_l1": 0.217697724661976,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.27809100686940347,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0010772644446398018,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "clean",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.27809100686940347,
+  "fire_oracle_ri_l1": 0.217697724661976,
+  "fire_vs_oracle": 0.03019664110371374,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.27809100686940347,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0015433363150485699,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   33.0,
+   93.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "no_emphasis",
+  "seed": 0,
+  "fires": 1,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_vs_oracle": 0.3314822536518842,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": null,
+  "fire_flips": null,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0009692239626673274,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 3
+  },
+  "fire_times": [
+   34.0
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "no_emphasis",
+  "seed": 1,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.2155708593575671,
+  "fire_oracle_ri_l1": 0.4069767403686676,
+  "fire_vs_oracle": 0.1887666331175725,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.2155708593575671,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0007854969957945581,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ },
+ {
+  "scenario": "venue-persist-plateau",
+  "arm": "no_emphasis",
+  "seed": 2,
+  "fires": 2,
+  "probe_ri_l1": null,
+  "oracle_ri_l1": null,
+  "probe_vs_oracle": null,
+  "fire_ri_l1": 0.07864306562460317,
+  "fire_oracle_ri_l1": 0.4069767403686673,
+  "fire_vs_oracle": 0.24267544851692519,
+  "probe_mag_l1": null,
+  "probe_flips": null,
+  "fire_mag_l1": 0.07864306562460317,
+  "fire_flips": 0.0,
+  "oracle_mag_l1": null,
+  "oracle_flips": null,
+  "proposal_changes": 0.0,
+  "proposals": [
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ],
+   [
+    [],
+    [],
+    []
+   ]
+  ],
+  "fire_directions": 0.0,
+  "nudge_l1_mean": 0.0015184444607326218,
+  "nudge_jumps": 0.0,
+  "paths": {
+   "LIGHTWEIGHT": 6
+  },
+  "fire_times": [
+   31.5,
+   91.5
+  ]
+ }
+]
