@@ -232,6 +232,37 @@ def test_handle_request_reports_the_share_of_held_or_invalid_arcs(flags, scalar,
     assert WarningCode.LOW_COVERAGE not in {item.code for item in response.diagnostics.warnings}
 
 
+@pytest.mark.parametrize(
+    ("flags", "scalar", "ratio"),
+    [
+        ((), None, 0.0),
+        ((_OK, _OK), None, 1.0),
+        ((_OK, _HOLD), None, 0.5),
+        ((_OK, _OK, _INVALID), None, 0.5),
+        ((_INVALID, _INVALID), None, 0.0),
+        ((), _OK, 0.0),
+        ((_OK, _OK), _HOLD, 0.0),
+    ],
+)
+def test_handle_request_reports_the_share_of_ok_vector_arcs(flags, scalar, ratio) -> None:
+    request = _danger_request()
+    directions = (FlowDirection.A_TO_B, FlowDirection.B_TO_A, FlowDirection.A_TO_B)
+    observations = replace(
+        request.observations,
+        arc_flows=tuple(
+            ArcFlow(EdgeID("e"), direction, 1.0, flag)
+            for direction, flag in zip(directions, flags, strict=False)
+        ),
+        arc_scalar_flows=() if scalar is None else (ArcScalarFlow(EdgeID("e"), 1.0, scalar),),
+    )
+
+    response = handle_request(replace(request, observations=observations))
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert response.feedback_values is not None
+    assert response.feedback_values.quality_metrics.vector_coverage_ratio == ratio
+
+
 def test_handle_request_leaves_disabled_routes_out_of_the_low_confidence_ratio() -> None:
     request = _danger_request()
     disabled = Edge(
