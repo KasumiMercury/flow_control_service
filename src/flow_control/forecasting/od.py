@@ -116,9 +116,10 @@ def _od_marginals(
             # Closed の通常の生成源は占有が減った排出ノード。GOAL の
             # 再生成は、占有変化に関係なく許す。
             delta = occupancy_delta.get(demand.node_id)
-            draining = (
-                delta < 0.0 if delta is not None else node.kind == NodeKind.GOAL_TRANSIT_MIXED
-            )
+            if delta is not None:
+                draining = delta < 0.0
+            else:
+                draining = bool(occupancy_delta) and node.kind == NodeKind.GOAL_TRANSIT_MIXED
             if draining and demand.production > 0.0:
                 production[demand.node_id] = demand.production
             if node.kind == NodeKind.GOAL and demand.production > 0.0:

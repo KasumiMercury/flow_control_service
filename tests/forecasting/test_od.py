@@ -683,6 +683,25 @@ def test_closed_mode_drains_mixed_node_without_occupancy_but_not_transit_node() 
     assert all(od.origin != NodeID("m") for od in result.od_matrix)
 
 
+def test_closed_mode_without_any_occupancy_delta_keeps_line_difference_fallback() -> None:
+    graph = Graph(
+        nodes=(
+            _node("a", NodeKind.GOAL_TRANSIT_MIXED),
+            _node("m", NodeKind.TRANSIT_ONLY),
+            _node("b", NodeKind.GOAL_TRANSIT_MIXED),
+        ),
+        edges=(_edge("e1", "a", "m"), _edge("e2", "m", "b")),
+    )
+    observations = Observations(
+        observed_at=_OBSERVED_AT,
+        arc_flows=(_flow("e1", 6.0), _flow("e2", 7.0)),
+    )
+
+    result = _run(graph, observations, _config(), is_open_mode=False)
+
+    assert {od.origin.value for od in result.od_matrix} == {"a", "m"}
+
+
 def test_empty_when_no_observations() -> None:
     """観測が無ければ生成源・吸収先が空で OD も空（解像度は NODE_ONLY）"""
     graph = Graph(
