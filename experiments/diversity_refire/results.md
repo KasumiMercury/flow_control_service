@@ -199,6 +199,8 @@ school-relay と school-spread の `cooldown_duration_min` を 10 分にして�
 
 - 発火の時刻が違ったのは school-relay の k4-per-report の seed 4 だけだった。`late-requeue` は 55.5 分に多様性の条件で発火し、`overlapping-cooldown` は 57.75 分（47.75 分に始まったクールタイムの明け）に発火した。その後の発火は 10 分ごとで、どちらも 2.25 分ずれたままである。
 - 55.5 分の発火で数えた `e_entrance_hall_f1` は 45.25 分に発火し、55.25 分以降にキューに入った。最後の発火から M + δ 分（約 5.1 分）では組合せ発火が成り立たなかった。
+- クールタイムが 10 分のとき `late-requeue` の幅は `late-requeue-2m` と同じ 10 分になり、60 分のクールタイムで `late-requeue-2m` が条件の続くルートを数えたのと同じ seed の同じ 55.5 分に発火した。
+- `overlapping-cooldown` が数えないルートを `late-requeue` が数えて早く発火しても、`overlapping-cooldown` でもクールタイムの明けにキューをまとめて発火するので、早まる幅は、今のクールタイムが始まった時刻とそのルートの最後の発火の時刻の差を超えない。この seed では差は 2.5 分（47.75 − 45.25）で、早まったのは 2.25 分だった。
 - 食い違いが増えた 21 はこの seed のものである。k1 は 58.5 分から、k4-per-report は 55.5 分から 10 分ごとに発火したので、55.5 分以降の発火（k1 の 10 と k4-per-report の 11）がどれも組めなくなった。
 - k1 の seed 4 でも `late-requeue` は `e_entrance_hall_f1` を数えたが、しきい値を超えず、発火の時刻は変わらなかった。
 
