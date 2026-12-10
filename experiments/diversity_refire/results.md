@@ -10,7 +10,7 @@
 
 ## 結論
 
-- 多様性の条件では直近の `cooldown_duration_min` 分の間に発火（TRIGGERED）の起点になったルートを数えない（`recent-fire`）。2026-12-10 に、基準を今の時刻から今のクールタイムが始まった時刻に替えた（`overlapping-cooldown`。後の「クールタイムが即時の発火で始まり直す場面」）。キューに積んだだけでは発火の起点にならない。ルートが最後に発火の起点になった時刻は、検知状態の再発火カウントの `last_fired_at` を使う。設定、proto、検知状態の形は変えない。
+- 多様性の条件では直近の `cooldown_duration_min` 分の間に発火（TRIGGERED）の起点になったルートを数えない（`recent-fire`）。2026-12-10 に、基準を今の時刻から今のクールタイムが始まった時刻に替えた（`overlapping-cooldown`。後の「クールタイムが即時の発火で始まり直す場面」）。同じ日に、最後の発火から `cooldown_duration_min` 分以上たってキューにそろったルートを数える規則に替えた（`late-requeue`。後の「最後の発火から 60 分以上たってキューにそろったルートを数える規則」）。キューに積んだだけでは発火の起点にならない。ルートが最後に発火の起点になった時刻は、検知状態の再発火カウントの `last_fired_at` を使う。設定、proto、検知状態の形は変えない。
 - 増え続ける流れで 4 つのルートの条件が続く場面では、140 分の発火の回数が端末 1 台で 16.4 回から 2.4 回に、4 台がずらして報告ごとにサイクルを回すと 17.6 回から 2.4 回になった。端末 1 台との発火の時刻の食い違いは 184 から 16 になった。16 は多様性の条件を外した場合と同じ値である。
 - 失うのは、同じルートで混雑が悪化したときに多様性の条件で早く発火していた回である。悪化の場面で、端末 1 台では 10 回中 1 回、4 台では 3 回だった。その回では次の提案が悪化から約 14 分後から約 40 分後（クールタイムの明け）に遅れる。
 - 混雑が新しいルートに広がった場面（school、多様性しきい値 3）では、今の規則より 1 分ほど遅いが、クールタイムの途中で即時に発火する。多様性の条件を削除すると、同じ場面で約 33 分遅れる。
@@ -41,6 +41,9 @@
 | `removed` | なし（多様性の条件の削除） |
 | `overlapping-cooldown` | 最後の発火が今のクールタイムが始まった時刻より `cooldown_duration_min` 分以上前のルート（2026-12-10 に採った規則） |
 | `restamp` | `recent-fire` と同じ判定で、発火のたびに直近の `cooldown_duration_min` 分の間に発火したルートの `last_fired_at` を発火の時刻に更新する |
+| `late-requeue` | キューの事象の `first_fired_at` が、最後の発火から `cooldown_duration_min` 分以上後のルート（2026-12-10 に採った規則） |
+| `late-requeue-2m` | `late-requeue` の判定で、`cooldown_duration_min` の代わりに `high_stagnation_duration_min` の 2 倍を使う |
+| `quiet-break` | `overlapping-cooldown` の判定のまま、再発火カウントが沈静化でリセットされるときに `last_fired_at` を消す |
 
 ## 結果
 
@@ -147,13 +150,73 @@ develop（41892ba）とこのブランチで `devtools run-all` と `devtools ti
 - 食い違いの 26 はどちらの規則でも同じだった。ただし食い違いの数はずれの大きさによらず 1 つの発火を 1 と数える。85 分以降の発火が k1 と k4-per-report で約 30 分ずれた seed は、`overlapping-cooldown` では seed 1 と 5（k1 で 130.0 分と 130.5 分、k4-per-report で 98.1 分と 99.6 分）、`recent-fire` では seed 4 と 5（k1 で 131.0 分と 130.5 分、k4-per-report で 97.2 分と 96.1 分）だった。
 - 測る時間は 145 分までで、85 分以降の発火で始まったクールタイムが明ける前に終わる。P2 の 0 回はその後の発火を含まない。
 
+## 最後の発火から 60 分以上たってキューにそろったルートを数える規則
+
+調査日: 2026-12-10
+
+`overlapping-cooldown` の遅れをなくすために、設定を増やさない規則を 3 つ比べた（上の「比べた規則」の `late-requeue`、`late-requeue-2m`、`quiet-break`）。
+どれも、前の発火の起点のルートを、条件が続くだけなら数えず、条件がいったん成り立たなくなってからまた成り立ったなら数えることをねらう。
+
+条件が続くルートは、最後の発火から M + δ 分でまたキューに入る。
+`_merge_into_queue` は同じルートの事象の `first_fired_at` を変えないので、次の発火まで、そのルートの事象の `first_fired_at` は最後の発火から M + δ 分後のままである。
+`late-requeue` はこのルートを数えない。
+最後の発火から `cooldown_duration_min` 分の間に組合せ発火もパンクも成り立たなかったルートだけを、また成り立ってキューに入った時点から数える。
+数えるかどうかはキューに入った時点の `first_fired_at` と、発火でしか変わらない `last_fired_at` で決まるので、キューに入った後は次の発火まで変わらない。
+
+各 10 回である。食い違いの数は timeline の `summary.md` の値である。
+食い違いの大きさは `analyze.py` で数え、k4-per-report と k1 の各発火から相手の最も近い発火までの差のうち 1 分を超えるものの合計と最大（分）とする。
+
+| 場面 | `recent-fire` | `overlapping-cooldown` | `late-requeue` | `late-requeue-2m` | `quiet-break` |
+| --- | --- | --- | --- | --- | --- |
+| school-relay：条件が続くルートを数えて即時に発火した回（k1 / k4-per-report） | 6 / 9 | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 |
+| school-relay、k4-per-report：k1 との食い違いの数 | 49 | 33 | 33 | 37 | 33 |
+| school-relay、k4-per-report：食い違いの大きさの合計、最大 | 114.8、4.6 | 69.2、4.1 | 69.2、4.1 | 143.2、53.0 | 69.2、4.1 |
+| school-simultaneous-spread、k1：85 分から北の辺を含む発火まで（分、中央値 [範囲]） | 13.0 [10.5〜46.0] | 43.8 [12.5〜51.0] | 13.0 [10.5〜46.0] | 13.0 [10.5〜46.0] | 13.0 [10.5〜46.0] |
+| school-simultaneous-spread、k1：クールタイムの明けまで発火しなかった回 | 2 | 6 | 2 | 2 | 2 |
+| school-simultaneous-spread、k4-per-report：85 分から北の辺を含む発火まで | 12.3 [10.2〜14.4] | 14.9 [12.4〜46.0] | 12.3 [10.2〜14.4] | 12.3 [10.2〜14.4] | 12.3 [10.2〜14.4] |
+| school-simultaneous-spread、k4-per-report：クールタイムの明けまで発火しなかった回 | 0 | 4 | 0 | 0 | 0 |
+| school-simultaneous-spread、k4-per-report：k1 との食い違いの数、大きさの合計、最大 | 26、170.2、34.4 | 26、175.5、31.9 | 26、170.2、34.4 | 26、170.2、34.4 | 26、170.2、34.4 |
+
+- school-simultaneous-spread では、3 つの規則とも発火の時刻が `recent-fire` とすべて同じだった。`e_north_stairs_f1_2` は、どの回も最後の発火から 62.5 分以上たってキューに入るので、`late-requeue` はこれを数える。
+- school-relay では、`late-requeue` と `quiet-break` は発火の時刻が `overlapping-cooldown` とすべて同じだった。
+- `late-requeue-2m` は、school-relay の k4-per-report の seed 4 で、55.5 分に多様性の条件で発火した。`overlapping-cooldown` は 47.75 分の発火で始まったクールタイムが明けるまで発火せず、次の発火は 107.75 分である。55.5 分の発火には 45.25 分と 47.75 分の発火の起点の辺が入った。流れが増え続ける場面でも、最後の発火から 10 分を超えてキューに入る辺があった。
+- `late-requeue` は、timeline の残りの場面（growth、worsen、mild、しきい値 1 の growth と spread、school-spread、平常時と雑音の場面を含む）を流し、数えるルートが `overlapping-cooldown` と違ったサイクルは 1 つもなかった。発火の時刻は `overlapping-cooldown` と同じである。
+- `quiet-break` は測った場面では `late-requeue` と同じだったが、採らなかった。沈静化はサイクルの数で数えるので、4 台がずらして報告すると 1 台のときの約 4 分の 1 の時間で `last_fired_at` が消え、条件が同じでも端末の構成で数えるルートが変わる。また、`last_fired_at` を実際の発火と違う値にするので、ADR-0146 が F 案を採らなかったのと同じ理由で再発火カウントの意味が変わる。
+- `late-requeue` は、ルートが最後の発火から 60 分たたずにまたキューに入ると、そのクールタイムが明けるまで数えない。`overlapping-cooldown` と同じ振る舞いで、`recent-fire` は最後の発火から 60 分たてば数えるので、この場合だけ `recent-fire` より遅い。差は、今のクールタイムが始まった時刻とそのルートの最後の発火の時刻の差を超えない。測った場面にはこの場合がなかった。
+
+### クールタイム 10 分
+
+`late-requeue` が条件の続くルートを数えないのは、そのルートが最後の発火から M + δ 分でキューに入り、それが `cooldown_duration_min` 分より短いからである。
+`cooldown_duration_min` の下限 10 分では、その差は 4.5 分になる。
+school-relay と school-spread の `cooldown_duration_min` を 10 分にして（`--cooldown 10`）、`overlapping-cooldown` と `late-requeue` を比べた。
+
+| 場面 | `overlapping-cooldown` | `late-requeue` |
+| --- | --- | --- |
+| school-relay：1 回あたりの発火の回数（k1 / k4-per-report） | 12.9 / 13.5 | 12.9 / 13.6 |
+| school-relay、k4-per-report：k1 との食い違いの数 | 86 | 107 |
+| school-relay、k4-per-report：食い違いの大きさの合計、最大 | 268.1、10.4 | 335.1、10.4 |
+| school-spread、k4-per-report：k1 との食い違いの数 | 66 | 66 |
+
+- 発火の時刻が違ったのは school-relay の k4-per-report の seed 4 だけだった。`late-requeue` は 55.5 分に多様性の条件で発火し、`overlapping-cooldown` は 57.75 分（47.75 分に始まったクールタイムの明け）に発火した。その後の発火は 10 分ごとで、どちらも 2.25 分ずれたままである。
+- 55.5 分の発火で数えた `e_entrance_hall_f1` は 45.25 分に発火し、55.25 分以降にキューに入った。最後の発火から M + δ 分（約 5.1 分）では組合せ発火が成り立たなかった。
+- 食い違いが増えた 21 はこの seed のものである。k1 は 58.5 分から、k4-per-report は 55.5 分から 10 分ごとに発火したので、55.5 分以降の発火（k1 の 10 と k4-per-report の 11）がどれも組めなくなった。
+- k1 の seed 4 でも `late-requeue` は `e_entrance_hall_f1` を数えたが、しきい値を超えず、発火の時刻は変わらなかった。
+
 ## 再実行
 
 ```sh
 uv run python experiments/diversity_refire/compare.py <rule> --prefix <scenario> [--prefix ...]
 ```
 
-`<rule>` は上の 6 つの名前である。
+`<rule>` は上の 9 つの名前である。
 `compare.py` は Detection の `_diverse_queue_edges` を差し替えて timeline の場面を回し、`_devout/diversity_refire/<rule>/` に各回の記録と `summary.md` を書く。`restamp` は再発火カウントの更新も差し替える。
 2026-12-10 の表は `--out _devout/diversity_refire_chain` で流した。
+「最後の発火から 60 分以上たってキューにそろったルートを数える規則」の表は `--out _devout/rehold` で流し、クールタイム 10 分の表は `--cooldown 10 --out _devout/rehold-t10` で流した。
+`late-requeue` は、数えるルートが `overlapping-cooldown` と違ったサイクルを `counted-beyond-current.log` に書く。
 記録があれば読み直す。
+
+食い違いの大きさは次で数える。
+
+```sh
+uv run python experiments/diversity_refire/analyze.py --out _devout/rehold --rule <rule> --scenario <scenario> [--cooldown 10]
+```
