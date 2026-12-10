@@ -298,6 +298,8 @@ def test_importance_is_output_per_direction_with_flow(diamond_graph):
         (_E_MAIN, ImportanceDirection.B_TO_A): pytest.approx(0.4, abs=1e-6),
         (_E_UP, ImportanceDirection.B_TO_A): pytest.approx(0.5, abs=1e-6),
     }
+    edge_sum = sum(value for (edge, _), value in by_key.items() if edge == _E_MAIN)
+    assert edge_sum == pytest.approx(1.0, abs=1e-6)
 
 
 def test_importance_keeps_both_directions_when_the_larger_one_swaps(diamond_graph):
