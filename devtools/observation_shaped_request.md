@@ -50,7 +50,7 @@ Detection の通常トリガーは、停滞警戒が `high_stagnation_duration_m
 
 1. ルートごとの停滞量を `ArcStagnation` で送る。Observation の `RouteScore.StagnationScore` は今は常に 0 で、送ってもいない。
 2. ルートごとに、直近のサイクルの値を `ArcWindowSeries` で送る。`flow_samples` には両方向のライン通過の合計を、`stagnation_samples` には停滞量を入れる。シナリオでは直近 30 サイクル分を入れた。急増の評価窓が 30 分だからである。
-3. `surge_rate_threshold_percent_per_min` を下げる。50 では発火しない。
+3. `surge_rate_threshold_percent_per_min` を 10 以下にする。50 では発火しない。Observation は ADR-0133 の既定の 5 を送るので、この点は満たしている。
 4. 流量が 0 の方向の `ArcFlow` を送らない。
 
 3 の閾値は次のように決めた。
