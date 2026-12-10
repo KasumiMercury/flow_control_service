@@ -4,6 +4,7 @@ import json
 import statistics
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -11,16 +12,22 @@ sys.path.insert(0, str(HERE.parent / "od_stability"))
 
 import _harness as h  # noqa: E402
 import drain  # noqa: E402
+from swap import drop_anchor  # noqa: E402
 
 
-def _job(job: tuple[str, int]) -> dict:
-    return drain._job((*job, "base"))
+def _job(job: tuple[str, int, bool]) -> dict:
+    name, seed, no_n3 = job
+    with ExitStack() as stack:
+        if no_n3:
+            drop_anchor(stack, "node:n3")
+        return drain._job((name, seed, "base"))
 
 
 def main() -> None:
     label = sys.argv[1]
+    no_n3 = len(sys.argv) > 2 and sys.argv[2] == "no_n3"
     jobs = [
-        (name, seed)
+        (name, seed, no_n3)
         for name in ("ring-transfer", "ring-transfer-clean")
         for seed in h.catalog.SCENARIOS[name].seeds
     ]

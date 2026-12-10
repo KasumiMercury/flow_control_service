@@ -9,6 +9,7 @@ RESULTS = Path(__file__).resolve().parent / "results"
 OD_KEYS = ("od_total", "truth_in", "set_change", "swap", "docc")
 JITTER_KEYS = (
     "probe_ri_l1",
+    "probe_vs_oracle",
     "probe_oracle_ri_l1",
     "fire_ri_l1",
     "fire_oracle_ri_l1",

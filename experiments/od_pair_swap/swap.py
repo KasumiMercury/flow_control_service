@@ -55,6 +55,21 @@ def _anchor_f6(stack: ExitStack) -> None:
     )
 
 
+def drop_anchor(stack: ExitStack, anchor: str) -> None:
+    real = catalog.SCENARIOS
+
+    def without(scenario):
+        devices = tuple(
+            replace(d, anchors=tuple(a for a in d.anchors if a != anchor))
+            for d in scenario.spec.devices
+        )
+        return replace(scenario, spec=replace(scenario.spec, devices=devices))
+
+    stack.enter_context(
+        mock.patch.object(catalog, "SCENARIOS", {k: without(v) for k, v in real.items()})
+    )
+
+
 def _toggled(prev: dict[str, float], cur: dict[str, float]) -> dict[str, float]:
     return {k: cur[k] for k in cur.keys() - prev.keys()} | {
         k: -prev[k] for k in prev.keys() - cur.keys()
@@ -158,6 +173,8 @@ def _task(job: tuple[str, int, str]) -> dict:
         )
         if "anchor_f6" in arm.split("+"):
             _anchor_f6(stack)
+        if "no_n3" in arm.split("+"):
+            drop_anchor(stack, "node:n3")
         stack.enter_context(
             mock.patch.object(
                 h, "PROBE_TRIGGER", h.PROBE_TRIGGER | {"closed-ring": (EdgeID("e0"),)}
@@ -166,7 +183,7 @@ def _task(job: tuple[str, int, str]) -> dict:
         stack.enter_context(
             mock.patch.object(h, "PROPOSAL_WINDOW_MIN", WINDOW.get(scenario, h.PROPOSAL_WINDOW_MIN))
         )
-        base_arm = "+".join(a for a in arm.split("+") if a != "anchor_f6") or "base"
+        base_arm = "+".join(a for a in arm.split("+") if a not in ("anchor_f6", "no_n3")) or "base"
         run = h.simulate(scenario, seed, base_arm, proposals=scenario in PROBED)
 
     cycles = run.cycles
@@ -220,6 +237,7 @@ def _task(job: tuple[str, int, str]) -> dict:
         "probe": decisions(probe_calls),
         "fire": decisions(fire_calls),
         "probe_ri_l1": _mean(h.l1(a.probe_ri, b.probe_ri) for a, b in pairs),
+        "probe_vs_oracle": _mean(h.l1(c.probe_ri, c.probe_oracle_all) for c in cycles),
         "probe_oracle_ri_l1": _mean(h.l1(a.probe_oracle_all, b.probe_oracle_all) for a, b in pairs),
         "fire_ri_l1": _mean(h.l1(a.fire_ri, b.fire_ri) for a, b in pairwise(fires)),
         "fire_oracle_ri_l1": _mean(

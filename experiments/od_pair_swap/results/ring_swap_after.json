@@ -1,0 +1,11796 @@
+[
+ {
+  "scenario": "ring-transfer",
+  "seed": 0,
+  "arm": "base",
+  "swap_by_pair": {
+   "n0>n3": 0.019248266343036925,
+   "n3>n0": 0.014745977223823009
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0.16871262205460186,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.673724163995572e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 0.16871262205460186,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.16871262205460186
+    },
+    "revert_l1": 0.08199771917415095,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0.028054573328421144,
+    "swap": 0.028054573328421144,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.028054573328421144
+    },
+    "revert_l1": 0.0038085846017749747,
+    "nudge_l1": 2.0646316245423e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0.10669796313667795,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.092922626428868e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0.009222641360209378,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 9.05221124394422e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0.019236952909251436,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.237314041829178e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 0.019236952909251436,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.019236952909251436
+    },
+    "revert_l1": 0.003966051607993019,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0.0007973077514450085,
+    "swap": 0.0007973077514450085,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.0007973077514450085
+    },
+    "revert_l1": 0.0004872003689590686,
+    "nudge_l1": 9.26240424822789e-08,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0,
+    "swap": 0.0007973077514450085,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.0007973077514450085
+    },
+    "revert_l1": 0.0002923306024843964,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0.06412760016631619,
+    "swap": 0.06412760016631619,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.06412760016631619
+    },
+    "revert_l1": 0.027670326392294185,
+    "nudge_l1": 1.563870306799022e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0,
+    "swap": 0.06412760016631619,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.06412760016631619
+    },
+    "revert_l1": 0.023074977600630216,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0.09283193556187586,
+    "swap": 0.09283193556187586,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.09283193556187586
+    },
+    "revert_l1": 0.08993667238579515,
+    "nudge_l1": 3.496412460431673e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 0.09283193556187586,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.09283193556187586
+    },
+    "revert_l1": 0.08379937311305341,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0.020928942079085626,
+    "swap": 0.020928942079085626,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.020928942079085626
+    },
+    "revert_l1": 0.0064715554058976995,
+    "nudge_l1": 3.0260664736730773e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0.020928942079085626,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.020928942079085626
+    },
+    "revert_l1": 0.013306374091078267,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0.11826537042770141,
+    "swap": 0.11826537042770141,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.11826537042770141
+    },
+    "revert_l1": 0.05495345480599334,
+    "nudge_l1": 9.724926174821749e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0.11826537042770141,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.11826537042770141
+    },
+    "revert_l1": 0.05498670828966776,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.15439554149948337,
+    "swap": 0.15439554149948337,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.15439554149948337
+    },
+    "revert_l1": 0.1181664830701045,
+    "nudge_l1": 9.784786678672212e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0.01270244803692348,
+    "swap": 0.16709798953640684,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.01270244803692348,
+     "n0>n3": -0.15439554149948337
+    },
+    "revert_l1": 0.06580003005118333,
+    "nudge_l1": 4.358480961563641e-08,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0.35098259727701264,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0012685646579553666,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0,
+    "swap": 0.35098259727701264,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.35098259727701264
+    },
+    "revert_l1": 0.16756435690624216,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.08469097564569673,
+    "swap": 0.08469097564569673,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.08469097564569673
+    },
+    "revert_l1": 0.02561534228375715,
+    "nudge_l1": 1.4349265389250812e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0,
+    "swap": 0.08469097564569673,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.08469097564569673
+    },
+    "revert_l1": 0.04380462767464627,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0.2929429238690678,
+    "swap": 0.2929429238690678,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.2929429238690678
+    },
+    "revert_l1": 0.3630525480136618,
+    "nudge_l1": 8.423531818322477e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0.14979547666021545,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.223056476488103e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0.2448545704801432,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 4.243803143666458e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0.1005671708717533,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.00012541949346241837,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.3619118897802336,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.29444444444444445,
+  "swap": 0.033994243566859934,
+  "churn": 0.200615999657171,
+  "docc": 2.882544205476582,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.35359116022099446,
+    "mean": 1.9284751974541312
+   },
+   "n3>n0": {
+    "presence": 0.32044198895027626,
+    "mean": 2.1221317140199636
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.04861768659346217,
+   "od_total": 0.050495190327897045,
+   "with_swap": 0.475,
+   "revert_l1": 0.030718867910984195,
+   "nudge_l1": 4.541529548456216e-05,
+   "revert_changed": 0.0,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.2993260458916877,
+  "probe_vs_oracle": 2.860682615432807,
+  "probe_oracle_ri_l1": 0.2852071375780857,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 1,
+  "arm": "base",
+  "swap_by_pair": {
+   "n3>n0": 0.016489767368167346,
+   "n0>n3": 0.04346608276610028
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0.01962884720300569,
+    "swap": 0.01962884720300569,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.01962884720300569
+    },
+    "revert_l1": 0.005209097544674385,
+    "nudge_l1": 4.094103791987488e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0.00968482936786203,
+    "swap": 0.029313676570867718,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.00968482936786203,
+     "n3>n0": -0.01962884720300569
+    },
+    "revert_l1": 0.006822288597875119,
+    "nudge_l1": 2.0810731166843338e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0.03290112735952139,
+    "swap": 0.04258595672738342,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.03290112735952139,
+     "n0>n3": -0.00968482936786203
+    },
+    "revert_l1": 0.014829200749796283,
+    "nudge_l1": 6.907827745889958e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0,
+    "swap": 0.03290112735952139,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.03290112735952139
+    },
+    "revert_l1": 0.012570287595656602,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0.006738700902418278,
+    "swap": 0.006738700902418278,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.006738700902418278
+    },
+    "revert_l1": 0.0036480802383593637,
+    "nudge_l1": 1.7860532116322977e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0.006738700902418278,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.006738700902418278
+    },
+    "revert_l1": 0.0020851190160932173,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0.034652905428333027,
+    "swap": 0.034652905428333027,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.034652905428333027
+    },
+    "revert_l1": 0.03949114084157367,
+    "nudge_l1": 4.1758619114332096e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0,
+    "swap": 0.034652905428333027,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.034652905428333027
+    },
+    "revert_l1": 0.013467014128067036,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0.11563168215056926,
+    "swap": 0.11563168215056926,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.11563168215056926
+    },
+    "revert_l1": 0.2041235783646828,
+    "nudge_l1": 1.985492091169036e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0.08851339062771076,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 8.119827422848995e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 0.08851339062771076,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.08851339062771076
+    },
+    "revert_l1": 0.05356470661694159,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0.03596721988458538,
+    "swap": 0.03596721988458538,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.03596721988458538
+    },
+    "revert_l1": 0.010968066614013148,
+    "nudge_l1": 6.320836442508986e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0.05900432581805233,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.003213483646547834,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0.001525221704473064,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.9304545469534154e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0.06125350273282521,
+    "swap": 0.06277872443729828,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.06125350273282521,
+     "n3>n0": -0.001525221704473064
+    },
+    "revert_l1": 0.05522277884019933,
+    "nudge_l1": 4.055909129195654e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.0022917362611753274,
+    "swap": 0.06354523899400054,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.0022917362611753274,
+     "n0>n3": -0.06125350273282521
+    },
+    "revert_l1": 0.0329150020933756,
+    "nudge_l1": 1.4118618686605232e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0.05074120412033719,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.749323394005303e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0.3750579118769568,
+    "swap": 0.425799115997294,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.3750579118769568,
+     "n3>n0": -0.05074120412033719
+    },
+    "revert_l1": 0.057412095653781484,
+    "nudge_l1": 4.457171608174271e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0.1184396020534563,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 6.871048148008457e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0,
+    "swap": 0.1184396020534563,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.1184396020534563
+    },
+    "revert_l1": 0.12582572136546777,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0.03289575297704533,
+    "swap": 0.03289575297704533,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.03289575297704533
+    },
+    "revert_l1": 0.05965471621179557,
+    "nudge_l1": 2.6145002125828147e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.056992883437239635,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.8656894184865182e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0,
+    "swap": 0.056992883437239635,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.056992883437239635
+    },
+    "revert_l1": 0.018448339932303416,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0.043022633592642856,
+    "swap": 0.043022633592642856,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.043022633592642856
+    },
+    "revert_l1": 0.015729847825535444,
+    "nudge_l1": 1.3967982265962074e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0.16594782397051847,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.94094935607789e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0.16594782397051847,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.16594782397051847
+    },
+    "revert_l1": 0.0995764837792616,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.36731414756114,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.31666666666666665,
+  "swap": 0.05995585013426762,
+  "churn": 0.2118637093613505,
+  "docc": 2.896724272529391,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.292817679558011,
+    "mean": 2.3639941182132946
+   },
+   "n3>n0": {
+    "presence": 0.3370165745856354,
+    "mean": 2.003150367922323
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.03541867221611604,
+   "od_total": 0.032772282536718204,
+   "with_swap": 0.475,
+   "revert_l1": 0.020789089150236337,
+   "nudge_l1": 8.72793642155744e-05,
+   "revert_changed": 0.025,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.030719588580278352,
+  "probe_vs_oracle": 2.9283406917154227,
+  "probe_oracle_ri_l1": 0.1031452193339322,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 2,
+  "arm": "base",
+  "swap_by_pair": {
+   "n0>n3": 0.025438545984771955,
+   "n3>n0": 0.01495876360347562
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0,
+    "swap": 0.03507424558017866,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.03507424558017866
+    },
+    "revert_l1": 0.011211679514886157,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0.02503883623895325,
+    "swap": 0.02503883623895325,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.02503883623895325
+    },
+    "revert_l1": 0.02309763983705111,
+    "nudge_l1": 3.026327970343445e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0.02503883623895325,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.02503883623895325
+    },
+    "revert_l1": 0.006774283224951432,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0.02288777875794771,
+    "swap": 0.02288777875794771,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.02288777875794771
+    },
+    "revert_l1": 0.012373943082437897,
+    "nudge_l1": 1.1061666694942018e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0.3035692002003126,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 8.131257953147841e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 0.3035692002003126,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.3035692002003126
+    },
+    "revert_l1": 0.0963166002301663,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0.10175070576909948,
+    "swap": 0.10175070576909948,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.10175070576909948
+    },
+    "revert_l1": 0.06670261684577136,
+    "nudge_l1": 0.0036464597600419516,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0.10175070576909948,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.10175070576909948
+    },
+    "revert_l1": 0.026520493132751916,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0.04892315992253467,
+    "swap": 0.04892315992253467,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.04892315992253467
+    },
+    "revert_l1": 0.014908221989229883,
+    "nudge_l1": 9.976250329823575e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0.15483256774992774,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 6.365393539258142e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0.15483256774992774,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.15483256774992774
+    },
+    "revert_l1": 0.03136012954077146,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0.07631513117183873,
+    "swap": 0.07631513117183873,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.07631513117183873
+    },
+    "revert_l1": 0.032902487165450085,
+    "nudge_l1": 1.1112548483250759e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 0.07631513117183873,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.07631513117183873
+    },
+    "revert_l1": 0.0390594351937875,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0.2023604604937696,
+    "swap": 0.2023604604937696,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.2023604604937696
+    },
+    "revert_l1": 0.17270805365253383,
+    "nudge_l1": 3.78676835155467e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0.2023604604937696,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.2023604604937696
+    },
+    "revert_l1": 0.10779411977720149,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0.07530450942646726,
+    "swap": 0.07530450942646726,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.07530450942646726
+    },
+    "revert_l1": 0.012283125702186549,
+    "nudge_l1": 2.6444280571319466e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0.09890122063348934,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.0325980141421198e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.04135450931167568,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0038626587456042404,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0.016770302283945764,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 4.574871101714877e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 0.016770302283945764,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.016770302283945764
+    },
+    "revert_l1": 0.005119488783916614,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0.08765012628760428,
+    "swap": 0.08765012628760428,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.08765012628760428
+    },
+    "revert_l1": 0.047132874416160125,
+    "nudge_l1": 6.4880946592802205e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0,
+    "swap": 0.08765012628760428,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.08765012628760428
+    },
+    "revert_l1": 0.047132874416160125,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0.04086234054808563,
+    "swap": 0.04086234054808563,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.04086234054808563
+    },
+    "revert_l1": 0.022058648909321445,
+    "nudge_l1": 4.681151557942714e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.6107201656076656,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 7.479394278597784e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0,
+    "swap": 0.6107201656076656,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.6107201656076656
+    },
+    "revert_l1": 0.1418511160753797,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0.06603379477886294,
+    "swap": 0.06603379477886294,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.06603379477886294
+    },
+    "revert_l1": 0.01610085337303583,
+    "nudge_l1": 1.6218729546256657e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0,
+    "swap": 0.06603379477886294,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.06603379477886294
+    },
+    "revert_l1": 0.03208046228535555,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.3448458140159347,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.35,
+  "swap": 0.040397309588247575,
+  "churn": 0.19386382103493527,
+  "docc": 2.8505662539305225,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.34806629834254144,
+    "mean": 1.9252242440875145
+   },
+   "n3>n0": {
+    "presence": 0.292817679558011,
+    "mean": 2.304301225648505
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.060681059488933056,
+   "od_total": 0.04933187022955451,
+   "with_swap": 0.525,
+   "revert_l1": 0.02413722867871266,
+   "nudge_l1": 0.0001968523411786744,
+   "revert_changed": 0.05,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.17188654895334182,
+  "probe_vs_oracle": 2.956092697896687,
+  "probe_oracle_ri_l1": 0.11020199255524744,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 3,
+  "arm": "base",
+  "swap_by_pair": {
+   "n3>n0": 0.02141502584728915,
+   "n0>n3": 0.022681207662195405
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0.04834498094336363,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 4.49883832359544e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 0.04834498094336363,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.04834498094336363
+    },
+    "revert_l1": 0.017669542011856533,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0.003445383420962482,
+    "swap": 0.003445383420962482,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.003445383420962482
+    },
+    "revert_l1": 0.002487379517542174,
+    "nudge_l1": 2.1994553155006182e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 0.003445383420962482,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.003445383420962482
+    },
+    "revert_l1": 0.0010662531312154765,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0.4064587656084846,
+    "swap": 0.4064587656084846,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.4064587656084846
+    },
+    "revert_l1": 0.09670153723330943,
+    "nudge_l1": 2.393529808752959e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0.33453877258163467,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.601507395188051e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0.5178089214822417,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.36686362721683e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0.15541800534661954,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 6.628809265314325e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0,
+    "swap": 0.15541800534661954,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.15541800534661954
+    },
+    "revert_l1": 0.5489262028855302,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0.11578899523279539,
+    "swap": 0.11578899523279539,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.11578899523279539
+    },
+    "revert_l1": 0.05256276588451503,
+    "nudge_l1": 5.068983959398161e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0.11378767987727545,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.7737306491530406e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0.2010509371908262,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.8917400526954316e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0.018444254476419866,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 3.9117801091645464e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0.1410339778106147,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.031102391309973e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0.1410339778106147,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.1410339778106147
+    },
+    "revert_l1": 0.051230767208211264,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 6.092081670578638e-05,
+    "swap": 6.092081670578638e-05,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 6.092081670578638e-05
+    },
+    "revert_l1": 1.8856386181147214e-05,
+    "nudge_l1": 1.1214422025627835e-09,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 6.092081670578638e-05,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -6.092081670578638e-05
+    },
+    "revert_l1": 3.2998600892971386e-05,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0.006231575088505056,
+    "swap": 0.006231575088505056,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.006231575088505056
+    },
+    "revert_l1": 0.0010384298529650963,
+    "nudge_l1": 6.986715196730239e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 0.006231575088505056,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.006231575088505056
+    },
+    "revert_l1": 0.0044974666483303775,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0.3591256433786483,
+    "swap": 0.3591256433786483,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.3591256433786483
+    },
+    "revert_l1": 0.11294811172842911,
+    "nudge_l1": 5.040065696459983e-06,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.047042338729777165,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.634409709870218e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0,
+    "swap": 0.047042338729777165,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.047042338729777165
+    },
+    "revert_l1": 0.02606507729679832,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0.12877996845423437,
+    "swap": 0.12877996845423437,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.12877996845423437
+    },
+    "revert_l1": 0.0335225113836885,
+    "nudge_l1": 2.328175701287209e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0,
+    "swap": 0.12877996845423437,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.12877996845423437
+    },
+    "revert_l1": 0.0335225113836885,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.014018008576385079,
+    "swap": 0.014018008576385079,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.014018008576385079
+    },
+    "revert_l1": 0.007584226654551966,
+    "nudge_l1": 2.043240107560537e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0.14641590712739597,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.004609112349158652,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0.0688547786956124,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 4.166131633467907e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0.20330512289410294,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 9.941690733338698e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0,
+    "swap": 0.20330512289410294,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.20330512289410294
+    },
+    "revert_l1": 0.0869207751930193,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.3684372884034908,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.3611111111111111,
+  "swap": 0.04409623350948455,
+  "churn": 0.2034937860349024,
+  "docc": 2.8932237832406194,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.32044198895027626,
+    "mean": 2.1242888433022546
+   },
+   "n3>n0": {
+    "presence": 0.3314917127071823,
+    "mean": 2.074639938158351
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.04418928835204017,
+   "od_total": 0.07574887344331513,
+   "with_swap": 0.425,
+   "revert_l1": 0.026919885325018135,
+   "nudge_l1": 0.00012690193584952755,
+   "revert_changed": 0.05,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.03568452459449867,
+  "probe_vs_oracle": 2.921211616503613,
+  "probe_oracle_ri_l1": 0.08371396895555762,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 4,
+  "arm": "base",
+  "swap_by_pair": {
+   "n0>n3": 0.02379457333767706,
+   "n3>n0": 0.019436163753131966
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0.028486983355615232,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.3655245353015252e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 0.028486983355615232,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.028486983355615232
+    },
+    "revert_l1": 0.009026381290727838,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0.010941696181365833,
+    "swap": 0.010941696181365833,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.010941696181365833
+    },
+    "revert_l1": 0.00394876713813179,
+    "nudge_l1": 3.132107437601008e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0.08671035797144686,
+    "swap": 0.0976520541528127,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.08671035797144686,
+     "n0>n3": -0.010941696181365833
+    },
+    "revert_l1": 0.08472318445319052,
+    "nudge_l1": 1.6056129384292746e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0.05389325068585694,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.1295687826994721e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0,
+    "swap": 0.05389325068585694,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.05389325068585694
+    },
+    "revert_l1": 0.020912505807884927,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0.3159263221572528,
+    "swap": 0.3159263221572528,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.3159263221572528
+    },
+    "revert_l1": 0.15248474599654907,
+    "nudge_l1": 0.00013176933542568756,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0.3159263221572528,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.3159263221572528
+    },
+    "revert_l1": 0.1724838272251939,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0.01520422160389512,
+    "swap": 0.01520422160389512,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.01520422160389512
+    },
+    "revert_l1": 0.009275796789306196,
+    "nudge_l1": 1.822565145493402e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0.01520422160389512,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.01520422160389512
+    },
+    "revert_l1": 0.004641813079831719,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0.08893312719144879,
+    "swap": 0.08893312719144879,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.08893312719144879
+    },
+    "revert_l1": 0.02487723043397745,
+    "nudge_l1": 2.099466103036812e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0.049400051646355546,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 1.3494132204282423e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0.09656257542249244,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 9.235872727149787e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0.12378015383587548,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.25083978287532e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0.12378015383587548,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.12378015383587548
+    },
+    "revert_l1": 0.02259978005854443,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0.30599549134001225,
+    "swap": 0.30599549134001225,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.30599549134001225
+    },
+    "revert_l1": 0.07368062598720437,
+    "nudge_l1": 5.206068170449107e-06,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0.30599549134001225,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.30599549134001225
+    },
+    "revert_l1": 0.10865131066900567,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0.20878345370165483,
+    "swap": 0.20878345370165483,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.20878345370165483
+    },
+    "revert_l1": 0.02576176650661277,
+    "nudge_l1": 1.135795582019039e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.07043398756839407,
+    "swap": 0.2792174412700489,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.07043398756839407,
+     "n0>n3": -0.20878345370165483
+    },
+    "revert_l1": 0.10996296324274092,
+    "nudge_l1": 2.7743198501259912e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0,
+    "swap": 0.07043398756839407,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.07043398756839407
+    },
+    "revert_l1": 0.04270874539795933,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0.06575703146585168,
+    "swap": 0.06575703146585168,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.06575703146585168
+    },
+    "revert_l1": 0.038717016926290995,
+    "nudge_l1": 3.418929131969624e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0.2785818153484198,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0017202760251554625,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0.45812248988504994,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0002100380571020688,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.07135553025356453,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 3.7069968848602725e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0.1617844087437254,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 6.446877053828057e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0.1617844087437254,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.1617844087437254
+    },
+    "revert_l1": 0.15132905613704792,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0.08484012040718023,
+    "swap": 0.08484012040718023,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.08484012040718023
+    },
+    "revert_l1": 0.018473344016785145,
+    "nudge_l1": 1.1232010788426213e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.337829033699089,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.3111111111111111,
+  "swap": 0.04323073709080903,
+  "churn": 0.2833367486484371,
+  "docc": 2.8996850616923178,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.34806629834254144,
+    "mean": 1.9442144789499738
+   },
+   "n3>n0": {
+    "presence": 0.3425414364640884,
+    "mean": 1.9300248858981732
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.06371889446905375,
+   "od_total": 0.06438732671913644,
+   "with_swap": 0.45,
+   "revert_l1": 0.026856471528924626,
+   "nudge_l1": 5.913863701520187e-05,
+   "revert_changed": 0.075,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.29543189889063537,
+  "probe_vs_oracle": 2.905712729662338,
+  "probe_oracle_ri_l1": 0.20399377268225058,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 0,
+  "arm": "no_n3",
+  "swap_by_pair": {
+   "n3>n0": 1.3216872666413366,
+   "n0>n3": 0.24274633288951117
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 5.146297208495523,
+    "swap": 5.146297208495523,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 5.146297208495523
+    },
+    "revert_l1": 1.082548417070441,
+    "nudge_l1": 0.0005988502709130816,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 5.146297208495523,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.146297208495523
+    },
+    "revert_l1": 0.8804943492091588,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0.07959236059263758,
+    "swap": 0.07959236059263758,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.07959236059263758
+    },
+    "revert_l1": 0.05150664722075856,
+    "nudge_l1": 2.6729509543624167e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 4.331833825720624,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.00026803096548361216,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 6.2738994954369955,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0009640902901797976,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 6.2738994954369955,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -6.2738994954369955
+    },
+    "revert_l1": 3.5162912939146613,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0.039142882102601556,
+    "swap": 0.039142882102601556,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.039142882102601556
+    },
+    "revert_l1": 0.009011275061841142,
+    "nudge_l1": 2.5159939311082333e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0.20271235942337457,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.9658875823700137e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0.046280121783452886,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 3.456549980809971e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 0.046280121783452886,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.046280121783452886
+    },
+    "revert_l1": 0.076564222066088,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 13.81529333197575,
+    "swap": 13.81529333197575,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 13.81529333197575
+    },
+    "revert_l1": 6.203789133493172,
+    "nudge_l1": 0.0005481038907743929,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 13.81529333197575,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -13.81529333197575
+    },
+    "revert_l1": 3.973437792988564,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0.02026878470262109,
+    "swap": 0.02026878470262109,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.02026878470262109
+    },
+    "revert_l1": 0.03691004288412699,
+    "nudge_l1": 1.7160215099150736e-06,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0.02026878470262109,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.02026878470262109
+    },
+    "revert_l1": 0.009274193565571458,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.16738667992641956,
+    "swap": 0.16738667992641956,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.16738667992641956
+    },
+    "revert_l1": 0.12579772996724936,
+    "nudge_l1": 2.1629941579427714e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0,
+    "swap": 0.16738667992641956,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.16738667992641956
+    },
+    "revert_l1": 0.0717337304829012,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0.11899654932168542,
+    "swap": 0.11899654932168542,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.11899654932168542
+    },
+    "revert_l1": 0.10983530602358585,
+    "nudge_l1": 9.445370277277008e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0,
+    "swap": 0.11899654932168542,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.11899654932168542
+    },
+    "revert_l1": 0.051159310198296025,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.11928097983227509,
+    "swap": 0.11928097983227509,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.11928097983227509
+    },
+    "revert_l1": 0.037054204613325314,
+    "nudge_l1": 3.692253954723154e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0.22545096805915935,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 5.4494443694002095e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0.22545096805915935,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.22545096805915935
+    },
+    "revert_l1": 0.28018448831494747,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0.25988255221955486,
+    "swap": 0.25988255221955486,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.25988255221955486
+    },
+    "revert_l1": 0.07945652443177684,
+    "nudge_l1": 4.015345831723076e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0.25988255221955486,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.25988255221955486
+    },
+    "revert_l1": 0.32267699287818274,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.8212682340600728,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.5,
+  "swap": 1.5644335995308478,
+  "churn": 1.967238181772466,
+  "docc": 1.4560309922657342,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.30386740331491713,
+    "mean": 1.8205811513243444
+   },
+   "n3>n0": {
+    "presence": 0.1878453038674033,
+    "mean": 6.750517265942184
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 1.1459974255272558,
+   "od_total": 0.7711579524898169,
+   "with_swap": 0.45,
+   "revert_l1": 0.4229431413596162,
+   "nudge_l1": 6.707744237970594e-05,
+   "revert_changed": 0.075,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.872586767796186,
+  "probe_vs_oracle": 2.8746195260592566,
+  "probe_oracle_ri_l1": 0.2852071375780857,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 1,
+  "arm": "no_n3",
+  "swap_by_pair": {
+   "n3>n0": 1.1943788468428251,
+   "n0>n3": 0.36698572939635254
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0.12619607286147208,
+    "swap": 0.12619607286147208,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.12619607286147208
+    },
+    "revert_l1": 0.038827357630284456,
+    "nudge_l1": 2.8223857884914112e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0.12619607286147208,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.12619607286147208
+    },
+    "revert_l1": 0.0671999459868354,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0.15405159720245723,
+    "swap": 0.15405159720245723,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.15405159720245723
+    },
+    "revert_l1": 0.08281576927967885,
+    "nudge_l1": 5.989963186678153e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 0.15405159720245723,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.15405159720245723
+    },
+    "revert_l1": 0.1154200351901127,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 1.9501666555490271,
+    "swap": 1.9501666555490271,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.9501666555490271
+    },
+    "revert_l1": 0.6327911506288878,
+    "nudge_l1": 0.00029540261084203684,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 1.9501666555490271,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.9501666555490271
+    },
+    "revert_l1": 0.7107614393508532,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 3.927199280239133,
+    "swap": 3.927199280239133,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.927199280239133
+    },
+    "revert_l1": 1.6708640759877305,
+    "nudge_l1": 0.00056992479298687,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0,
+    "swap": 3.927199280239133,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.927199280239133
+    },
+    "revert_l1": 2.6341128721940037,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0.14004669872934694,
+    "swap": 0.14004669872934694,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.14004669872934694
+    },
+    "revert_l1": 0.06563674739707856,
+    "nudge_l1": 6.287713897410591e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0,
+    "swap": 0.14004669872934694,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.14004669872934694
+    },
+    "revert_l1": 0.25613190389961465,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 3.7165149898483065,
+    "swap": 3.7165149898483065,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.7165149898483065
+    },
+    "revert_l1": 5.201089383866587,
+    "nudge_l1": 0.00018383146147049612,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 5.990331378384502,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0005386528275075908,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 5.990331378384502,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.990331378384502
+    },
+    "revert_l1": 3.9967737776415846,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 7.934374550454142,
+    "swap": 7.934374550454142,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 7.934374550454142
+    },
+    "revert_l1": 3.539292029314002,
+    "nudge_l1": 0.0011392817815449874,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 7.934374550454142,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -7.934374550454142
+    },
+    "revert_l1": 1.682672422170565,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 9.901736100434745,
+    "swap": 9.901736100434745,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 9.901736100434745
+    },
+    "revert_l1": 1.951833556287116,
+    "nudge_l1": 0.0010230938680823587,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 9.901736100434745,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -9.901736100434745
+    },
+    "revert_l1": 1.951833556287116,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 2.557343223339208,
+    "swap": 2.557343223339208,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 2.557343223339208
+    },
+    "revert_l1": 1.9378684407339901,
+    "nudge_l1": 0.0013855144357106663,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 1.9999880011490565,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0005493645587517776,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 1.9999880011490565,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.9999880011490565
+    },
+    "revert_l1": 0.8888840644944207,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 3.90324645222555,
+    "swap": 3.90324645222555,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.90324645222555
+    },
+    "revert_l1": 3.9510298681024265,
+    "nudge_l1": 0.00026890923821815127,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 7.462797134801551,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0010267434311790335,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 3.9356336505998435,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0017809596900333347,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 11.910391979597106,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.00019467631709263467,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0,
+    "swap": 11.910391979597106,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -11.910391979597106
+    },
+    "revert_l1": 2.1901134446772206,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 3.9991437263178296,
+    "swap": 3.9991437263178296,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.9991437263178296
+    },
+    "revert_l1": 2.666285642918138,
+    "nudge_l1": 0.0007875252836491153,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0.07769950739543445,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 2.5319432443896006e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 2.565774209017898,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.48333333333333334,
+  "swap": 1.5613645762391772,
+  "churn": 2.4598499890549204,
+  "docc": 1.4746718316803176,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.2265193370165746,
+    "mean": 2.045605051840123
+   },
+   "n3>n0": {
+    "presence": 0.3314917127071823,
+    "mean": 6.342255411779907
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 2.058612541545055,
+   "od_total": 1.7421715249782177,
+   "with_swap": 0.525,
+   "revert_l1": 0.9058059371009561,
+   "nudge_l1": 0.0002464487997663596,
+   "revert_changed": 0.225,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 1.2208376702107362,
+  "probe_vs_oracle": 2.8119635716286466,
+  "probe_oracle_ri_l1": 0.1031452193339322,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 2,
+  "arm": "no_n3",
+  "swap_by_pair": {
+   "n0>n3": 0.46222313280515903,
+   "n3>n0": 0.9809189728735607
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0.05941802613958421,
+    "swap": 0.05941802613958421,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.05941802613958421
+    },
+    "revert_l1": 0.06839765184352817,
+    "nudge_l1": 7.100209198939063e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 7.039555369520859,
+    "swap": 7.098973395660443,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 7.039555369520859,
+     "n0>n3": -0.05941802613958421
+    },
+    "revert_l1": 2.443102210997254,
+    "nudge_l1": 0.0015199485711326899,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 1.4968103703048983,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0009421611271242802,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 1.4968103703048983,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.4968103703048983
+    },
+    "revert_l1": 1.260895005704254,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0.209300921487827,
+    "swap": 0.209300921487827,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.209300921487827
+    },
+    "revert_l1": 0.14772626122898855,
+    "nudge_l1": 0.00011986538267739696,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 1.7306485487270806,
+    "swap": 1.9399494702149076,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.7306485487270806,
+     "n0>n3": -0.209300921487827
+    },
+    "revert_l1": 0.9553919333673512,
+    "nudge_l1": 0.0004991558308947014,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 1.7306485487270806,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.7306485487270806
+    },
+    "revert_l1": 0.8801408822211203,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 11.77911306759119,
+    "swap": 11.77911306759119,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 11.77911306759119
+    },
+    "revert_l1": 5.972001305851975,
+    "nudge_l1": 0.0007142186226146707,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 1.9445472578397607,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0002389504517188168,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 1.9445472578397607,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.9445472578397607
+    },
+    "revert_l1": 0.3542852402199503,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 2.229832834426629,
+    "swap": 2.229832834426629,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 2.229832834426629
+    },
+    "revert_l1": 1.7437879803809664,
+    "nudge_l1": 0.0005233279411938629,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 0,
+    "swap": 2.229832834426629,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -2.229832834426629
+    },
+    "revert_l1": 1.458618473644459,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0.27599733697183587,
+    "swap": 0.27599733697183587,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.27599733697183587
+    },
+    "revert_l1": 0.3423955318732598,
+    "nudge_l1": 7.141704534693871e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0.27599733697183587,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.27599733697183587
+    },
+    "revert_l1": 0.174970744473522,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 1.7006116743854574,
+    "swap": 1.7006116743854574,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.7006116743854574
+    },
+    "revert_l1": 0.5600611152053132,
+    "nudge_l1": 0.00010744671895877161,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 1.7006116743854574,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -1.7006116743854574
+    },
+    "revert_l1": 0.9930134520137999,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 1.459281934095077,
+    "swap": 1.459281934095077,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.459281934095077
+    },
+    "revert_l1": 1.2341585130761654,
+    "nudge_l1": 0.0001695115900165467,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0.35521300280365103,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.00040946210156399265,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0,
+    "swap": 0.35521300280365103,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.35521300280365103
+    },
+    "revert_l1": 0.34011143215093714,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0.6167332972874965,
+    "swap": 0.6167332972874965,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.6167332972874965
+    },
+    "revert_l1": 0.18641623525211148,
+    "nudge_l1": 2.3439612217623917e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0,
+    "swap": 0.6167332972874965,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.6167332972874965
+    },
+    "revert_l1": 0.1431478132098064,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 1.8829050032635577,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.5,
+  "swap": 1.4431421056787197,
+  "churn": 2.5608919161724595,
+  "docc": 1.4264885878444926,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.23756906077348067,
+    "mean": 1.704739250662395
+   },
+   "n3>n0": {
+    "presence": 0.24861878453038674,
+    "mean": 5.944489284716021
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 0.9429901570251815,
+   "od_total": 0.7724265910395337,
+   "with_swap": 0.45,
+   "revert_l1": 0.48146554456786905,
+   "nudge_l1": 0.00013524767718624207,
+   "revert_changed": 0.275,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.8210526047827176,
+  "probe_vs_oracle": 2.830304812469437,
+  "probe_oracle_ri_l1": 0.11020199255524744,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 3,
+  "arm": "no_n3",
+  "swap_by_pair": {
+   "n3>n0": 1.8270610103105165,
+   "n0>n3": 0.24886527083405982
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 3.9996671708272866,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0009320326558442393,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 3.9996671708272866,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.9996671708272866
+    },
+    "revert_l1": 2.2855781277345866,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0.7163410052981556,
+    "swap": 0.7163410052981556,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.7163410052981556
+    },
+    "revert_l1": 0.07654711855486895,
+    "nudge_l1": 6.5120580278188456e-06,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0.5552395404722658,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 6.75001800259159e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 1.5951535437086621,
+    "swap": 2.150393084180928,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.5951535437086621,
+     "n0>n3": -0.5552395404722658
+    },
+    "revert_l1": 2.343848530672919,
+    "nudge_l1": 0.0002590503827625823,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 3.9989312693058707,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0004469281988622176,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 3.9989312693058707,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.9989312693058707
+    },
+    "revert_l1": 2.2852777297255837,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 11.96233809911264,
+    "swap": 11.96233809911264,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 11.96233809911264
+    },
+    "revert_l1": 2.195851840295095,
+    "nudge_l1": 0.0011466779865382803,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0,
+    "swap": 11.96233809911264,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -11.96233809911264
+    },
+    "revert_l1": 2.4401761615320336,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 9.99922815280319,
+    "swap": 9.99922815280319,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 9.99922815280319
+    },
+    "revert_l1": 2.199897941028279,
+    "nudge_l1": 0.0012857173301041858,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 5.997566908246802,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0012650604750813477,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 5.99999678602778,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0009628155400317473,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 5.99999678602778,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.99999678602778
+    },
+    "revert_l1": 2.9999986206336096,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 8.737117848409616e-05,
+    "swap": 8.737117848409616e-05,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 8.737117848409616e-05
+    },
+    "revert_l1": 2.7043344074618696e-05,
+    "nudge_l1": 1.4369098507564746e-08,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 0.0772744048381092,
+    "swap": 0.07736177601659329,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 0.0772744048381092,
+     "n0>n3": -8.737117848409616e-05
+    },
+    "revert_l1": 0.03760931839199483,
+    "nudge_l1": 3.7644646488486965e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 0.0772744048381092,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -0.0772744048381092
+    },
+    "revert_l1": 0.011637588495318516,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0.5237688040334315,
+    "swap": 0.5237688040334315,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.5237688040334315
+    },
+    "revert_l1": 0.35747363502682583,
+    "nudge_l1": 2.0090874587527785e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0.5237688040334315,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.5237688040334315
+    },
+    "revert_l1": 0.18379071604224212,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0.07472414583867311,
+    "swap": 0.07472414583867311,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.07472414583867311
+    },
+    "revert_l1": 0.032219950266450616,
+    "nudge_l1": 2.1573996909336757e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0,
+    "swap": 0.07472414583867311,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.07472414583867311
+    },
+    "revert_l1": 0.04435425540535473,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 7.666545985883362,
+    "swap": 7.666545985883362,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 7.666545985883362
+    },
+    "revert_l1": 1.8602745822655522,
+    "nudge_l1": 5.8222673185559515e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 3.9968761862024307,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0005561950715328168,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 8.924485515714693,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0013444344891951343,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 8.924485515714693,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -8.924485515714693
+    },
+    "revert_l1": 3.114393898832141,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0.21094196882444338,
+    "swap": 0.21094196882444338,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.21094196882444338
+    },
+    "revert_l1": 0.13309841846852882,
+    "nudge_l1": 3.667200119961134e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0.21094196882444338,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.21094196882444338
+    },
+    "revert_l1": 0.2617834079520449,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 0.2597330765520112,
+    "swap": 0.2597330765520112,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.2597330765520112
+    },
+    "revert_l1": 0.26970227767256827,
+    "nudge_l1": 0.0001902821589659584,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 0,
+    "swap": 0.2597330765520112,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.2597330765520112
+    },
+    "revert_l1": 0.1106352708333286,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 2.1528578010990147,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.5166666666666667,
+  "swap": 2.0759262811445764,
+  "churn": 2.7101355507082574,
+  "docc": 1.4699912186891568,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.2596685082872928,
+    "mean": 2.083054229406041
+   },
+   "n3>n0": {
+    "presence": 0.27624309392265195,
+    "mean": 5.835274264336756
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 1.7418331177699211,
+   "od_total": 1.6639724983717072,
+   "with_swap": 0.525,
+   "revert_l1": 0.5811044108293351,
+   "nudge_l1": 0.00021593562721103186,
+   "revert_changed": 0.125,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 0.9497886612847498,
+  "probe_vs_oracle": 2.7858816221724845,
+  "probe_oracle_ri_l1": 0.08371396895555762,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ },
+ {
+  "scenario": "ring-transfer",
+  "seed": 4,
+  "arm": "no_n3",
+  "swap_by_pair": {
+   "n0>n3": 0.15948768911064448,
+   "n3>n0": 1.835849125513016
+  },
+  "calls": [
+   {
+    "kind": "probe",
+    "t": 10.0,
+    "od_total": 5.881060008899836,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0010178639905120135,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 10.5,
+    "od_total": 0,
+    "swap": 5.881060008899836,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.881060008899836
+    },
+    "revert_l1": 1.3544552676942931,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 11.5,
+    "od_total": 3.9864832014551475,
+    "swap": 3.9864832014551475,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.9864832014551475
+    },
+    "revert_l1": 1.1548034064291333,
+    "nudge_l1": 0.0007242124817925522,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.0,
+    "od_total": 0,
+    "swap": 3.9864832014551475,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.9864832014551475
+    },
+    "revert_l1": 0.6451287210571796,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 12.5,
+    "od_total": 0.012795703950215127,
+    "swap": 0.012795703950215127,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.012795703950215127
+    },
+    "revert_l1": 0.004617387816180929,
+    "nudge_l1": 9.591970830785104e-07,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.0,
+    "od_total": 3.214574326375258,
+    "swap": 3.2273700303254733,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.214574326375258,
+     "n0>n3": -0.012795703950215127
+    },
+    "revert_l1": 3.5634687917073196,
+    "nudge_l1": 0.0013641731369559151,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 13.5,
+    "od_total": 0,
+    "swap": 3.214574326375258,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.214574326375258
+    },
+    "revert_l1": 1.6902603404917356,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 14.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 15.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.0,
+    "od_total": 0.5424754656819515,
+    "swap": 0.5424754656819515,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.5424754656819515
+    },
+    "revert_l1": 0.0746056541794976,
+    "nudge_l1": 6.227008510162335e-05,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 16.5,
+    "od_total": 0.3351548452316406,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 3.166796128926258e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.0,
+    "od_total": 3.117356818833911,
+    "swap": 3.4525116640655513,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.117356818833911,
+     "n0>n3": -0.3351548452316406
+    },
+    "revert_l1": 0.7580700433291441,
+    "nudge_l1": 0.0005173943675790688,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 17.5,
+    "od_total": 0,
+    "swap": 3.117356818833911,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.117356818833911
+    },
+    "revert_l1": 1.4149504811934195,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.0,
+    "od_total": 13.441689525064081,
+    "swap": 13.441689525064081,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 13.441689525064081
+    },
+    "revert_l1": 4.226665303308822,
+    "nudge_l1": 0.0011975700369617481,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 18.5,
+    "od_total": 0,
+    "swap": 13.441689525064081,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -13.441689525064081
+    },
+    "revert_l1": 4.587276219037731,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.0,
+    "od_total": 1.9999982790869404,
+    "swap": 1.9999982790869404,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.9999982790869404
+    },
+    "revert_l1": 0.4782604564250062,
+    "nudge_l1": 0.00023156782112845192,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 19.5,
+    "od_total": 5.996092511447658,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0010897455812559076,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.0,
+    "od_total": 0,
+    "swap": 5.996092511447658,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.996092511447658
+    },
+    "revert_l1": 0.8456874816932006,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 20.5,
+    "od_total": 3.6880037873622458,
+    "swap": 3.6880037873622458,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 3.6880037873622458
+    },
+    "revert_l1": 0.9374110341740214,
+    "nudge_l1": 5.42748526600606e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.0,
+    "od_total": 0,
+    "swap": 3.6880037873622458,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -3.6880037873622458
+    },
+    "revert_l1": 1.2455261488564755,
+    "nudge_l1": 0.0,
+    "revert_changed": true,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 21.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 22.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 23.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.0,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 24.5,
+    "od_total": 0,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0,
+    "nudge_l1": 0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.0,
+    "od_total": 0.05737337286667296,
+    "swap": 0.05737337286667296,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.05737337286667296
+    },
+    "revert_l1": 0.030929359973225854,
+    "nudge_l1": 1.374842240485074e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 25.5,
+    "od_total": 0.11211640226390072,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 4.808220224622982e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.0,
+    "od_total": 0,
+    "swap": 0.11211640226390072,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.11211640226390072
+    },
+    "revert_l1": 0.04161881917746565,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 26.5,
+    "od_total": 0.4729138829950077,
+    "swap": 0.4729138829950077,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.4729138829950077
+    },
+    "revert_l1": 0.2573429139704499,
+    "nudge_l1": 0.00019934974127831795,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.0,
+    "od_total": 0,
+    "swap": 0.4729138829950077,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.4729138829950077
+    },
+    "revert_l1": 0.3556752644723489,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 27.5,
+    "od_total": 0.16179886415806272,
+    "swap": 0.16179886415806272,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": 0.16179886415806272
+    },
+    "revert_l1": 0.10154572253895847,
+    "nudge_l1": 6.0048927745564445e-05,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.0,
+    "od_total": 0,
+    "swap": 0.16179886415806272,
+    "pairs_changed": true,
+    "toggled": {
+     "n0>n3": -0.16179886415806272
+    },
+    "revert_l1": 0.15134296625955973,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 28.5,
+    "od_total": 1.9999432319918657,
+    "swap": 1.9999432319918657,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": 1.9999432319918657
+    },
+    "revert_l1": 1.3749704084806624,
+    "nudge_l1": 0.0008814674277962675,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.0,
+    "od_total": 5.923158855968105,
+    "swap": 0,
+    "pairs_changed": false,
+    "toggled": {},
+    "revert_l1": 0.0,
+    "nudge_l1": 0.0012860462109988702,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [
+       [
+        "e0",
+        "CONVERT_ONEWAY"
+       ]
+      ],
+      []
+     ]
+    ]
+   },
+   {
+    "kind": "probe",
+    "t": 29.5,
+    "od_total": 0,
+    "swap": 5.923158855968105,
+    "pairs_changed": true,
+    "toggled": {
+     "n3>n0": -5.923158855968105
+    },
+    "revert_l1": 0.9894971511401331,
+    "nudge_l1": 0.0,
+    "revert_changed": false,
+    "nudge_changed": false,
+    "proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ],
+    "reverted_proposal": [
+     [
+      [],
+      [],
+      []
+     ]
+    ]
+   }
+  ],
+  "cycles": 181,
+  "od_total": 2.3320874042529622,
+  "truth_total": 21.325966850828728,
+  "truth_in": 21.325966850828728,
+  "set_change": 0.49444444444444446,
+  "swap": 1.9953368146236607,
+  "churn": 2.5748458423938767,
+  "docc": 1.4826666302632265,
+  "pairs": {
+   "n0>n3": {
+    "presence": 0.287292817679558,
+    "mean": 1.9669390306381713
+   },
+   "n3>n0": {
+    "presence": 0.2430939226519337,
+    "mean": 7.268795240377302
+   }
+  },
+  "probe": {
+   "n": 40,
+   "swap": 1.9759651298456606,
+   "od_total": 1.2735747270908127,
+   "with_swap": 0.575,
+   "revert_l1": 0.6571027335851491,
+   "nudge_l1": 0.00021951106111974455,
+   "revert_changed": 0.15,
+   "nudge_changed": 0.0
+  },
+  "fire": {
+   "n": 0,
+   "swap": null,
+   "od_total": null,
+   "with_swap": null,
+   "revert_l1": null,
+   "nudge_l1": null,
+   "revert_changed": null,
+   "nudge_changed": null
+  },
+  "probe_ri_l1": 1.3175080861281963,
+  "probe_vs_oracle": 2.7839342847807758,
+  "probe_oracle_ri_l1": 0.20399377268225058,
+  "fire_ri_l1": null,
+  "fire_oracle_ri_l1": null,
+  "fire_proposal_changes": null,
+  "fire_times": []
+ }
+]
