@@ -51,7 +51,7 @@ class Response:
     request_id: str
     verdict: Verdict
     updated_detection_state: DetectionState  # 次回リクエストで渡す
-    feedback_values: FeedbackValues = field(default_factory=FeedbackValues)
+    feedback_values: FeedbackValues | None = None
     diagnostics: Diagnostics = field(default_factory=Diagnostics)
     optimization_result: OptimizationResult | None = None  # verdict = optimized のみ
     elapsed_ms: int = 0

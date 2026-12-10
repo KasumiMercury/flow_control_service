@@ -307,7 +307,7 @@ def _response(
         request_id=req.request_id,
         verdict=verdict,
         updated_detection_state=state,
-        feedback_values=feedback or FeedbackValues(),
+        feedback_values=feedback,
         diagnostics=diagnostics,
         optimization_result=optimization_result,
         elapsed_ms=int((time.monotonic() - started) * 1000),

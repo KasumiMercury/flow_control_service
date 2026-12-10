@@ -2032,7 +2032,8 @@ def encode_response(response: Response) -> pb.OptimizeResponse:
     result.updated_detection_state.CopyFrom(
         _encode_detection_state(response.updated_detection_state)
     )
-    result.feedback_values.CopyFrom(_encode_feedback(response.feedback_values))
+    if response.feedback_values is not None:
+        result.feedback_values.CopyFrom(_encode_feedback(response.feedback_values))
     result.diagnostics.CopyFrom(_encode_diagnostics(response.diagnostics))
     if response.optimization_result is not None:
         result.optimization_result.CopyFrom(
@@ -2048,8 +2049,6 @@ def decode_response(wire: pb.OptimizeResponse) -> Response:
         raise ValueError("missing response.verdict")
     if not wire.HasField("updated_detection_state"):
         raise ValueError("missing updated_detection_state")
-    if not wire.HasField("feedback_values"):
-        raise ValueError("missing feedback_values")
     if not wire.HasField("diagnostics"):
         raise ValueError("missing diagnostics")
     if wire.elapsed_ms < 0:
@@ -2058,7 +2057,9 @@ def decode_response(wire: pb.OptimizeResponse) -> Response:
         request_id=_required_string(wire, "request_id"),
         verdict=_enum_from_wire(int(wire.verdict), _VERDICT_FROM_WIRE, "verdict"),
         updated_detection_state=_decode_detection_state(wire.updated_detection_state),
-        feedback_values=_decode_feedback(wire.feedback_values),
+        feedback_values=(
+            _decode_feedback(wire.feedback_values) if wire.HasField("feedback_values") else None
+        ),
         diagnostics=_decode_diagnostics(wire.diagnostics),
         optimization_result=(
             _decode_optimization_result(wire.optimization_result)

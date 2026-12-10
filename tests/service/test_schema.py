@@ -97,9 +97,9 @@ def test_request_response_construct() -> None:
         verdict=Verdict.SKIPPED_NO_TRIGGER,
         updated_detection_state=DetectionState(),
     )
-    assert resp.feedback_values.schema_version == "feedback/3"
+    assert resp.feedback_values is None
+    assert FeedbackValues().schema_version == "feedback/3"
     assert resp.diagnostics.schema_version == "diagnostics/2"
-    assert isinstance(resp.feedback_values, FeedbackValues)
     assert isinstance(resp.diagnostics, Diagnostics)
 
 

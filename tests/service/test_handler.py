@@ -94,6 +94,7 @@ def test_handle_request_returns_no_trigger_without_running_downstream() -> None:
 
     assert response.verdict is Verdict.SKIPPED_NO_TRIGGER
     assert response.optimization_result is None
+    assert response.feedback_values is None
     assert [item.step.value for item in response.diagnostics.steps_executed] == [
         "VALIDATION",
         "MODE_DECISION",
@@ -183,6 +184,7 @@ def test_handle_request_runs_all_steps_for_manual_danger_trigger() -> None:
 
     assert response.verdict is Verdict.OPTIMIZED
     assert response.optimization_result is not None
+    assert response.feedback_values is not None
     assert response.updated_detection_state.consecutive_skip_count == 0
     assert [item.step.value for item in response.diagnostics.steps_executed] == [
         "VALIDATION",
@@ -225,6 +227,7 @@ def test_handle_request_reports_the_share_of_held_or_invalid_arcs(flags, scalar,
     response = handle_request(replace(request, observations=observations))
 
     assert response.verdict is Verdict.OPTIMIZED
+    assert response.feedback_values is not None
     assert response.feedback_values.quality_metrics.low_confidence_arc_ratio == ratio
     assert WarningCode.LOW_COVERAGE not in {item.code for item in response.diagnostics.warnings}
 
@@ -253,6 +256,7 @@ def test_handle_request_leaves_disabled_routes_out_of_the_low_confidence_ratio()
     response = handle_request(replace(request, graph=graph, observations=observations))
 
     assert response.verdict is Verdict.OPTIMIZED
+    assert response.feedback_values is not None
     assert response.feedback_values.quality_metrics.low_confidence_arc_ratio == 0.5
 
 
