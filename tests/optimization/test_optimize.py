@@ -6,7 +6,7 @@ from datetime import UTC
 import pytest
 
 import flow_control.optimization.optimizer as optimizer_module
-from flow_control.detour_routing import DetourResult
+from flow_control.detour_routing import DetourPath, DetourResult, DetourSet
 from flow_control.domain import Mode
 from flow_control.optimization import (
     ImportanceDirection,
@@ -644,12 +644,12 @@ def test_congestion_increment_spreads_across_equal_cost_parallel_routes():
     forecast = ForecastResult(od_matrix=(ODDemand(NodeID("src"), NodeID("dst"), 30.0),))
     observations = Observations(observed_at=datetime(2026, 6, 18, tzinfo=UTC))
 
-    def run(increment: float):
+    def run(increment: float, detour: DetourResult | None = None):
         return optimize(
             graph,
             observations,
             forecast,
-            DetourResult(),
+            detour or DetourResult(),
             HistoryDigest(),
             previous_result=None,
             config=ResolvedConfig(congestion_increment=increment),
@@ -671,6 +671,24 @@ def test_congestion_increment_spreads_across_equal_cost_parallel_routes():
     assert {"e_n_in", "e_n_out", "e_s_in", "e_s_out"} <= used(spread)
     # 逓増なしでは片系統のみ（min-cost はタイブレークで 1 本に寄せる）
     assert len(used(concentrated)) < 4
+
+    around_north_in = DetourResult(
+        detour_sets=(
+            DetourSet(
+                EdgeID("e_n_in"),
+                (NodeID("src"), NodeID("north")),
+                (
+                    DetourPath((EdgeID("e_n_in"),), 1.0, True),
+                    DetourPath(
+                        (EdgeID("e_s_in"), EdgeID("e_s_out"), EdgeID("e_n_out")), 3.0, False
+                    ),
+                ),
+                1,
+            ),
+        )
+    )
+    assert run(0.2, around_north_in).detour_paths_used == 1
+    assert run(0.0, around_north_in).detour_paths_used == 0
 
 
 @pytest.mark.parametrize(("through", "local"), [(60.0, 10.0), (120.0, 40.0), (200.0, 40.0)])
