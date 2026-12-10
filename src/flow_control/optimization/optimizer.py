@@ -37,6 +37,7 @@ from .model import (
     solve_zone_lp,
 )
 from .postprocess import (
+    DetourEmphasis,
     compute_detour_emphasis,
     compute_detour_path_proposals,
     compute_direction_proposals,
@@ -246,6 +247,11 @@ def optimize(
     detour_paths = compute_detour_path_proposals(
         arc_model, detour_result, final_solution, emphasis, inputs.c_e
     )
+    detour_paths_used = len(
+        compute_detour_path_proposals(
+            arc_model, detour_result, final_solution, DetourEmphasis(), inputs.c_e
+        )
+    )
 
     opt_result = OptimizationResult(
         route_importance=importance,
@@ -275,7 +281,9 @@ def optimize(
         fallback_to_previous=False,
     )
     return _with_demand_diagnostics(
-        OptimizeResult(opt_result, stats, report), od_pairs_input, commodities_used
+        OptimizeResult(opt_result, stats, report, detour_paths_used),
+        od_pairs_input,
+        commodities_used,
     )
 
 
@@ -615,6 +623,11 @@ def _optimize_lightweight(
     detour_paths = compute_detour_path_proposals(
         arc_model, detour_result, importance_source, emphasis, inputs.c_e
     )
+    detour_paths_used = len(
+        compute_detour_path_proposals(
+            arc_model, detour_result, importance_source, DetourEmphasis(), inputs.c_e
+        )
+    )
     direction = compute_direction_proposals(arc_model, solution)
     boundary = compute_boundary_control(graph, is_open, previous_result, commodities)
     throughput = (
@@ -673,7 +686,7 @@ def _optimize_lightweight(
         legal_fixed_violations=_legal_violations(arc_model, solution),
         fallback_to_previous=False,
     )
-    return OptimizeResult(opt_result, stats, report)
+    return OptimizeResult(opt_result, stats, report, detour_paths_used)
 
 
 def _direction_candidates(

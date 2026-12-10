@@ -71,6 +71,7 @@ def test_worked_example_reproduces_golden_values(
     assert opt.detour_paths[0].origin_edge_id.value == "e12"
     assert tuple(e.value for e in opt.detour_paths[0].edge_ids) == ("e13", "e23")
     assert opt.detour_paths[0].confidence == pytest.approx(1.0)
+    assert result.detour_paths_used == 0
 
     # 方向提案は全エッジ双方向のまま
     for dp in opt.direction_proposal:
