@@ -630,6 +630,38 @@ def test_goal_regeneration_requires_observed_outflow() -> None:
     assert _require(result.od_matrix, "g", "t").demand == pytest.approx(4.0)
 
 
+def test_closed_mode_does_not_fall_back_to_line_differences_when_occupancy_delta_is_observed() -> (
+    None
+):
+    graph = Graph(
+        nodes=(
+            _node("s1", NodeKind.TRANSIT_ONLY),
+            _node("s2", NodeKind.TRANSIT_ONLY),
+            _node("m", NodeKind.TRANSIT_ONLY),
+            _node("t1", NodeKind.GOAL_TRANSIT_MIXED),
+            _node("t2", NodeKind.GOAL_TRANSIT_MIXED),
+        ),
+        edges=(
+            _edge("e1", "s1", "m"),
+            _edge("e2", "s2", "m"),
+            _edge("e3", "m", "t1"),
+            _edge("e4", "m", "t2"),
+        ),
+    )
+    observations = Observations(
+        observed_at=_OBSERVED_AT,
+        arc_flows=(_flow("e1", 6.0), _flow("e2", 4.0), _flow("e3", 6.0), _flow("e4", 2.0)),
+        node_occupancies=(
+            _occ("t1", occupancy=10.0, delta=2.0),
+            _occ("t2", occupancy=10.0, delta=0.0),
+        ),
+    )
+
+    result = _run(graph, observations, _config(), is_open_mode=False)
+
+    assert result.od_matrix == ()
+
+
 def test_empty_when_no_observations() -> None:
     """観測が無ければ生成源・吸収先が空で OD も空（解像度は NODE_ONLY）"""
     graph = Graph(

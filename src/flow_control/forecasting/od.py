@@ -121,9 +121,9 @@ def _od_marginals(
                 production[demand.node_id] = demand.production
             if demand.absorption > 0.0:
                 absorption[demand.node_id] = demand.absorption
-    if not production and not is_open_mode:
+    if not production and not is_open_mode and not occupancy_delta:
         # ΔOcc が提供されない既存観測では、保存則から得た正の production を
-        # 最低限の生成シグナルとして使う。ΔOcc が利用可能な場合は上の正準規則が優先する。
+        # 最低限の生成シグナルとして使う。ΔOcc が利用可能な場合は上の正準規則だけを使う。
         production = {d.node_id: d.production for d in node_demands if d.production > 0.0}
     return production, absorption
 
