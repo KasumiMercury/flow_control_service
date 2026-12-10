@@ -58,7 +58,7 @@ class DangerEvidence:
 class QueueDiversityEvidence:
     source: ClassVar[EvidenceSource] = EvidenceSource.QUEUE_DIVERSITY
     occurred_at: datetime
-    distinct_origin_count: int  # キュー内の異なる起点アーク数
+    distinct_origin_count: int  # キュー内の異なる起点アークのうち、最後の発火が今のクールタイムの始まりよりクールタイムの長さ以上前か、発火していないものの数
     diversity_threshold: int
 
 

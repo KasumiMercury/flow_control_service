@@ -116,12 +116,16 @@ explained は次のとおり判定する。
 | `venue-growth-<cadence>` | P1 | 20 分から hallA を通る流れが毎分 6% の割合で 120 分増え続け（約 1300 倍）、`e_j1_hallA` に 5 人が立ち止まる。急増と停滞警戒がクールタイムの間も成り立ち続ける |
 | `venue-worsen-<cadence>` | refire | `venue-persist-plateau` の流れと立ち止まりに加えて、52 分（最初の提案から約 20 分後）から 5 分で流れが 3 倍に、立ち止まる人が 25 人になる |
 | `venue-mild-<cadence>` | P2 | 20 分から流れが毎分 6% の割合で 30 分だけ増え（約 6 倍）、5 人が立ち止まる。条件が成り立つのはクールタイムの前半だけである |
-| `venue-growth-with-diversity`、`venue-worsen-with-diversity` | P2 | 上の growth と worsen を 1 台で動かす。多様性の条件は既定のままにする |
+| `venue-growth-with-diversity-<cadence>`、`venue-worsen-with-diversity-<cadence>` | P1、P2 | 上の growth と worsen で、多様性しきい値を既定の 3 のままにする。`<cadence>` は `k1-per-report`、`k4-per-report`、`k4-fixed30` |
+| `venue-growth-diversity1-<cadence>` | P1、P2 | 上の growth で、多様性しきい値を 1 にする。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `venue-spread-diversity1-<cadence>` | refire | 20 分から hallB を通る流れが 15 分で 4 倍になり `e_j1_hallB` に 5 人が立ち止まる。45 分から hallA を通る流れも 15 分で 4 倍になり `e_j1_hallA` に 5 人が立ち止まる。多様性しきい値は 1。`<cadence>` は `k1-per-report` と `k4-per-report` |
 | `school-steady-noise` | P2、P3 | school で、北階段で 6 階へ上がり南階段で戻る流れ（MER-414） |
+| `school-spread-<cadence>` | refire | school で、20 分から北の階段を上る流れが、45 分から南の階段を下る流れが 15 分で 4 倍になり、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
+| `school-relay-<cadence>` | P1、P2 | school で、20 分から北の階段を上る流れが、22 分から南の階段を下る流れが毎分 6% の割合で増え続け、それぞれの 1 階と 2 階の間の階段に 5 人が立ち止まる。2 組のルートが M + δ 分より短い間をおいて発火し、どちらも条件が続く。多様性しきい値は既定の 3。`<cadence>` は `k1-per-report` と `k4-per-report` |
 | `venue-fill-drain[-clean]` | P3 | `venue-steady-noise` に、30 分から 10 分間 in→hallA を 6 人/分足して hallA に 60 人ためる。60 分から 10 分間 hallA→out を 6 人/分足して同じ 60 人をはけさせる |
 | `ring-transfer[-clean]` | P3 | Closed モードの `closed-ring`。n0 と n3 の間を 10 人/分ずつ行き来する流れに、30 分から 10 分間 n0→n3 を 6 人/分、60 分から 10 分間 n3→n0 を 6 人/分足し、60 人を移す |
 
 `<cadence>` は `k1-per-report`、`k4-per-report`、`k4-aligned-per-report`、`k4-fixed30`、`k4-fixed15` の 5 通りで、どれも `k1-per-report` と発火時刻を比べる。
 `k4-fixed15` は 15 秒ごとにサイクルを回し、Observation を 2 つ動かしたときの近似とする。
 growth、worsen、mild の組は多様性の条件が成り立たないようにする（`queue_diversity_threshold` を 99 にする）。
-hot path の 4 辺がそろって条件を満たすと多様性の条件でクールタイム中に発火するので、ほかの規則で発火し直すかを分けて測るためである。
+hot path の 4 辺がそろって条件を満たすとき、多様性の条件によらずに、ほかの規則で発火し直すかを測るためである。
