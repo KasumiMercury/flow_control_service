@@ -47,7 +47,7 @@ class ComputeMeta:
 class TagObservation:
     attribute_tag: str
     eta_estimate: float
-    edge_count: int = 0  # このタグで貢献したアーク数
+    edge_count: int = 0  # 中央値を取ったエッジの数
     observation_span_min: float = 0.0
 
 
@@ -129,7 +129,7 @@ class FeedbackValues:
     reference_usage: ReferenceUsageReport = field(default_factory=ReferenceUsageReport)
     quality_metrics: QualityMetrics = field(default_factory=QualityMetrics)
     detour_metrics: DetourMetrics | None = None  # ロードマップ項目 C 連携
-    restriction_metrics: RestrictionMetrics | None = None  # 機能2 有効時
+    restriction_metrics: RestrictionMetrics | None = None  # restriction_proposal_enabled 時
     direction_change_summary: DirectionChangeSummary = field(
         default_factory=DirectionChangeSummary
     )  # 機能1
