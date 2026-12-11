@@ -704,7 +704,7 @@ def _direction_candidates(
 
 
 def _outflow_averages(history_digest: HistoryDigest, graph: Graph) -> dict[EdgeID, float]:
-    """各エッジの排出実績 μ̂_e（方向別ライン通過の直近平均）を集める
+    """各エッジの排出実績 μ̂_e（方向別ライン通過の直近平均を両方向で足した値）を集める
 
     ラインなし（directional_flow_samples が None）のエッジは含めない。
     limit_value 算定で「実測の直接量」を第一候補にするための入力。
@@ -714,9 +714,13 @@ def _outflow_averages(history_digest: HistoryDigest, graph: Graph) -> dict[EdgeI
         window = history_digest.window_series_of(edge.edge_id)
         if window is None or window.directional_flow_samples is None:
             continue
-        values = [value for _, samples in window.directional_flow_samples for _, value in samples]
-        if values:
-            averages[edge.edge_id] = sum(values) / len(values)
+        means = [
+            sum(value for _, value in samples) / len(samples)
+            for _, samples in window.directional_flow_samples
+            if samples
+        ]
+        if means:
+            averages[edge.edge_id] = sum(means)
     return averages
 
 

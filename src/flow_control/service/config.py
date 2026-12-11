@@ -37,7 +37,7 @@ class ThroughputWeights:
 @dataclass(frozen=True, kw_only=True)
 class ResolvedConfig:
     # ── トリガー判定 ─────────────
-    surge_rate_threshold_percent_per_min: float = 50.0
+    surge_rate_threshold_percent_per_min: float = 5.0
     high_stagnation_duration_min: float = 5.0  # M 分
     beta: float = 1.0  # 停滞警戒 (a).2 の相対閾値（停滞プロキシ基準値 s̄_e 比）
     min_window_samples: int = 5  # 窓内有効サンプル数の下限（未満は警戒どまり）

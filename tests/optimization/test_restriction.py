@@ -674,3 +674,49 @@ def test_resume_empty_without_previous():
     from flow_control.optimization.restriction import build_resume_proposals
 
     assert build_resume_proposals(None, still_restricted=frozenset()) == ()
+
+
+def test_measured_outflow_and_its_ratio_sum_both_directions_of_the_restricted_edge():
+    from datetime import UTC, datetime, timedelta
+
+    from flow_control.domain import (
+        CurrentDirection,
+        DirectionConstraint,
+        Edge,
+        FlowDirection,
+        Graph,
+        NodeID,
+        ObservationType,
+    )
+    from flow_control.domain.history import ArcWindowSeries, HistoryDigest
+    from flow_control.optimization.optimizer import _outflow_averages
+
+    edge = Edge(
+        EdgeID("e0"),
+        NodeID("b0"),
+        NodeID("n1"),
+        DirectionConstraint.BIDIRECTIONAL_PRIOR,
+        CurrentDirection.BIDIRECTIONAL,
+        True,
+        ObservationType.VECTOR,
+    )
+    times = tuple(datetime(2026, 7, 20, tzinfo=UTC) + timedelta(minutes=i) for i in range(3))
+    history = HistoryDigest(
+        window_series=(
+            ArcWindowSeries(
+                EdgeID("e0"),
+                directional_flow_samples=(
+                    (FlowDirection.A_TO_B, tuple((t, 10.0) for t in times)),
+                    (FlowDirection.B_TO_A, tuple((t, 2.0) for t in times)),
+                ),
+            ),
+        )
+    )
+
+    outflow = _outflow_averages(history, Graph(edges=(edge,)))[EdgeID("e0")]
+    got = _limit_on_feeder(
+        gain=1.0, outflow_average=outflow, v_obs={EdgeID("e0"): 12.0, EdgeID("e1"): 40.0}
+    )
+
+    assert got[0].limit_value == pytest.approx(12.0)
+    assert got[0].limit_ratio == pytest.approx(1.0)

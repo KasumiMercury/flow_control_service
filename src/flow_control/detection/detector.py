@@ -37,6 +37,7 @@ class DetectionResult:
     evidences: tuple[TriggerEvidence, ...] = ()
     warnings: tuple[PartialCombinedTrigger, ...] = ()
     skipped: tuple[SkippedJudgements, ...] = ()
+    fired_triggers: tuple[FiredTrigger, ...] = ()
 
 
 def detect(
@@ -178,4 +179,5 @@ def detect(
         evidences=evidences,
         warnings=metric_result.warnings,
         skipped=metric_result.skipped,
+        fired_triggers=danger_triggers + metric_result.fired_triggers,
     )
