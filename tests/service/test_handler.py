@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 import flow_control.service.handler as handler_module
-from flow_control.detection.state import DetectionState
+from flow_control.detection.state import DetectionState, QueuedTrigger, QueuedTriggerKind
 from flow_control.detection.triggers import Event, EventKind
 from flow_control.domain.enums import (
     BoundaryDirection,
@@ -445,6 +445,46 @@ def test_handle_request_keeps_final_retry_budget_extension(monkeypatch) -> None:
     assert response.verdict is Verdict.SKIPPED_TIME
     assert budgets
     assert budgets[0] > request.config.lightweight_opt_budget_sec
+
+
+def _time_out(monkeypatch) -> None:
+    def fake_optimize(*_args, **_kwargs):
+        return SimpleNamespace(
+            optimization_result=SimpleNamespace(solver_status=SolverStatus.TIMEOUT)
+        )
+
+    monkeypatch.setattr(handler_module, "optimize", fake_optimize)
+
+
+def test_handle_request_requeues_a_danger_flag_as_danger_on_time_out(monkeypatch) -> None:
+    _time_out(monkeypatch)
+
+    response = handle_request(_danger_request())
+
+    assert response.verdict is Verdict.SKIPPED_TIME
+    assert [
+        (entry.kind, entry.origin_edge_id)
+        for entry in response.updated_detection_state.trigger_queue
+    ] == [(QueuedTriggerKind.DANGER, EdgeID("e"))]
+
+
+def test_handle_request_does_not_requeue_a_route_already_in_the_queue(monkeypatch) -> None:
+    _time_out(monkeypatch)
+    queued = QueuedTrigger(
+        QueuedTriggerKind.HIGH_STAGNATION,
+        datetime(2026, 7, 19, 23, 50, tzinfo=UTC),
+        datetime(2026, 7, 19, 23, 55, tzinfo=UTC),
+        origin_edge_id=EdgeID("e"),
+    )
+    request = replace(_danger_request(), detection_state=DetectionState(trigger_queue=(queued,)))
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.SKIPPED_TIME
+    assert [
+        (entry.kind, entry.first_fired_at, entry.last_fired_at)
+        for entry in response.updated_detection_state.trigger_queue
+    ] == [(QueuedTriggerKind.HIGH_STAGNATION, queued.first_fired_at, NOW)]
 
 
 def test_handle_request_checks_deadline_after_forecasting(monkeypatch) -> None:

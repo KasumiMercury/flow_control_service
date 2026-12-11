@@ -18,8 +18,8 @@ from ..detection.diagnostics import (
     SurgeEvidence,
 )
 from ..detection.diagnostics import TriggerEvidence as DetectionEvidence
-from ..detection.state import DetectionState, QueuedTrigger, QueuedTriggerKind
-from ..detection.triggers import EventKind
+from ..detection.state import DetectionState
+from ..detection.triggers import EventKind, merge_into_queue
 from ..detour_routing import route_detour
 from ..detour_routing.config import ResolvedConfig as DetourConfig
 from ..domain.element_state import (
@@ -271,30 +271,8 @@ def finalize_detection_state(
         return replace(det.abort_state, trigger_queue=(), consecutive_skip_count=0)
     return replace(
         det.abort_state,
-        trigger_queue=det.abort_state.trigger_queue + _requeued_triggers(det, req),
+        trigger_queue=merge_into_queue(det.abort_state.trigger_queue, det.fired_triggers),
         consecutive_skip_count=req.detection_state.consecutive_skip_count + 1,
-    )
-
-
-def _requeued_triggers(det: DetectionResult, req: Request) -> tuple[QueuedTrigger, ...]:
-    return tuple(
-        QueuedTrigger(
-            QueuedTriggerKind.SURGE,
-            req.server_time,
-            req.server_time,
-            origin_edge_id=edge_id,
-            snapshot_ref=det.effective_snapshot.snapshot_ref,
-        )
-        for edge_id in det.triggered_edges
-    ) + tuple(
-        QueuedTrigger(
-            QueuedTriggerKind.DANGER,
-            req.server_time,
-            req.server_time,
-            origin_node_id=node_id,
-            snapshot_ref=det.effective_snapshot.snapshot_ref,
-        )
-        for node_id in det.triggered_nodes
     )
 
 

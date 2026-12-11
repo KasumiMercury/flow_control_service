@@ -447,7 +447,7 @@ def evaluate_cooldown(
             )
             return replace(decision, abort_state=previous_state)
         if normal_triggers:
-            merged_queue = _merge_into_queue(previous_state.trigger_queue, normal_triggers)
+            merged_queue = merge_into_queue(previous_state.trigger_queue, normal_triggers)
             diverse_edges = _diverse_queue_edges(merged_queue, previous_state, config)
             if len(diverse_edges) > config.queue_diversity_threshold:
                 decision = _fire(
@@ -579,12 +579,12 @@ def _queue_fresh(
     )
 
 
-def _merge_into_queue(
+def merge_into_queue(
     queue: tuple[QueuedTrigger, ...],
-    normal_triggers: tuple[FiredTrigger, ...],
+    triggers: tuple[FiredTrigger, ...],
 ) -> tuple[QueuedTrigger, ...]:
     merged: list[QueuedTrigger] = list(queue)
-    for trigger in normal_triggers:
+    for trigger in triggers:
         index = _find_same_route(merged, trigger)
         if index is None:
             merged.append(
