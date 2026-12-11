@@ -1,7 +1,7 @@
 """フロー感度 η_e の決定（エッジ単位）
 
 各ベクトル型エッジの流量感度 η_e を，
-履歴 → 参照値 → 既定値のフォールバック階層
+履歴 → 参照値 → 既定値のフォールバック階層（履歴が短いエッジでは参照値 → 履歴 → 既定値）
 で解決し，どの段にフォールバックしたかをFallbackReport に記録， FeedbackExtractor に供する
 
 η_e^eff = η_e^history                if history にあり
@@ -9,6 +9,7 @@
         = config.fallback_eta        otherwise
 """
 
+from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from ..domain.enums import ObservationType
@@ -48,6 +49,7 @@ def resolve_arc_flow_sensitivity(
     history_digest: HistoryDigest,
     references: Reference,
     config: ResolvedConfig,
+    short_history_edges: Collection[EdgeID] = (),
 ) -> SensitivityResult:
     """有効ベクトルエッジごとに η_e を決定し，フォールバック利用を記録
 
@@ -63,7 +65,9 @@ def resolve_arc_flow_sensitivity(
         if edge.observation_type != ObservationType.VECTOR:
             continue
 
-        eta, source, tag, sample_count = _resolve_eta(edge, history_digest, references, config)
+        eta, source, tag, sample_count = _resolve_eta(
+            edge, history_digest, references, config, edge.edge_id in short_history_edges
+        )
         sensitivities.append(ArcFlowSensitivity(edge_id=edge.edge_id, eta=eta))
 
         if source == _SOURCE_REFERENCE:
@@ -98,16 +102,31 @@ def _resolve_eta(
     history_digest: HistoryDigest,
     references: Reference,
     config: ResolvedConfig,
+    reference_first: bool,
 ) -> tuple[float, str, str | None, int]:
     """1 エッジの η_e をフォールバック階層で解決する
 
     戻り値は (eta, source, 参照に使った tag, その sample_count)
     """
+    reference = _reference_eta(edge, references, config)
+    if reference_first and reference is not None:
+        return reference
+
     # 1. 履歴の flow_sensitivity_eta
     stat = history_digest.stat_of(edge.edge_id)
     if stat is not None and stat.flow_sensitivity_eta is not None:
         return stat.flow_sensitivity_eta, _SOURCE_HISTORY, None, 0
 
+    if reference is not None:
+        return reference
+
+    # 3. 最終フォールバック
+    return config.fallback_eta, _SOURCE_FALLBACK, None, 0
+
+
+def _reference_eta(
+    edge: Edge, references: Reference, config: ResolvedConfig
+) -> tuple[float, str, str | None, int] | None:
     # 2. 参照値（edge.attribute_tags の順で最初に一致したもの。K-匿名性しきい値を満たす場合のみ）
     for tag in edge.attribute_tags:
         ref = references.tag_reference_of(tag)
@@ -116,6 +135,4 @@ def _resolve_eta(
         if ref.sample_count < config.min_reference_sample_count:
             continue
         return ref.eta_typical, _SOURCE_REFERENCE, tag, ref.sample_count
-
-    # 3. 最終フォールバック
-    return config.fallback_eta, _SOURCE_FALLBACK, None, 0
+    return None
