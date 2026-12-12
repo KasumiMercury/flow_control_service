@@ -3,7 +3,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from flow_control.detection.state import ArcWatchState, DetectionState
+from flow_control.detection.state import ArcWatchState, DetectionState, WarmupState
+from flow_control.detection.triggers import Event, EventKind
 from flow_control.domain import (
     ArcFlow,
     ArcHistoryStat,
@@ -25,6 +26,7 @@ from flow_control.domain import (
     Observations,
     ObservationType,
     Reference,
+    TagReference,
 )
 from flow_control.domain.element_state import HistoryTier, Judgement, ObservationState
 from flow_control.service import (
@@ -36,7 +38,12 @@ from flow_control.service import (
     Verdict,
     handle_request,
 )
-from flow_control.service.diagnostics import ElementStateRecord, Warning, WarningCode
+from flow_control.service.diagnostics import (
+    ElementStateRecord,
+    FallbackKind,
+    Warning,
+    WarningCode,
+)
 
 NOW = datetime(2026, 11, 3, 10, 0, tzinfo=UTC)
 E = EdgeID("e")
@@ -263,3 +270,78 @@ def test_stagnation_without_surge_is_calm_not_undeterminable():
     assert response.verdict is Verdict.SKIPPED_NO_TRIGGER
     assert response.diagnostics.warnings == ()
     assert response.diagnostics.element_states == ()
+
+
+SENSOR_SET_CHANGED = Event(EventKind.SENSOR_SET_CHANGED, "edge:e", NOW)
+DANGER = Event(EventKind.DANGER_FLAG_UP, "edge:e", NOW)
+
+
+@pytest.mark.parametrize(
+    ("history_hours", "warmup_min", "expected_min"),
+    [
+        pytest.param(2.0, 60.0, 15.0, id="short-history-shortens-the-default"),
+        pytest.param(2.0, 10.0, 10.0, id="shorter-setting-is-kept"),
+        pytest.param(4.0, 60.0, 60.0, id="four-hours-is-not-short"),
+    ],
+)
+def test_warmup_after_a_sensor_set_change_follows_the_available_history(
+    history_hours, warmup_min, expected_min
+):
+    request = replace(
+        _request(),
+        event_context=EventContext(EventTerm.LONG, available_history_hours=history_hours),
+        events=(SENSOR_SET_CHANGED,),
+    )
+    request = replace(request, config=replace(request.config, warmup_duration_min=warmup_min))
+
+    response = handle_request(request)
+
+    assert response.updated_detection_state.warmup_states == (
+        WarmupState("edge:e", NOW + timedelta(minutes=expected_min)),
+    )
+
+
+def test_sensor_set_change_drops_the_history_statistics_of_the_route():
+    request = replace(
+        _request(stat=replace(ESTABLISHED, flow_sensitivity_eta=0.3)),
+        event_context=EventContext(EventTerm.LONG, available_history_hours=100.0),
+        events=(SENSOR_SET_CHANGED, DANGER),
+    )
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert [r.history for r in response.diagnostics.element_states] == [HistoryTier.WINDOW_ONLY]
+    assert [(f.kind, f.affected_targets) for f in response.diagnostics.fallbacks_applied] == [
+        (FallbackKind.DEFAULT_ETA_USED, ("e",))
+    ]
+
+
+@pytest.mark.parametrize(
+    ("span_hours", "expected"),
+    [
+        pytest.param(2.0, FallbackKind.REFERENCE_USED, id="short-history-prefers-the-reference"),
+        pytest.param(None, None, id="established-history-keeps-its-own-eta"),
+    ],
+)
+def test_short_history_takes_eta_from_the_reference(span_hours, expected):
+    request = _request(
+        stat=replace(ESTABLISHED, flow_sensitivity_eta=0.3, available_span_hours=span_hours)
+    )
+    request = replace(
+        request,
+        graph=replace(
+            request.graph, edges=(replace(request.graph.edges[0], attribute_tags=("wide",)),)
+        ),
+        references=Reference(
+            by_attribute_tag=(TagReference("wide", eta_typical=0.8, sample_count=5),)
+        ),
+        events=(DANGER,),
+    )
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.OPTIMIZED
+    assert [
+        f.kind for f in response.diagnostics.fallbacks_applied if f.affected_targets == ("e",)
+    ] == ([] if expected is None else [expected])

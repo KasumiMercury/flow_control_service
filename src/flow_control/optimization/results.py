@@ -188,3 +188,4 @@ class OptimizeResult:
     optimization_result: OptimizationResult
     solver_stats: SolverStats
     constraint_report: ConstraintReport
+    detour_paths_used: int = 0
