@@ -115,15 +115,20 @@ def _od_marginals(
         else:
             # Closed の通常の生成源は占有が減った排出ノード。GOAL の
             # 再生成は、占有変化に関係なく許す。
-            if occupancy_delta.get(demand.node_id, 0.0) < 0.0 and demand.production > 0.0:
+            delta = occupancy_delta.get(demand.node_id)
+            if delta is not None:
+                draining = delta < 0.0
+            else:
+                draining = bool(occupancy_delta) and node.kind == NodeKind.GOAL_TRANSIT_MIXED
+            if draining and demand.production > 0.0:
                 production[demand.node_id] = demand.production
             if node.kind == NodeKind.GOAL and demand.production > 0.0:
                 production[demand.node_id] = demand.production
             if demand.absorption > 0.0:
                 absorption[demand.node_id] = demand.absorption
-    if not production and not is_open_mode:
+    if not production and not is_open_mode and not occupancy_delta:
         # ΔOcc が提供されない既存観測では、保存則から得た正の production を
-        # 最低限の生成シグナルとして使う。ΔOcc が利用可能な場合は上の正準規則が優先する。
+        # 最低限の生成シグナルとして使う。ΔOcc が利用可能な場合は上の正準規則だけを使う。
         production = {d.node_id: d.production for d in node_demands if d.production > 0.0}
     return production, absorption
 
